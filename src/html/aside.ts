@@ -1,5 +1,5 @@
 export const container = `
-<div class="containers flex pt-16 h-screen" id="container"></div>
+<div class="doc-shell flex pt-16 h-screen" id="container"></div>
 `
 
 export const aside =`

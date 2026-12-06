@@ -6,13 +6,16 @@ funxdata 样式库。本仓库只维护样式产物，不包含子模块；图�
 
 #### 在其他仓库使用（CDN）
 
-样式按版本发布到 CDN，其他仓库直接引用版本化地址：
+样式按版本发布到 CDN，其他仓库直接引用版本化地址。业务项目引入 `funxui.css`；
+文档网站再额外引入 `funxdocs.css`：
 
 ```html
-<!-- 设计 token + 组件样式 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/funxui.css">
+<!-- 基础 UI 组件（button、input 等） -->
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.7/funxui.css">
 <!-- 聊天类页面样式（按需） -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/chat.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.7/chat.css">
+<!-- 文档网站专用：布局 + markdown 排版 -->
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.7/funxdocs.css">
 ```
 
 图标字体由独立的 `icons` web 包提供，支持两种模式：CDN 直接引用
@@ -65,8 +68,8 @@ deno install --minimum-dependency-age 0
 发布由 tag 触发，GitHub Actions 会同步到 CDN、修正 `Content-Type` 并校验产物可访问：
 
 ```
-git tag v1.0.6
-git push origin v1.0.6
+git tag v1.0.7
+git push origin v1.0.7
 ```
 
 发布前需要把 `dytes.json` 的 `version` 与 tag 保持一致。详见
@@ -74,7 +77,7 @@ git push origin v1.0.6
 
 #### 目录介绍
 
-* assets 网站运行文件与发布产物（css）
+* assets 网站运行文件与发布产物（`funxui.css`、`funxdocs.css`、`chat.css`）
 
 * docs 文档目录，CDN 使用说明见 `docs/ui/cdn.md`
 

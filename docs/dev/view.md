@@ -30,6 +30,30 @@ bundle 仍可能使用缓存，页面不一定显示改动，需要重启一次 
 
 - <https://github.com/funxdata/web-tkit/issues/4>
 
+## 文档站样式
+
+文档网站现在引入两个样式文件：
+
+```html
+<link rel="stylesheet" href="./assets/funxui.css">
+<link rel="stylesheet" href="./assets/funxdocs.css">
+```
+
+- `funxui.css`：最基础的 UI 组件样式（button、input 等）
+- `funxdocs.css`：文档站专用样式，包含文档布局工具类与 github-markdown 排版
+
+`funxdocs.css` 的生成方式：
+
+1. `deno task pack styles/styles.css` 生成 `assets/ui_styles_0_0_2.css`；
+2. 展开其中的 `@layer utilities`，再与 `assets/markdown.min.css` 合并为
+   `assets/funxdocs.css`。
+
+修改 `src/html` 里的布局类或 `styles/` 后，需要重新生成 `funxdocs.css`，否则 Tailwind
+工具类不会更新。
+
+另外，文档站外层容器使用 `doc-shell`，不要使用 `containers`，后者与 `funxui.css`
+里的组件类同名，会覆盖文档布局。
+
 ## 依赖要求
 
 - `@funxdata/toolkit` >= `0.2.23`：修复 Windows 下静态资源 403
