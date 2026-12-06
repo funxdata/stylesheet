@@ -3,8 +3,7 @@
     src: url("./icons.eot?2f101db645604f6fdc4c680ad50a037e?#iefix") format("embedded-opentype"),
     url("./icons.woff2?2f101db645604f6fdc4c680ad50a037e") format("woff2"),
     url("./icons.woff?2f101db645604f6fdc4c680ad50a037e") format("woff"),
-    url("./icons.ttf?2f101db645604f6fdc4c680ad50a037e") format("truetype"),
-    url("./icons.svg?2f101db645604f6fdc4c680ad50a037e#icons") format("svg");
+    url("./icons.ttf?2f101db645604f6fdc4c680ad50a037e") format("truetype");
     font-display: swap;
 }
 
