@@ -17,9 +17,10 @@
         "@funxdata/template/uiele": "jsr:@funxdata/template@^0.1.15/uiele",
         "@funxdata/template/uicomps": "jsr:@funxdata/template@^0.1.15/uicomps",
         "@funxdata/template/uitpl": "jsr:@funxdata/template@^0.1.15/uitpl",
-        "@funxdata/toolkit": "jsr:@funxdata/toolkit@^0.1.32",
+        "@funxdata/toolkit": "jsr:@funxdata/toolkit@^0.2.23",
         "@std/path": "jsr:@std/path@^1.1.2",
-        "marked": "https://esm.sh/marked"
+        "marked": "./assets/marked.js",
+        "tailwindcss": "npm:tailwindcss@^4.3.3"
     },
     "compilerOptions": {
         "lib": ["dom", "dom.iterable", "esnext","deno.ns"]

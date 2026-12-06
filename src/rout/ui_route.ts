@@ -1,4 +1,4 @@
-import { marked } from "marked";
+import { marked } from "../../assets/marked.js";
 import { load_md } from "@/src/cloudapi/loadfile.ts";
 
 export const load_ui_pages = async (path: string): Promise<void> => {
