@@ -27,12 +27,10 @@ CDN 路径规则：`webs/stylesheet/<version>/<file>`，与 `dytes.json` 的 `ex
 | 文件 | 用途 | Content-Type |
 | --- | --- | --- |
 | `funxui.css` | 设计 token 与 `vg-*` 组件样式 | `text/css; charset=utf-8` |
-| `funxicon.css` | 图标字体类（`ic-*`） | `text/css; charset=utf-8` |
 | `chat.css` | 聊天类页面样式（按需） | `text/css; charset=utf-8` |
-| `icons.woff2` / `icons.woff` / `icons.ttf` / `icons.eot` | `funxicon.css` 引用的字体文件 | `font/woff2` 等 |
 
-`funxicon.css` 使用相对路径 `./icons.woff2` 等加载字体，使用 CDN 时**不要**单独
-重命名或移动 CSS；四个字体文件与 CSS 位于同一版本目录。
+图标字体样式（`funxicon.css` 与 `icons.*`）已移出本仓库，由
+[`funxdata/icons`](https://github.com/funxdata/icons) 提供。
 
 ## 3. 在 HTML 中引入
 
@@ -41,11 +39,12 @@ CDN 路径规则：`webs/stylesheet/<version>/<file>`，与 `dytes.json` 的 `ex
 ```html
 <!-- 设计 token + 组件样式 -->
 <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/funxui.css">
-<!-- 图标字体 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/funxicon.css">
 <!-- 聊天类页面（按需） -->
 <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/chat.css">
 ```
+
+图标字体样式不在本仓库发布，使用
+[`funxdata/icons`](https://github.com/funxdata/icons) 提供的样式。
 
 主题仍通过根节点 class 切换：
 
@@ -59,7 +58,7 @@ CDN 路径规则：`webs/stylesheet/<version>/<file>`，与 `dytes.json` 的 `ex
 
 - **生产环境固定版本**：把版本号写死，升级时显式修改 URL。
 - 不提供 `latest` 稳定路径；版本化路径内容不可变，适合长期缓存。
-- 版本化 CSS 与字体由发布流程写入 `Cache-Control: public, max-age=31536000, immutable`。
+- 版本化 CSS 由发布流程写入 `Cache-Control: public, max-age=31536000, immutable`。
 - `packages.json` / `dytes.json` 这类索引文件可能被 CDN 缓存最长 8 天，
   自动发现最新版本请使用第 1 节的 GitHub 清单。
 
@@ -122,7 +121,6 @@ curl -s https://packages.funxdata.com/webs/stylesheet/1.0.6/funxui.css | sha256s
 | --- | --- |
 | 404 | 版本号是否已发布；tag 与 `dytes.json` 是否一致；Actions 是否成功 |
 | 样式不生效，控制台提示 MIME | 响应的 `Content-Type` 是否为 `text/css`；Secrets 是否配置 |
-| 字体 404 | `funxicon.css` 是否与 `icons.*` 同目录引用 |
 | 摘要不一致 | 是否命中了旧 CDN 缓存；本地是否改过 `assets/` 但未发布 |
 | 索引版本落后 | `packages.json` 缓存导致；以 GitHub `dytes.json` 为准 |
 
@@ -130,5 +128,5 @@ curl -s https://packages.funxdata.com/webs/stylesheet/1.0.6/funxui.css | sha256s
 
 | 仓库 | 关系 |
 | --- | --- |
-| [`funxdata/icons`](https://github.com/funxdata/icons) | 图标 SVG 源文件（独立仓库）；本仓库只保留构建产物 `assets/funxicon.css` 与 `assets/icons.*` |
+| [`funxdata/icons`](https://github.com/funxdata/icons) | 图标 SVG 源文件与图标字体样式（独立仓库）；本仓库不再发布 `funxicon.css` 与 `icons.*` |
 | [`funxdata/template`](https://github.com/funxdata/template) | 组件模板独立仓库，不再作为本仓库的子模块 |

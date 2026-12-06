@@ -1,6 +1,6 @@
 ### funxdata stylesheet
 
-funxdata 样式与图标字体库。本仓库只维护样式产物，不包含子模块；图标源文件在
+funxdata 样式库。本仓库只维护样式产物，不包含子模块；图标源文件与图标字体由
 [`funxdata/icons`](https://github.com/funxdata/icons) 独立维护，组件模板在
 [`funxdata/template`](https://github.com/funxdata/template) 独立维护。
 
@@ -11,11 +11,12 @@ funxdata 样式与图标字体库。本仓库只维护样式产物，不包含�
 ```html
 <!-- 设计 token + 组件样式 -->
 <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/funxui.css">
-<!-- 图标字体（字体文件由 funxicon.css 相对路径自动加载） -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/funxicon.css">
 <!-- 聊天类页面样式（按需） -->
 <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/chat.css">
 ```
+
+图标字体样式（`funxicon.css`）已移出本仓库，由
+[`funxdata/icons`](https://github.com/funxdata/icons) 提供。
 
 * 最新版本号以仓库根目录 [`dytes.json`](./dytes.json) 的 `version` 为准（GitHub 实时）；
   CDN 索引 `https://packages.funxdata.com/webs/packages.json` 有缓存，可能滞后。
@@ -58,7 +59,7 @@ git push origin v1.0.6
 
 #### 目录介绍
 
-* assets 网站运行文件与发布产物（css、图标字体）
+* assets 网站运行文件与发布产物（css）
 
 * docs 文档目录，CDN 使用说明见 `docs/ui/cdn.md`
 
