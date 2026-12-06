@@ -16,27 +16,30 @@
 
 ```text
 styles/
-├── styles.css          # 文档站入口（Tailwind + light/dark）
-├── light.css           # 亮色主题入口
-├── dark.css            # 暗色主题入口
-├── light/              # 亮色变量与基础样式
-│   ├── color.css
-│   ├── fonts.css
-│   └── header.css
-├── dark/               # 暗色变量与基础样式
-└── chat/               # chat 模板样式源
-    ├── app.css         # Tailwind 入口
-    └── legacy.css      # #chat-container 作用域样式
-assets/                 # 发布产物
-src/                    # 文档站运行代码
-docs/                   # 文档
+├── styles.css           # 文档站旧入口（Tailwind + light/dark）
+├── light.css / dark.css # 兼容入口，指向 themes/
+├── themes/
+│   ├── light/           # 亮色变量与基础样式
+│   └── dark/            # 暗色变量与基础样式
+├── tpl/
+│   └── chat/            # chat 模板样式源
+├── components/          # 基础组件（迁移中，入口 index.css）
+├── tokens/              # 设计 token（迁移中）
+├── base/                # reset/基础元素（迁移中）
+└── entries/
+    ├── funxui.css       # 基础组件 + 亮/暗主题
+    ├── funxchat.css     # 对话类布局
+    └── funxdocs.css     # 文档站布局
+assets/                  # 发布产物
+src/                     # 文档站运行代码
+docs/                    # 文档
 ```
 
 当前构建关系：
 
 - `styles/styles.css` → Tailwind → `assets/funxdocs.css`
-- `styles/chat/app.css` → Tailwind → `assets/funxchat.css`
-- `assets/funxui.css` 目前是独立产物，还没有 `styles` 入口文件
+- `styles/tpl/chat/app.css` + `legacy.css` → Tailwind → `assets/funxchat.css`
+- `styles/entries/funxui.css` 已建立，等待 `components/` 迁入后生成完整 `assets/funxui.css`
 - `index.html` 当前引用 `assets/funxui.css` + `assets/funxdocs.css`
 
 ## 3. 对你提出的 6 点建议
@@ -154,8 +157,8 @@ styles/entries/
 
 ## 5. 建议的迁移顺序
 
-1. 清理历史目录（`liuwenhao/`、`lizhixian/` 已完成）。
-2. 建立 `styles/entries/` 与 `styles/tpl/` 目录，保持现有产物文件名不变。
+1. 清理历史目录（`liuwenhao/`、`lizhixian/`、`djh/` 已完成）。
+2. 建立 `styles/entries/`、`styles/themes/`、`styles/tpl/` 目录（已完成，`chat/` 已迁移到 `tpl/chat/`）。
 3. 把文档站布局类改为原生 CSS，替换 `funxdocs.css` 中的 Tailwind 工具类。
 4. 移除 `styles` 中的 Tailwind 指令，重新生成 `funxui.css` / `funxchat.css` / `funxdocs.css`。
 5. 调整 `index.html` 的引用（`funxui.css` 或 `funxui-docs.css`），发布新版本并验证。
