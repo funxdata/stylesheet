@@ -1,7 +1,7 @@
 @import "tailwindcss" source(none);
 
-@source "../";
-@source "../../index.html";
+@source "../../";
+@source "../../../index.html";
 
 /*
  * 聊天模块主题令牌。
