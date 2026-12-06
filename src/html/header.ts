@@ -1,5 +1,6 @@
 export const header = `
-  <header class="fixed top-0 left-0 right-0 h-16 flex items-center px-6 z-20">
+  <header class="fixed top-0 left-0 right-0 h-16 flex items-center z-20">
+  <div class="ml-64 flex-1">
   <div class="container mx-auto flex items-center justify-between px-6 py-3 min-h-[80px]">
     <!-- Logo -->
     <a href="/ui" class="flex items-center space-x-2">
@@ -24,6 +25,7 @@ export const header = `
       </label>
     </div>
   </div>
+</div>
 </div>
 </header>
 `

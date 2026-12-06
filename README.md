@@ -58,6 +58,8 @@ deno install --minimum-dependency-age 0
   deno task view
 ```
 
+* 调试模式说明（热刷新、已知问题）：[`docs/dev/view.md`](./docs/dev/view.md)
+
 #### 发布
 
 发布由 tag 触发，GitHub Actions 会同步到 CDN、修正 `Content-Type` 并校验产物可访问：
