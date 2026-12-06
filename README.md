@@ -1,7 +1,8 @@
 ### funxdata stylesheet
 
-funxdata 样式与图标字体库。本仓库只维护样式产物；图标源文件来自 `icons` 子模块，
-组件模板在独立的 [`funxdata/template`](https://github.com/funxdata/template) 仓库。
+funxdata 样式与图标字体库。本仓库只维护样式产物，不包含子模块；图标源文件在
+[`funxdata/icons`](https://github.com/funxdata/icons) 独立维护，组件模板在
+[`funxdata/template`](https://github.com/funxdata/template) 独立维护。
 
 #### 在其他仓库使用（CDN）
 
@@ -35,12 +36,6 @@ windows: irm https://deno.land/install.ps1 | iex
 https://github.com/funxdata/stylesheet.git
 ```
 
-* 下载图标子模块
-
-```
-git submodule update --init icons
-```
-
 #### 运行与开发
 
 * 启动服务
@@ -70,8 +65,6 @@ git push origin v1.0.6
 * styles 核心样式源文件目录
 
 * src 文档站的核心运行文件
-
-* icons 图标源文件子模块，构建后产物为 `assets/funxicon.css` 与 `assets/icons.*`
 
 #### 相关
 

@@ -1,4 +1,0 @@
-[submodule "icons"]
-	path = icons
-	url = https://github.com/funxdata/icons.git
-	branch = main
