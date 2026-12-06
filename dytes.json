@@ -11,11 +11,6 @@
   "type": "web",
   "exports": {
     "./assets/funxui.css": "funxui.css",
-    "./assets/funxicon.css": "funxicon.css",
-    "./assets/chat.css": "chat.css",
-    "./assets/icons.eot": "icons.eot",
-    "./assets/icons.ttf": "icons.ttf",
-    "./assets/icons.woff": "icons.woff",
-    "./assets/icons.woff2": "icons.woff2"
+    "./assets/chat.css": "chat.css"
   }
 }
