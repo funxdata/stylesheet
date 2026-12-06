@@ -1,18 +1,16 @@
 # 安装与使用
 
-## 1. 从 CDN 引入样式与图标
+## 1. 从 CDN 引入样式
 
 在 `index.html` 中按顺序引入版本化地址（版本号见 [`cdn.md`](./cdn.md#1-最新版本)）：
 
 ```html
 <!-- 设计 token + 组件样式 -->
 <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/funxui.css">
-<!-- 图标字体 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/funxicon.css">
 ```
 
-`funxicon.css` 会用相对路径加载同目录的 `icons.woff2` / `icons.woff` / `icons.ttf` /
-`icons.eot`，不要单独移动字体文件。
+图标字体样式不在本仓库发布，改由
+[`funxdata/icons`](https://github.com/funxdata/icons) 提供。
 
 需要用 `fetch` 或打包工具管理版本时，文件清单与索引查询方式见
 [`cdn.md`](./cdn.md)。
@@ -37,7 +35,8 @@
 <span class="vg-icon ic-search"></span>
 ```
 
-`vg-*` 与 `ic-*` 的完整实现分别来自 `funxui.css` 和 `funxicon.css`。
+`vg-*` 来自 `funxui.css`；`ic-*` 图标字体样式由
+[`funxdata/icons`](https://github.com/funxdata/icons) 提供。
 
 ## 4. 页面模板
 
@@ -49,7 +48,7 @@ import { app_tpl } from "@funxdata/template/uitpl";
 import { bindTemplateStyles } from "@funxdata/template/uistyles";
 ```
 
-本仓库只负责样式与图标字体，不再包含 `template` 子模块。
+本仓库只负责样式产物，不再包含 `template` 子模块。
 
 ## 5. 主题切换
 
