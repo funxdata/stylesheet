@@ -219,11 +219,14 @@ styles/
 5. 重新生成 `funxui/funxchat/funxdocs`，做视觉回归和 CDN 校验。
 6. 决定 vango-ui 是归档、只读组件源，还是整体并入 stylesheet。
 
-## 9. 需要确认的决策
+## 9. 已确认的决策
 
-1. vango-ui 的组件层是否迁入 stylesheet？还是继续双仓维护？
-2. 是否采用 `components + tpl + themes + entries` 的目录结构？
-3. 是否按方案 B 分阶段移除 Tailwind？
-4. `funxui.css` 是否包含全部组件，还是按需拆成多个入口？
-5. 文档站是否继续使用独立的 `funxdocs.css`，还是并入 `funxui.css`？
-6. 是否保留 `vg-*` 类名，以及是否需要为旧 `chat.css`/历史主题保留兼容别名？
+1. vango-ui 的组件层迁入 stylesheet。
+2. 采用 `components + tpl + themes + entries` 的目录结构。
+3. 分阶段移除 Tailwind。
+4. `funxui` 包含全部基础组件（element / components）以及亮色、暗色主题。
+5. `funxdocs` 保持独立，面向文档网站布局。
+6. `funxchat` 保持独立，面向对话类应用布局；后续每个 template 都可以有独立产物（如 `funxapp`、`funxworkspace` 等）。
+7. 保留 `vg-*` 类名；重命名/删除类时保留一个版本的兼容别名。
+
+实施顺序按第 8 节执行：先搭目录和入口，再迁组件与 tpl，最后移除 Tailwind。
