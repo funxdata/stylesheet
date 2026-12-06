@@ -1,6 +1,6 @@
 # 颜色
 
-颜色以 CSS 变量定义在 `stylesheet/styles/light/color.css`，`dark` 只覆盖变量值。
+颜色以 CSS 变量定义在 `stylesheet/styles/base/color.scss`，`dark` 只覆盖变量值。
 
 ## 基础 token
 
@@ -32,7 +32,7 @@
 <p class="color-gray-700">辅助文字</p>
 ```
 
-`color-*` 是 vango 的原子类，适合快速标注；长期维护的组件优先使用 `var(--…)`。
+`color-*` 是样式库的原子类（`styles/base/layout-type.scss`），适合快速标注；长期维护的组件优先使用 `var(--…)`。
 
 ## 主题覆盖
 

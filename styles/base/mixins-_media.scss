@@ -1,0 +1,70 @@
+@use "./mixins-__variable" as *;
+// 定义媒体查询混合器
+@mixin media-watch {
+    @media #{$watch} { @content; }
+}
+@mixin media-phonemini {
+    @media #{$phonemini} { @content; }
+}
+@mixin media-phone {
+    @media #{$phone} { @content; }
+}
+@mixin media-pad {
+    @media #{$pad} { @content; }
+}
+@mixin media-notebook {
+    @media #{$notebook} { @content; }
+}
+@mixin media-desktop {
+    @media #{$desktop} { @content; }
+}
+@mixin media-desktopmax {
+    @media #{$desktopmax} { @content; }
+}
+@mixin media-tv {
+    @media #{$tv} { @content; }
+}
+
+// 定义媒体查询混合器
+@mixin media-max-watch {
+    @media #{$max-watch} { @content; }
+}
+@mixin media-max-phonemini {
+    @media #{$max-phonemini} { @content; }
+}
+@mixin media-max-phone {
+    @media #{$max-phone} { @content; }
+}
+@mixin media-max-pad {
+    @media #{$max-pad} { @content; }
+}
+@mixin media-max-notebook {
+    @media #{$max-notebook} { @content; }
+}
+@mixin media-max-desktop {
+    @media #{$max-desktop} { @content; }
+}
+@mixin media-max-desktopmax {
+    @media #{$max-desktopmax} { @content; }
+}
+@mixin media-max-tv {
+    @media #{$max-tv} { @content; }
+}
+
+
+// 使用方法
+// .media-phone({
+//     font-size:12px;
+// });
+/***** 响应式字体大小（上下兼容） *****/
+// @mixin auto-size($vlaue){
+//     font-size: 12px;
+//     @include media-watch({ font-size: 17.8px, });                     // $312px以下 设计稿
+//     @include media-phonemini({ font-size: 18.4px, });                 // $312px以上 设计稿
+//     @include media-phone({ font-size: 18.4px, });                     // $480px以上 设计稿
+//     @include media-pad({ font-size: 18.4px, });                       // $768px以上 设计稿
+//     @include media-notebook({ font-size: 17.8px, });                  // $992px以上 设计稿
+//     @include media-desktop({ font-size: 16px, });                   // $1280px以上 设计稿
+//     @include media-desktopmax({ font-size: 16px, });                // $1440px以上 设计稿
+//     @include media-tv({ font-size: (16 / 19.2) * 1vw, });         // $1920px以上 设计稿 
+// }

@@ -71,4 +71,4 @@ template 的 `tpl_action` 会自动生成按钮或链接：
 
 - 主页面最多保留一个主要按钮，避免多个 `btn-type-brand` 竞争。
 - 危险操作使用 `btn-type-error`，并在确认对话框中再次说明后果。
-- 按钮样式来自 `css-manage<version>.css`，修改需回到 vango-ui 的 less 源码。
+- 按钮样式在 `styles/element/button.scss`，修改后运行 `deno task build:funxui` 更新产物。

@@ -31,6 +31,7 @@ for (let index = 0; index < data_ui_json.length; index++) {
             // deno-lint-ignore prefer-const
             let temp_rout = GlobalPagesRouter.on(item.rout as string,item.title)
             if(temp_rout!=null){
+                temp_rout.loadjs = "./src/rout/ui.ts"
                 temp_rout.hook = () => load_ui_pages(temp_rout.pathname);
             }
         }
@@ -38,12 +39,14 @@ for (let index = 0; index < data_ui_json.length; index++) {
             // deno-lint-ignore prefer-const
             let temp_rout = GlobalPagesRouter.on(element.rout as string,element.name)
             if(temp_rout!=null){
+                temp_rout.loadjs = "./src/rout/ui.ts"
                 temp_rout.hook = () => load_ui_pages(temp_rout.pathname);
         }
     }
 }
 
-GlobalPagesRouter.init("/ui");
+const initialPath = location.pathname === "/" ? "/ui" : location.pathname;
+GlobalPagesRouter.init(initialPath);
 
 
 

@@ -9,7 +9,10 @@ const TplToHtml = (globalThis as any)["TplToHtml"] as Tpl;
 const init_docs = () => {
   const document_container = document.getElementById("container") as HTMLElement;
   document_container.innerHTML = TplToHtml.renderString(aside,{navdata:data_ui_json})+docmain;
-  void load_ui_pages("/ui/intro");
+  const path = location.pathname === "/ui" || location.pathname === "/ui/"
+    ? "/ui/intro"
+    : location.pathname;
+  void load_ui_pages(path);
 }
 
 init_docs()

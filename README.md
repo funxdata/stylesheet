@@ -55,17 +55,22 @@ import { app_tpl } from "@funxdata/template/uitpl";
 deno install --minimum-dependency-age 0
 ```
 
-* 启动服务
+* 启动服务（`src/dev.ts`：按请求实时编译 `styles/**/*.scss`，支持热刷新）
 
 ```
   deno task view
 ```
 
+* 模板样式测试：`deno task dev` 会自动打开 `http://127.0.0.1:8864/developer.html`，
+  每个模块只加载自己的 `styles/**/*.scss` 并实时编译
+
+* 通用样式构建：`deno task build <入口.css> <输出.css>`
+
 * 调试模式说明（热刷新、已知问题）：[`docs/dev/view.md`](./docs/dev/view.md)
 
 * 样式库架构与改进建议：[`docs/dev/styles.md`](./docs/dev/styles.md)
 
-* vango-ui 对比与开发框架评审：[`docs/dev/architecture-review.md`](./docs/dev/architecture-review.md)
+* SCSS 架构与文件关系：[`docs/dev/scss-architecture.md`](./docs/dev/scss-architecture.md)
 
 #### 发布
 

@@ -1,0 +1,7 @@
+@use "./mixins-__variable" as *;
+/** 响应式图像，防止被拉伸 **/
+
+@mixin img-responsive(){
+    max-width: 100%;
+    height: auto;
+}

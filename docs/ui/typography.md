@@ -1,6 +1,6 @@
 # 排版
 
-字号以 CSS 变量定义在 `stylesheet/styles/light/fonts.css`，标题与正文使用统一比例。
+字号以 CSS 变量定义在 `stylesheet/styles/base/fonts.scss`，标题与正文使用统一比例。
 
 ## 字号 token
 
@@ -38,7 +38,7 @@ h1–h6 已绑定对应字号；业务侧也可以用 `tpl-page-title` 等结构
 
 | 类 | 说明 |
 | --- | --- |
-| `font-size-12` / `14` / `16` | 常用字号，来自 vango 原子类 |
+| `font-size-12` / `14` / `16` | 常用字号，来自样式库原子类（`styles/base/layout-type.scss`） |
 | `line-height-lg` | 宽松行高，适合说明文字 |
 | `text-overflow` | 单行省略 |
 | `word-break-all` | 长单词/URL 换行 |
@@ -66,4 +66,4 @@ h1–h6 已绑定对应字号；业务侧也可以用 `tpl-page-title` 等结构
 
 - 不使用小于 `12px` 的正文字号。
 - 中英文混排时保持同一行高，避免基线跳动。
-- 字号 token 与 Tailwind 的 `text-*` 并存时，以 token 为准，避免两套比例冲突。
+- 字号 token 与外部工具类并存时，以 token 为准，避免两套比例冲突。
