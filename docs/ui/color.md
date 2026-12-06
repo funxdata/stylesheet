@@ -61,5 +61,5 @@
 
 - 不要在新组件里写死十六进制颜色。
 - 需要透明度时用 `color-mix()`，避免维护多份 rgba。
-- 历史主题目录（`djh/`、`liuwenhao/`、`lizhixian/`）里的 `color.css` 与主线重复，
-  新项目直接使用 `light/color.css`。
+- 历史主题目录 `djh/` 里的 `color.css` 与主线重复，新项目直接使用 `light/color.css`；
+  `liuwenhao/`、`lizhixian/` 已移除。
