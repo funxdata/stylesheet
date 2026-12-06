@@ -15,8 +15,9 @@ funxdata 样式库。本仓库只维护样式产物，不包含子模块；图�
 <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/chat.css">
 ```
 
-图标字体样式（`funxicon.css`）已移出本仓库，由
-[`funxdata/icons`](https://github.com/funxdata/icons) 提供。
+图标字体由独立的 `icons` web 包提供，支持两种模式：CDN 直接引用
+`https://packages.funxdata.com/webs/icons/0.1.0/ic.css`，或通过 dytes 安装到本地
+`web/icons/` 后引用 `/web/icons/ic.css`。详见 [`docs/ui/use.md`](./docs/ui/use.md)。
 
 * 最新版本号以仓库根目录 [`dytes.json`](./dytes.json) 的 `version` 为准（GitHub 实时）；
   CDN 索引 `https://packages.funxdata.com/webs/packages.json` 有缓存，可能滞后。
