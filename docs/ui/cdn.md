@@ -29,8 +29,43 @@ CDN 路径规则：`webs/stylesheet/<version>/<file>`，与 `dytes.json` 的 `ex
 | `funxui.css` | 设计 token 与 `vg-*` 组件样式 | `text/css; charset=utf-8` |
 | `chat.css` | 聊天类页面样式（按需） | `text/css; charset=utf-8` |
 
-图标字体样式（`funxicon.css` 与 `icons.*`）已移出本仓库，由
-[`funxdata/icons`](https://github.com/funxdata/icons) 提供。
+图标字体由独立的 dytes `web` 包 [`icons`](https://github.com/funxdata/icons)
+提供，包名 `icons`，当前版本 `0.1.0`，class 前缀为 `icon-*`。
+
+### 2.1 icons：CDN 模式
+
+直接在页面中引入：
+
+```html
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css">
+```
+
+升级时修改 URL 中的版本号。`ic.css` 与 `ic.woff2` 等字体文件在同一版本目录，
+浏览器会自动加载。
+
+### 2.2 icons：本地模式（dytes 安装）
+
+在 `dytes.json` 中声明依赖（本仓库已配置）：
+
+```json
+"dependencies-web": {
+  "icons": "0.1.0"
+}
+```
+
+执行 `dytes install web icons@0.1.0`（或 `dytes update`）后，产物安装在应用根目录
+`web/icons/`，页面引用本地文件：
+
+```html
+<link rel="stylesheet" href="/web/icons/ic.css">
+```
+
+| 对比项 | CDN 模式 | 本地模式 |
+| --- | --- | --- |
+| 页面引用 | `https://packages.funxdata.com/webs/icons/<version>/ic.css` | `/web/icons/ic.css` |
+| 版本管理 | URL 中的版本号 | `dytes.json` / `dytes.lock` |
+| 离线可用 | 否 | 是 |
+| 适用场景 | 文档站、轻量页面 | 桌面应用、内网部署 |
 
 ## 3. 在 HTML 中引入
 
@@ -41,10 +76,12 @@ CDN 路径规则：`webs/stylesheet/<version>/<file>`，与 `dytes.json` 的 `ex
 <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/funxui.css">
 <!-- 聊天类页面（按需） -->
 <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/chat.css">
+<!-- 图标字体：CDN 模式（本地模式见 2.2） -->
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css">
 ```
 
-图标字体样式不在本仓库发布，使用
-[`funxdata/icons`](https://github.com/funxdata/icons) 提供的样式。
+图标 class 使用 `icon-*` 前缀，例如 `<i class="icon-home"></i>`。图标包的版本
+独立于 `stylesheet`，升级时分别修改对应 URL。
 
 主题仍通过根节点 class 切换：
 
