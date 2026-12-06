@@ -1,14 +1,20 @@
 {
-    "name":"ui",
     "version": "0.0.2",
     "nodeModulesDir": "auto",
     "tasks": {
-        "view": "deno run --allow-net --allow-read  --allow-run --allow-ffi --allow-env --allow-sys jsr:@funxdata/toolkit/view",
-        "pack":"deno run --allow-net --allow-read --allow-env --allow-ffi --allow-run --allow-sys --allow-write jsr:@funxdata/toolkit/pack",
-        "release":"deno run --allow-net --allow-read --allow-env --allow-ffi --allow-run --allow-sys --allow-write jsr:@funxdata/toolkit/release"
+        "view": "deno run --unsafe-proto --allow-net --allow-read --allow-write --allow-run --allow-ffi --allow-env --allow-sys src/dev.ts",
+        "gen:utility": "deno run --allow-read --allow-write src/tools/gen_utility.ts",
+        "gen:utility:check": "deno run --allow-read --allow-write src/tools/gen_utility.ts --check",
+        "dev": "deno run --unsafe-proto --allow-net --allow-read --allow-write --allow-run --allow-ffi --allow-env --allow-sys src/dev.ts --open-path /developer.html",
+        "build": "deno run --unsafe-proto --allow-read --allow-write --allow-env --allow-net --allow-sys --allow-run --allow-ffi src/build.ts",
+        "build:funxui": "deno run --unsafe-proto --allow-read --allow-write --allow-env --allow-net --allow-sys --allow-run --allow-ffi src/build.ts styles/funxui.scss assets/funxui.css",
+        "build:funxchat": "deno run --unsafe-proto --allow-read --allow-write --allow-env --allow-net --allow-sys --allow-run --allow-ffi src/build.ts styles/funxchat.scss assets/funxchat.css",
+        "build:funxdocs": "deno run --unsafe-proto --allow-read --allow-write --allow-env --allow-net --allow-sys --allow-run --allow-ffi src/build.ts styles/funxdocs.scss assets/funxdocs.css",
+        "pack": "deno run --allow-net --allow-read --allow-env --allow-ffi --allow-run --allow-sys --allow-write jsr:@funxdata/toolkit/pack",
+        "release": "deno run --allow-net --allow-read --allow-env --allow-ffi --allow-run --allow-sys --allow-write jsr:@funxdata/toolkit/release"
     },
     "imports": {
-        "@/":"./",
+        "@/": "./",
         "@funxdata/pages": "jsr:@funxdata/pages@^0.0.24",
         "@funxdata/pages/routtype": "jsr:@funxdata/pages@^0.0.24/routtype",
         "@funxdata/pages/tools": "jsr:@funxdata/pages@^0.0.24/tools",
@@ -18,11 +24,20 @@
         "@funxdata/template/uicomps": "jsr:@funxdata/template@^0.1.15/uicomps",
         "@funxdata/template/uitpl": "jsr:@funxdata/template@^0.1.15/uitpl",
         "@funxdata/toolkit": "jsr:@funxdata/toolkit@^0.2.23",
+        "@funxdata/toolkit/parsecss": "jsr:@funxdata/toolkit@^0.2.23/parsecss",
         "@std/path": "jsr:@std/path@^1.1.2",
         "marked": "./assets/marked.js",
-        "tailwindcss": "npm:tailwindcss@^4.3.3"
+        "postcss": "npm:postcss@^8.5.6",
+        "postcss-import": "npm:postcss-import@^16.1.1",
+        "autoprefixer": "npm:autoprefixer@^10.4.21",
+        "cssnano": "npm:cssnano@^7.1.1"
     },
     "compilerOptions": {
-        "lib": ["dom", "dom.iterable", "esnext","deno.ns"]
+        "lib": [
+            "dom",
+            "dom.iterable",
+            "esnext",
+            "deno.ns"
+        ]
     }
 }

@@ -1,0 +1,12 @@
+/* funxdocs 入口：文档网站的基础与主题样式 */
+@use "./base/docs";
+@use "./themes/light" as light;
+@use "./themes/dark" as dark;
+
+.light {
+  @include light.theme;
+}
+
+.dark {
+  @include dark.theme;
+}

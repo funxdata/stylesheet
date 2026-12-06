@@ -1,0 +1,9 @@
+@use "./mixins-__variable" as *;
+/** 生成z-index间隔类名 **/
+
+// 提升层级z-(1-9)
+@each $key, $value in $zIndex {
+    .z-#{$key}{
+        z-index: $value;
+    }
+}

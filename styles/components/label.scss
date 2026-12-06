@@ -1,0 +1,7 @@
+@use "../base/mixins" as *;
+.vg-label{
+    &.on-strong .vg-label-strong{
+        display: inline-flex !important;
+        width: auto;
+    }
+}

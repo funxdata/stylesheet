@@ -1,0 +1,9 @@
+@use "../base/mixins" as *;
+.vg-module-steps{
+    &-button{
+        div>.vg-btn:hover{
+            background-color: initial !important;
+            border-color: transparent !important;
+        }
+    }
+}

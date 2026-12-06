@@ -1,0 +1,7 @@
+@use "./mixins-__variable" as *;
+// opacity 和 transform
+@mixin keyframes($opacity,$transform,){
+    opacity:$opacity;
+    -webkit-transform:$transform;
+    transform:$transform;
+}

@@ -1,0 +1,61 @@
+/*
+ * funxui 入口：由 base + element + components 组合而成。
+ * 发布产物见 deno task build:funxui → assets/funxui.css。
+ */
+@use "./base/mixins" as *;
+@use "./base/theme";
+@use "./base/color" as *;
+@use "./base/fonts" as *;
+@use "./base/layout-type";
+@use "./base/layout-flex";
+@use "./base/layout-app";
+@use "./base/layout-containers";
+@use "./base/layout-grid";
+@use "./base/animation-animate";
+@use "./base/animation-transition";
+@use "./base/legacy-extra";
+
+@use "./element/button";
+@use "./element/icon";
+@use "./element/text";
+@use "./element/images";
+
+@use "./components/accordion";
+@use "./components/aside";
+@use "./components/avatar";
+@use "./components/breadcrumbs";
+@use "./components/card";
+@use "./components/checkbox";
+@use "./components/dialog";
+@use "./components/drawer";
+@use "./components/dropdown";
+@use "./components/footer";
+@use "./components/frame-manager";
+@use "./components/header";
+@use "./components/input";
+@use "./components/label";
+@use "./components/loading";
+@use "./components/main";
+@use "./components/menus";
+@use "./components/message";
+@use "./components/model3d";
+@use "./components/module";
+@use "./components/nav";
+@use "./components/open-folder";
+@use "./components/paginations";
+@use "./components/progress";
+@use "./components/radio";
+@use "./components/searchs";
+@use "./components/swiper";
+@use "./components/switch";
+@use "./components/tab";
+@use "./components/tables";
+@use "./components/textarea";
+@use "./components/tooltip";
+@use "./components/upload";
+@use "./components/video";
+
+@use "./components/legacy-vg";
+
+@include color;
+@include fonts;
