@@ -1,11 +1,5 @@
 @import "tailwindcss";
 
-.liuwenhao {
- @import "./liuwenhao/base.css";
-}
-.lizhixian {
- @import "./lizhixian/base.css";
-}
 .djh {
  @import "./djh/base.css";
 }
