@@ -9,12 +9,19 @@ on:
 permissions:
   contents: read
 
+env:
+  CDN_BASE: https://packages.funxdata.com
+  PACKAGE_NAME: stylesheet
+  S3_BUCKET: packages
+  UPYUN_ENDPOINT: https://v0.api.upyun.com
+
 jobs:
   publish:
-    name: Publish S3
+    name: Publish to CDN
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Verify version
         shell: bash
@@ -22,12 +29,204 @@ jobs:
           set -euo pipefail
           version=$(node -p "require('./dytes.json').version")
           if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME#v}" != "${version}" ]; then
-            echo "tag ${GITHUB_REF_NAME} 与 dytes.json ${version} 不一致" >&2
+            echo "::error::tag ${GITHUB_REF_NAME} 与 dytes.json ${version} 不一致"
             exit 1
           fi
+          echo "VERSION=${version}" >> "${GITHUB_ENV}"
+          echo "本次发布版本: ${version}"
 
       - name: Publish to S3
-        uses: dytescn/dytes@v0.1.9
+        uses: dytescn/dytes@v0.2.33
         with:
           command: publish
           args: --force
+
+      - name: Fix Content-Type on CDN objects
+        id: mime
+        shell: bash
+        env:
+          UPYUN_OPERATOR: ${{ secrets.UPYUN_OPERATOR }}
+          UPYUN_PASSWORD: ${{ secrets.UPYUN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${UPYUN_OPERATOR:-}" ] || [ -z "${UPYUN_PASSWORD:-}" ]; then
+            echo "mime_fixed=false" >> "${GITHUB_OUTPUT}"
+            echo "::warning::未配置 UPYUN_OPERATOR / UPYUN_PASSWORD，跳过 Content-Type 修正。浏览器会拒绝 application/octet-stream 的样式表；配置 Secrets 后请发布新版本。"
+            exit 0
+          fi
+
+          node -e '
+            const manifest = require("./dytes.json");
+            for (const [local, remote] of Object.entries(manifest.exports)) {
+              console.log(`${local}\t${remote}`);
+            }
+          ' > "${RUNNER_TEMP}/exports.tsv"
+
+          # dytes 通过 S3 兼容接口上传时没有写 Content-Type，又拍云会默认返回
+          # application/octet-stream，导致 <link rel="stylesheet"> 被浏览器拒绝。
+          # 这里改用又拍云 REST API 重新上传，并在请求头写入正确的 Content-Type。
+          while IFS=$'\t' read -r local_path remote; do
+            local_path="${local_path#./}"
+            case "$remote" in
+              *.css) ctype="text/css; charset=utf-8"; cache="public, max-age=31536000, immutable" ;;
+              *.js) ctype="application/javascript; charset=utf-8"; cache="no-cache, max-age=60" ;;
+              *.json) ctype="application/json; charset=utf-8"; cache="no-cache, max-age=60" ;;
+              *.woff2) ctype="font/woff2"; cache="public, max-age=31536000, immutable" ;;
+              *.woff) ctype="font/woff"; cache="public, max-age=31536000, immutable" ;;
+              *.ttf) ctype="font/ttf"; cache="public, max-age=31536000, immutable" ;;
+              *.eot) ctype="application/vnd.ms-fontobject"; cache="public, max-age=31536000, immutable" ;;
+              *.svg) ctype="image/svg+xml"; cache="public, max-age=31536000, immutable" ;;
+              *.png) ctype="image/png"; cache="public, max-age=31536000, immutable" ;;
+              *) ctype="application/octet-stream"; cache="public, max-age=31536000, immutable" ;;
+            esac
+
+            key="webs/${PACKAGE_NAME}/${VERSION}/${remote}"
+            echo "修正元数据: ${key} -> ${ctype}"
+            code=$(curl -sS -u "${UPYUN_OPERATOR}:${UPYUN_PASSWORD}" \
+              -X PUT \
+              --data-binary @"${local_path}" \
+              -H "Content-Type: ${ctype}" \
+              -H "Cache-Control: ${cache}" \
+              -o "${RUNNER_TEMP}/upyun-put.body" \
+              -w "%{http_code}" \
+              "${UPYUN_ENDPOINT}/${S3_BUCKET}/${key}")
+            if [ "${code}" != "200" ] && [ "${code}" != "201" ]; then
+              echo "::error::又拍云上传失败 ${key}: HTTP ${code}"
+              cat "${RUNNER_TEMP}/upyun-put.body" || true
+              exit 1
+            fi
+          done < "${RUNNER_TEMP}/exports.tsv"
+
+          echo "mime_fixed=true" >> "${GITHUB_OUTPUT}"
+
+      - name: Verify CDN artifacts
+        shell: bash
+        env:
+          MIME_FIXED: ${{ steps.mime.outputs.mime_fixed }}
+        run: |
+          set -euo pipefail
+
+          node -e '
+            const manifest = require("./dytes.json");
+            for (const [local, remote] of Object.entries(manifest.exports)) {
+              console.log(`${local}\t${remote}`);
+            }
+          ' > "${RUNNER_TEMP}/exports.tsv"
+
+          base="${CDN_BASE}/webs/${PACKAGE_NAME}/${VERSION}"
+          summary="${RUNNER_TEMP}/cdn-summary.md"
+          {
+            echo "### CDN 校验（${VERSION}）"
+            echo
+            echo "| 文件 | HTTP | Content-Type | SHA-256 | 结果 |"
+            echo "| --- | --- | --- | --- | --- |"
+          } > "${summary}"
+
+          failures=0
+          while IFS=$'\t' read -r local_path remote; do
+            local_path="${local_path#./}"
+            url="${base}/${remote}"
+            tmp="${RUNNER_TEMP}/verify-${remote//\//_}"
+            expected=$(git cat-file blob "HEAD:${local_path}" | sha256sum | awk '{print $1}')
+
+            code=000
+            for _ in $(seq 1 12); do
+              code=$(curl -sS --max-time 30 -o "${tmp}" -w "%{http_code}" "${url}" || true)
+              code="${code:-000}"
+              [ "${code}" = "200" ] && break
+              sleep 5
+            done
+
+            ctype=$(curl -sSI --max-time 30 "${url}" \
+              | tr -d '\r' \
+              | awk -F': ' 'tolower($1) == "content-type" {print $2; exit}')
+
+            actual=""
+            result="ok"
+            if [ "${code}" != "200" ]; then
+              result="HTTP ${code}"
+            elif [ ! -s "${tmp}" ]; then
+              result="内容为空"
+            else
+              actual=$(sha256sum "${tmp}" | awk '{print $1}')
+              if [ "${actual}" != "${expected}" ]; then
+                result="内容摘要不一致"
+              fi
+            fi
+
+            case "$remote" in
+              *.css) expected_ctype="text/css" ;;
+              *.js) expected_ctype="application/javascript" ;;
+              *.json) expected_ctype="application/json" ;;
+              *.woff2) expected_ctype="font/woff2" ;;
+              *.woff) expected_ctype="font/woff" ;;
+              *.ttf) expected_ctype="font/ttf" ;;
+              *.eot) expected_ctype="application/vnd.ms-fontobject" ;;
+              *.svg) expected_ctype="image/svg+xml" ;;
+              *.png) expected_ctype="image/png" ;;
+              *) expected_ctype="" ;;
+            esac
+
+            actual_ctype="${ctype%%;*}"
+            actual_ctype="${actual_ctype% }"
+            if [ -n "${expected_ctype}" ] && [ "${actual_ctype}" != "${expected_ctype}" ]; then
+              if [ "${MIME_FIXED}" = "true" ]; then
+                result="Content-Type=${ctype:-缺失}，应为 ${expected_ctype}"
+              else
+                echo "::warning::${remote} 的 Content-Type 为 ${ctype:-缺失}，应为 ${expected_ctype}；未配置 S3 凭据，无法修正。"
+              fi
+            fi
+
+            if [ "${result}" != "ok" ]; then
+              failures=$((failures + 1))
+              echo "::error::${remote}: ${result} (${url})"
+            else
+              echo "通过: ${remote} (${ctype})"
+            fi
+
+            echo "| ${remote} | ${code} | ${ctype:-缺失} | ${actual:--} | ${result} |" >> "${summary}"
+          done < "${RUNNER_TEMP}/exports.tsv"
+
+          {
+            echo
+            echo "索引：${CDN_BASE}/webs/packages.json"
+            echo
+            echo "产物根地址：${base}/"
+          } >> "${summary}"
+          cat "${summary}" >> "${GITHUB_STEP_SUMMARY}"
+
+          if [ "${failures}" -ne 0 ]; then
+            echo "::error::CDN 校验失败：${failures} 个文件不可用或内容不一致"
+            exit 1
+          fi
+
+          # packages.json 可能仍被 CDN 缓存（最长 8 天），这里只告警不阻塞发布。
+          index_version=$(curl -sS --max-time 30 "${CDN_BASE}/webs/packages.json" \
+            | node -e '
+                let raw = "";
+                process.stdin.on("data", (chunk) => raw += chunk);
+                process.stdin.on("end", () => {
+                  try {
+                    const data = JSON.parse(raw);
+                    const hit = Object.values(data.packages || {}).find((p) => p.name === "stylesheet");
+                    process.stdout.write(hit ? hit.version : "");
+                  } catch {
+                    process.stdout.write("");
+                  }
+                });
+              ' || true)
+          if [ "${index_version}" != "${VERSION}" ]; then
+            echo "::warning::packages.json 仍返回 ${index_version:-未知版本}（CDN 缓存最长 8 天）；最新版本以 https://raw.githubusercontent.com/funxdata/stylesheet/main/dytes.json 为准。"
+          fi
+
+      - name: Publish summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### 发布结果"
+            echo
+            echo "- 版本：${VERSION:-unknown}"
+            echo "- CDN：${CDN_BASE}/webs/${PACKAGE_NAME}/${VERSION:-unknown}/"
+            echo "- Content-Type 修正：${{ steps.mime.outputs.mime_fixed || '未执行' }}（true=已修正，false=缺少 Secrets）"
+          } >> "${GITHUB_STEP_SUMMARY}"
