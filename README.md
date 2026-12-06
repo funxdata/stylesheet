@@ -39,6 +39,18 @@ https://github.com/funxdata/stylesheet.git
 
 #### 运行与开发
 
+样式开发依赖 `@funxdata/template`，可直接导入页面模板：
+
+```ts
+import { app_tpl } from "@funxdata/template/uitpl";
+```
+
+首次安装如果被 Deno 的最小依赖年龄策略拦截，可执行：
+
+```bash
+deno install --minimum-dependency-age 0
+```
+
 * 启动服务
 
 ```
