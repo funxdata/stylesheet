@@ -35,16 +35,17 @@
 
 ```html
 <button class="vg-btn btn-icons btn-size-sm" type="button" title="更多">
-  <i class="vg-icon ic-dots"></i>
+  <i class="vg-icon icon-dots"></i>
 </button>
 
 <button class="vg-btn btn-type-brand btn-size-md">
-  <i class="vg-icon ic-plus"></i>
+  <i class="vg-icon icon-plus"></i>
   <span>新建</span>
 </button>
 ```
 
-图标统一使用 `vg-icon ic-*`，不要混用 SVG 字体与图标字体（除非业务明确需要）。
+图标统一使用 `vg-icon icon-*`，图标类由 [`funxdata/icons`](https://github.com/funxdata/icons)
+提供，不要混用 SVG 字体与图标字体（除非业务明确需要）。
 
 ## 状态
 
@@ -61,7 +62,7 @@
 template 的 `tpl_action` 会自动生成按钮或链接：
 
 ```ts
-{ key: "create", title: "新建", icon: "ic-plus", variant: "brand", size: "md" }
+{ key: "create", title: "新建", icon: "icon-plus", variant: "brand", size: "md" }
 ```
 
 渲染结果就是 `vg-btn btn-type-brand btn-size-md`。业务侧只需要处理 `data-action`。

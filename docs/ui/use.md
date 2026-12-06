@@ -9,13 +9,65 @@
 <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/funxui.css">
 ```
 
-图标字体样式不在本仓库发布，改由
-[`funxdata/icons`](https://github.com/funxdata/icons) 提供。
+图标字体由独立的 dytes `web` 包 [`icons`](https://github.com/funxdata/icons)
+提供，支持 CDN 与本地两种使用模式，见下一节。
 
 需要用 `fetch` 或打包工具管理版本时，文件清单与索引查询方式见
 [`cdn.md`](./cdn.md)。
 
-## 2. 使用 token
+## 2. 图标：CDN 与本地两种模式
+
+图标类使用 `icon-*` 前缀，例如：
+
+```html
+<i class="icon-home"></i>
+```
+
+### 2.1 CDN 模式
+
+直接在页面中引入：
+
+```html
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css">
+```
+
+- 适合文档站、临时页面和不使用 dytes 的项目。
+- 升级时修改 URL 中的版本号。
+- `ic.css` 与 `ic.woff2` 等字体文件在同一版本目录，浏览器会自动加载。
+
+### 2.2 本地模式（dytes 安装）
+
+在 `dytes.json` 中声明依赖（本仓库已配置）：
+
+```json
+"dependencies-web": {
+  "icons": "0.1.0"
+}
+```
+
+或直接安装：
+
+```bash
+dytes install web icons@0.1.0
+```
+
+安装后产物位于应用根目录的 `web/icons/`，页面引用本地文件：
+
+```html
+<link rel="stylesheet" href="/web/icons/ic.css">
+```
+
+- 适合桌面应用、内网和离线部署。
+- 安装后不再依赖 CDN；版本由 `dytes.json` / `dytes.lock` 管理。
+
+| 对比项 | CDN 模式 | 本地模式 |
+| --- | --- | --- |
+| 页面引用 | `https://packages.funxdata.com/webs/icons/<version>/ic.css` | `/web/icons/ic.css` |
+| 版本管理 | URL 中的版本号 | `dytes.json` / `dytes.lock` |
+| 离线可用 | 否 | 是 |
+| 适用场景 | 文档站、轻量页面 | 桌面应用、内网部署 |
+
+## 3. 使用 token
 
 ```css
 .card {
@@ -28,17 +80,17 @@
 
 不要在业务样式里写 `#1D4ED8` 这类色值，改为 `var(--primary)`。
 
-## 3. 使用组件类
+## 4. 使用组件类
 
 ```html
 <button class="vg-btn btn-type-brand btn-size-md">保存</button>
-<span class="vg-icon ic-search"></span>
+<i class="icon-search"></i>
 ```
 
-`vg-*` 来自 `funxui.css`；`ic-*` 图标字体样式由
-[`funxdata/icons`](https://github.com/funxdata/icons) 提供。
+`vg-*` 来自 `funxui.css`；`icon-*` 图标类由
+[`funxdata/icons`](https://github.com/funxdata/icons) 提供（用法见第 2 节）。
 
-## 4. 页面模板
+## 5. 页面模板
 
 页面结构类 `tpl-*` 不属于本仓库，由独立的
 [`funxdata/template`](https://github.com/funxdata/template) 仓库提供。安装后直接使用：
@@ -52,7 +104,7 @@ template 只输出 class，`tpl-*` 等样式由本仓库发布的 `funxui.css` �
 
 本仓库只负责样式产物，不再包含 `template` 子模块。
 
-## 5. 主题切换
+## 6. 主题切换
 
 主题通过根节点 class 控制：
 
@@ -64,7 +116,7 @@ template 只输出 class，`tpl-*` 等样式由本仓库发布的 `funxui.css` �
 
 `light` / `dark` 目前共用同一组变量名，切换时只覆盖变量值。
 
-## 6. 开发方式
+## 7. 开发方式
 
 - 本仓库：`deno task view` 启动文档站
 - 发布与 CDN 缓存说明：[`cdn.md`](./cdn.md)
