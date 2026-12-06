@@ -17,7 +17,6 @@
 ```text
 styles/
 ├── styles.css          # 文档站入口（Tailwind + light/dark）
-├── style.css           # 历史主题入口（目前只剩 djh）
 ├── light.css           # 亮色主题入口
 ├── dark.css            # 暗色主题入口
 ├── light/              # 亮色变量与基础样式
@@ -25,10 +24,9 @@ styles/
 │   ├── fonts.css
 │   └── header.css
 ├── dark/               # 暗色变量与基础样式
-├── chat/               # chat 模板样式源
-│   ├── app.css         # Tailwind 入口
-│   └── legacy.css      # #chat-container 作用域样式
-└── djh/                # 历史主题
+└── chat/               # chat 模板样式源
+    ├── app.css         # Tailwind 入口
+    └── legacy.css      # #chat-container 作用域样式
 assets/                 # 发布产物
 src/                    # 文档站运行代码
 docs/                   # 文档
@@ -70,16 +68,17 @@ styles/tpl/
 当前 `styles/chat/` 可以迁移到 `styles/tpl/chat/`，但迁移时必须同步更新 `app.css` 里的
 `@source "../"` 路径，否则 Tailwind 扫描不到模板类名。
 
-### 3.3 移除 liuwenhao、lizhixian
+### 3.3 移除历史个人主题
 
 已执行：
 
 - 删除 `styles/liuwenhao/`
 - 删除 `styles/lizhixian/`
-- 清理 `styles/style.css` 中的对应引用
+- 删除 `styles/djh/`
+- 删除只包含历史主题引用的 `styles/style.css`
 - 更新 `docs/ui/color.md` 的历史主题说明
 
-`djh/` 也属于历史主题，建议后续评估是否一并移除；如果保留，应明确它不属于主线。
+`styles/` 下现在只保留主线主题（`light/`、`dark/`）、chat 模板样式和文档站入口。
 
 ### 3.4 light / dark 主题目录
 
@@ -124,7 +123,7 @@ styles/entries/
 
 1. **新增模块不再写 Tailwind 指令**，优先使用原生 CSS 变量和分层 CSS；
 2. 把 `funxdocs.css` 里的布局工具类替换为文档站专用原生类（如 `doc-shell`、`doc-content`）；
-3. 把 `styles/styles.css`、`styles/style.css`、`styles/chat/app.css` 里的
+3. 把 `styles/styles.css`、`styles/chat/app.css` 里的
    `@import "tailwindcss"` 移除；
 4. 从 `deno.json` 移除 `tailwindcss` 依赖；
 5. 重新生成产物并做视觉回归。
@@ -148,7 +147,7 @@ styles/entries/
    - SHA-256、MIME、CDN 可访问性校验（发布流程已有基础）。
 5. **视觉回归测试**：用 Playwright 对文档站和关键组件截图对比，避免布局/主题改动无人发现。
 6. **版本策略**：新增入口或文件用 minor；重命名/删除 class 或产物用 major，或至少保留一个版本的兼容别名（例如 `chat.css` → `funxchat.css`）。
-7. **主题变量收敛**：删除历史主题里与主线重复的 `color.css`，只保留 `light/`、`dark/` 两套。
+7. **主题变量收敛**：历史个人主题已全部移除，主题目录只保留 `light/`、`dark/` 两套。
 8. **按需发布**：业务产物不要包含文档站样式；`funxdocs.css` 只发布给文档站使用。
 9. **构建工具锁定**：如果短期仍保留 Tailwind，锁定版本并记录在 `deno.json`，避免工具链漂移导致产物变化。
 10. **浏览器基线**：明确 Chrome/Edge 100+、Safari 15.4+，继续使用 `color-mix()`、`clamp()` 等现代 CSS，并在文档中记录降级策略。
