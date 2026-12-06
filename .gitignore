@@ -138,5 +138,6 @@ package-lock.json
 deno.lock
 .DS_Store
 publish*
-# 已移除的组件模板子模块，目录可能仍留在本地
+# 已移除的子模块目录，避免本地残留被误提交
 /template/
+/icons/
