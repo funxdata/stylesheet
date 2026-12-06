@@ -65,6 +65,8 @@ deno install --minimum-dependency-age 0
 
 * 样式库架构与改进建议：[`docs/dev/styles.md`](./docs/dev/styles.md)
 
+* vango-ui 对比与开发框架评审：[`docs/dev/architecture-review.md`](./docs/dev/architecture-review.md)
+
 #### 发布
 
 发布由 tag 触发，GitHub Actions 会同步到 CDN、修正 `Content-Type` 并校验产物可访问：
