@@ -40,13 +40,15 @@
 
 ## 4. 页面模板
 
-页面结构类 `tpl-*` 不属于本仓库，已移到独立的
-[`funxdata/template`](https://github.com/funxdata/template) 仓库：
+页面结构类 `tpl-*` 不属于本仓库，由独立的
+[`funxdata/template`](https://github.com/funxdata/template) 仓库提供。安装后直接使用：
 
 ```ts
 import { app_tpl } from "@funxdata/template/uitpl";
-import { bindTemplateStyles } from "@funxdata/template/uistyles";
 ```
+
+template 只输出 class，`tpl-*` 等样式由本仓库发布的 `funxui.css` 提供，
+不再需要 `bindTemplateStyles()`。
 
 本仓库只负责样式产物，不再包含 `template` 子模块。
 
