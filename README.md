@@ -63,6 +63,8 @@ deno install --minimum-dependency-age 0
 
 * 调试模式说明（热刷新、已知问题）：[`docs/dev/view.md`](./docs/dev/view.md)
 
+* 样式库架构与改进建议：[`docs/dev/styles.md`](./docs/dev/styles.md)
+
 #### 发布
 
 发布由 tag 触发，GitHub Actions 会同步到 CDN、修正 `Content-Type` 并校验产物可访问：
