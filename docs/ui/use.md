@@ -6,17 +6,26 @@
 
 ```html
 <!-- 基础 UI 组件（button、input 等） -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.7/funxui.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.8/funxui.css">
 ```
 
 文档网站还需要额外引入文档专用样式：
 
 ```html
 <!-- 文档网站专用：布局 + markdown 排版 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.7/funxdocs.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.8/funxdocs.css">
 ```
 
 业务项目只需要 `funxui.css`，不要引入 `funxdocs.css`。
+
+调试或渲染 chat 类型模板时，再额外引入：
+
+```html
+<!-- chat 模板专用 -->
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.8/funxchat.css">
+```
+
+普通页面不要引入 `funxchat.css`。
 
 图标字体由独立的 dytes `web` 包 [`icons`](https://github.com/funxdata/icons)
 提供，支持 CDN 与本地两种使用模式，见下一节。
