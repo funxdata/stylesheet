@@ -17,7 +17,7 @@ curl -fsSL https://raw.githubusercontent.com/funxdata/stylesheet/main/dytes.json
   | node -pe 'JSON.parse(require("fs").readFileSync(0, "utf8")).version'
 ```
 
-当前文档示例版本：`1.0.6`。
+当前文档示例版本：`1.0.7`。
 
 ## 2. 文件清单
 
@@ -26,8 +26,13 @@ CDN 路径规则：`webs/stylesheet/<version>/<file>`，与 `dytes.json` 的 `ex
 
 | 文件 | 用途 | Content-Type |
 | --- | --- | --- |
-| `funxui.css` | 设计 token 与 `vg-*` 组件样式 | `text/css; charset=utf-8` |
+| `funxui.css` | 最基础的 UI 组件样式（button、input 等） | `text/css; charset=utf-8` |
+| `funxdocs.css` | 文档网站专用：布局与 markdown 排版 | `text/css; charset=utf-8` |
 | `chat.css` | 聊天类页面样式（按需） | `text/css; charset=utf-8` |
+
+业务项目引入 `funxui.css`（需要聊天样式时再加 `chat.css`）；文档网站需要同时引入
+`funxui.css` 和 `funxdocs.css`。`funxdocs.css` 包含文档站布局与 markdown 排版，
+不要用于业务页面。
 
 图标字体由独立的 dytes `web` 包 [`icons`](https://github.com/funxdata/icons)
 提供，包名 `icons`，当前版本 `0.1.0`，class 前缀为 `icon-*`。
@@ -72,10 +77,12 @@ CDN 路径规则：`webs/stylesheet/<version>/<file>`，与 `dytes.json` 的 `ex
 把 `<version>` 换成第 1 节查到的最新版本：
 
 ```html
-<!-- 设计 token + 组件样式 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/funxui.css">
+<!-- 基础 UI 组件 -->
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.7/funxui.css">
 <!-- 聊天类页面（按需） -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/chat.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.7/chat.css">
+<!-- 文档网站专用（业务项目不要引入） -->
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.7/funxdocs.css">
 <!-- 图标字体：CDN 模式（本地模式见 2.2） -->
 <link rel="stylesheet" href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css">
 ```
@@ -104,10 +111,10 @@ CDN 路径规则：`webs/stylesheet/<version>/<file>`，与 `dytes.json` 的 `ex
 发布由 tag 触发（也可以在 Actions 里手动 `workflow_dispatch`）：
 
 ```bash
-# 1. 修改 dytes.json 的 version，例如 1.0.6
+# 1. 修改 dytes.json 的 version，例如 1.0.7
 # 2. 提交后打 tag
-git tag v1.0.6
-git push origin v1.0.6
+git tag v1.0.7
+git push origin v1.0.7
 ```
 
 Actions 会依次执行：
@@ -145,11 +152,11 @@ MIME 检查，会拒绝应用这种响应。
 
 ```bash
 # 检查状态、类型与缓存头
-curl -sI https://packages.funxdata.com/webs/stylesheet/1.0.6/funxui.css
+curl -sI https://packages.funxdata.com/webs/stylesheet/1.0.7/funxui.css
 
 # 校验内容与 git 一致
 git show HEAD:assets/funxui.css | sha256sum
-curl -s https://packages.funxdata.com/webs/stylesheet/1.0.6/funxui.css | sha256sum
+curl -s https://packages.funxdata.com/webs/stylesheet/1.0.7/funxui.css | sha256sum
 ```
 
 常见问题：

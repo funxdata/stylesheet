@@ -5,9 +5,18 @@
 在 `index.html` 中按顺序引入版本化地址（版本号见 [`cdn.md`](./cdn.md#1-最新版本)）：
 
 ```html
-<!-- 设计 token + 组件样式 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.6/funxui.css">
+<!-- 基础 UI 组件（button、input 等） -->
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.7/funxui.css">
 ```
+
+文档网站还需要额外引入文档专用样式：
+
+```html
+<!-- 文档网站专用：布局 + markdown 排版 -->
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.7/funxdocs.css">
+```
+
+业务项目只需要 `funxui.css`，不要引入 `funxdocs.css`。
 
 图标字体由独立的 dytes `web` 包 [`icons`](https://github.com/funxdata/icons)
 提供，支持 CDN 与本地两种使用模式，见下一节。
