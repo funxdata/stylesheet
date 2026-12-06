@@ -6,7 +6,7 @@ Piksel UI 是 funxdata 的前端设计语言与组件样式集合，面向中后
 | 层 | 位置 | 作用 |
 | --- | --- | --- |
 | 设计 token | `stylesheet/styles/light/color.css`、`fonts.css` | 颜色、字号等基础变量 |
-| 组件样式 | `funxui.css`、`chat.css`（CDN 版本化产物） | `vg-*`、`btn-*` 等控件；`ic-*` 图标字体由 [`@funxdata/icons`](https://github.com/funxdata/icons) 提供 |
+| 组件样式 | `funxui.css`、`chat.css`（CDN 版本化产物） | `vg-*`、`btn-*` 等控件；`icon-*` 图标字体由 [`@funxdata/icons`](https://github.com/funxdata/icons) 提供 |
 | 页面结构 | [`@funxdata/template`](https://github.com/funxdata/template) | `tpl-*` 页面骨架，独立仓库维护 |
 
 ## 设计原则
