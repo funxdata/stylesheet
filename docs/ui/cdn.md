@@ -130,5 +130,5 @@ curl -s https://packages.funxdata.com/webs/stylesheet/1.0.6/funxui.css | sha256s
 
 | 仓库 | 关系 |
 | --- | --- |
-| [`funxdata/icons`](https://github.com/funxdata/icons) | 图标 SVG 源文件（本仓库 `icons` 子模块）；构建产物为 `assets/funxicon.css` 与 `assets/icons.*` |
+| [`funxdata/icons`](https://github.com/funxdata/icons) | 图标 SVG 源文件（独立仓库）；本仓库只保留构建产物 `assets/funxicon.css` 与 `assets/icons.*` |
 | [`funxdata/template`](https://github.com/funxdata/template) | 组件模板独立仓库，不再作为本仓库的子模块 |
