@@ -9,6 +9,9 @@
   ],
   "author": "funxdata",
   "type": "web",
+  "dependencies-web": {
+    "icons": "0.1.0"
+  },
   "exports": {
     "./assets/funxui.css": "funxui.css",
     "./assets/chat.css": "chat.css"
