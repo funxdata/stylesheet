@@ -7,6 +7,7 @@
 | 文件 | 说明 |
 | --- | --- |
 | [no-inline-template.md](./no-inline-template.md) | `src/` 内禁止手写 div 等模板结构，只能引用 `@funxdata/template`；缺失时向 template 仓库提 issue |
+| [no-verify-during-dev.md](./no-verify-during-dev.md) | 开发过程中直接修改，不跑自动验证；由用户通过页面变化确认 |
 
 ## 约定
 

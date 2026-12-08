@@ -209,7 +209,7 @@
         // }
         button{
             --link-button-background: rgba($black, 1);
-            --link-button-color: $white;
+            --link-button-color: #{$white};
             background: var(--link-button-background);
             color: var(--link-button-color);
             border-color: var(--link-button-background);
@@ -306,7 +306,7 @@
 // 素材图片card
 .cards-content-material{
     --cards-content-material-image-size: 10rem;
-    --cards-content-material-border-radius: $border-radius-lg;
+    --cards-content-material-border-radius: #{$border-radius-lg};
     position: relative;
     display: inline-flex;
     flex-direction: column;
@@ -410,7 +410,7 @@
     }
     // 遮罩层
     &:after{
-        --cards-content-material-border-radius: $border-radius-lg;
+        --cards-content-material-border-radius: #{$border-radius-lg};
         content: ' ';
         display: none;
         position: absolute;
