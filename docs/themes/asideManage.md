@@ -96,7 +96,7 @@ Paginations AsideManage-data：
 import template from 'template';
 import { asideManage } from 'fx-pages/module/asideManage';
 const data = {
-    logoUrl: 'https://book.funxdata.com/public/img/webmanage/logo-sm.png',
+    logoUrl: '/assets/logo.png',
     menuItems: [
         { iconName: "home", text: "首页" },
         { iconName: "project", text: "项目" },
@@ -112,7 +112,7 @@ let oAsideMenus = oAsideContainer.querySelector("[fxtag='aside_tab']") as HTMLEl
 let oAsideAvatar = oAsideContainer.querySelector("[fxtag='asideAvatar']") as HTMLElement;
 
 // 渲染aside一级列表
-oAsideAvatar.style.backgroundImage = "url('https://book.funxdata.com/public/img/webmanage/AI.png')"
+oAsideAvatar.style.backgroundImage = "url('/assets/avatar.svg')"
 template.nodeRenderFor(asideManage.child, data.menuItems, oAsideMenus);
 ```
 
@@ -125,7 +125,7 @@ template.nodeRenderFor(asideManage.child, data.menuItems, oAsideMenus);
 
     <aside class="vg-asides rowcolumn" fxtag="aside">
         <div class="vg-asides-logo cursor-pointer" fxtag="logo">
-            <img src="{{logoUrl}}" alt="piksel"/>
+            <img src="/assets/logo.png" alt="piksel"/>
         </div>
         <div class="vg-menus flex1" fxtag="aside_tab">
             <li class="vg-menus-li {{select}}" fxtag="aside_tab_project">
@@ -146,7 +146,7 @@ template.nodeRenderFor(asideManage.child, data.menuItems, oAsideMenus);
   <div class="col-6 row align-center pcol-10">
     <aside class="vg-asides rowcolumn" fxtag="aside" style="height:100%">
         <a class="vg-asides-logo cursor-pointer" fxtag="logo">
-            <img src="https://book.funxdata.com/public/img/webmanage/logo-sm.png">
+            <img src="/assets/logo.png">
         </a>
         <ul class="vg-menus flex1" fxtag="aside_tab">
             <li class="vg-menus-li select" fxtag="aside_tab_project">
@@ -163,7 +163,7 @@ template.nodeRenderFor(asideManage.child, data.menuItems, oAsideMenus);
             </li>
         </ul>
         <div class="vg-dropdowns row justify-center mb-24">
-            <div style="background-image:url('https://book.funxdata.com/public/img/webmanage/AI.png')" class="vg-avatar-bg avatar-size-lg border-radius-max cursor-pointer vg-dropdowns-title" fxtag="asideAvatar"></div>
+            <div style="background-image:url('/assets/avatar.svg')" class="vg-avatar-bg avatar-size-lg border-radius-max cursor-pointer vg-dropdowns-title" fxtag="asideAvatar"></div>
             <div class="vg-dropdowns-content" fxtag="avatarMenu"></div>
         </div>
     </aside>

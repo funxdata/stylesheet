@@ -5,8 +5,8 @@
 #### 示例
 
 ```html
-<div class="vg-drawers">
-  <div class="vg-drawers-container">
+<div class="vg-drawers-container">
+  <div class="vg-drawers">
     <div class="vg-drawers-header">筛选条件</div>
     <div class="vg-drawers-body">
       <!-- 表单 / 筛选内容 -->
@@ -23,8 +23,8 @@
 
 | 类名 | 说明 |
 | --- | --- |
-| `vg-drawers` | 遮罩层 |
-| `vg-drawers-container` | 抽屉面板 |
+| `vg-drawers-container` | 遮罩层 |
+| `vg-drawers` | 抽屉面板 |
 | `vg-drawers-header` | 标题栏（含关闭） |
 | `vg-drawers-body` | 内容区，超出时内部滚动 |
 | `vg-drawers-footer` | 底部操作区 |

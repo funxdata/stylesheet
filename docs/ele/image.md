@@ -6,8 +6,10 @@
 
 ```html
 <img src="/assets/logo.png" alt="funxdata" width="120" />
+```
 
-<!-- 图片预览层 -->
+```html
+<!-- 图片预览层（全屏浮层，在文档中于预览框内静态呈现） -->
 <div class="vg-image-preview">
   <i class="vg-icon icon-close vg-image-preview-close" aria-label="关闭预览"></i>
   <img class="vg-image-preview-img" src="/assets/logo.png" alt="预览图" />

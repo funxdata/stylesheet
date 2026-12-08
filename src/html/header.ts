@@ -3,7 +3,7 @@ export const header = `
     <div class="doc-header-inner">
       <div class="doc-header-bar">
         <a href="/" class="doc-brand" aria-label="funxdata 首页">
-          <img src="https://uicdn.funxdata.com/assets/logo.png" alt="funxdata" />
+          <img src="/assets/logo.png" alt="funxdata" />
           <span class="doc-brand-badge">GUI</span>
         </a>
         <div class="doc-header-right">

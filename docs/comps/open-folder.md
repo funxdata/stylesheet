@@ -5,27 +5,29 @@
 #### 示例
 
 ```html
-<div class="vg-open-folder">
-  <div class="vg-open-folder-container">
-    <div class="vg-open-folder-content-header">
-      <div class="btn-group">
-        <button class="vg-btn btn-size-sm" type="button">
-          <i class="vg-icon icon-left" aria-hidden="true"></i>
-        </button>
-      </div>
-      <div class="path">
-        <ul class="vg-breadcrumbs">
-          <li class="vg-breadcrumbs-li"><a href="#">全部文件</a></li>
-          <li class="vg-breadcrumbs-li">项目资料</li>
-        </ul>
-      </div>
-    </div>
+<div class="vg-open-folder-container">
+  <div class="vg-open-folder">
     <div class="vg-open-folder-content">
-      <!-- 文件列表 -->
-    </div>
-    <div class="vg-open-folder-content-footer">
-      <button class="vg-btn">取消</button>
-      <button class="vg-btn btn-type-brand">确定</button>
+      <div class="vg-open-folder-content-header">
+        <div class="btn-group">
+          <button class="vg-btn btn-size-sm" type="button">
+            <i class="vg-icon icon-left" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="path">
+          <ul class="vg-breadcrumbs">
+            <li class="vg-breadcrumbs-li"><a href="#">全部文件</a></li>
+            <li class="vg-breadcrumbs-li">项目资料</li>
+          </ul>
+        </div>
+      </div>
+      <div class="vg-open-folder-content-list">
+        <!-- 文件列表 -->
+      </div>
+      <div class="vg-open-folder-content-footer">
+        <button class="vg-btn">取消</button>
+        <button class="vg-btn btn-type-brand">确定</button>
+      </div>
     </div>
   </div>
 </div>
@@ -35,12 +37,13 @@
 
 | 类名 | 说明 |
 | --- | --- |
-| `vg-open-folder` | 弹层遮罩 |
-| `vg-open-folder-container` | 面板容器 |
+| `vg-open-folder-container` | 弹层遮罩 |
+| `vg-open-folder` | 面板容器 |
+| `vg-open-folder-content` | 面板内容（纵向布局） |
 | `vg-open-folder-content-header` | 顶部：返回按钮 + 路径面包屑 |
 | `.btn-group` | 返回 / 刷新等按钮组 |
 | `.path` | 当前路径（复用 `vg-breadcrumbs`） |
-| `vg-open-folder-content` | 文件列表区 |
+| `vg-open-folder-content-list` | 文件列表区 |
 | `vg-open-folder-content-footer` | 底部操作 |
 
 #### 变体
