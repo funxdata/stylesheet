@@ -235,6 +235,10 @@ deno task view
 3. 表格默认横向滚动；需要满宽时给具体页面加容器类覆盖，不要改全局规则。
 4. `--bg-gray-50` 在暗色下是浅色，禁止直接用于 Markdown 背景。
 5. 删除旧 `assets/markdown.min.css` 后，不要再在页面里引用它。
+6. **标题字号规则写作 `html .markdown-body h1..h6`**：`funxdocs.css` 里的
+   `.light h1..h6` / `.dark h1..h6` 与 `.markdown-body h1..h6` 同优先级且后加载，
+   不加 `html` 前缀会被覆盖（实测 h1 会从 36px 变成 48px）。新增对标题的覆盖规则时，
+   同样需要保证优先级高于 `.light/.dark` 作用域规则。
 
 ---
 

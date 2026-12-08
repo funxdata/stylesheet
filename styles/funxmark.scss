@@ -213,7 +213,9 @@
   color: var(--fm-fg);
 }
 
-.markdown-body h1 {
+/* 标题字号加 html 前缀：funxdocs 的 `.light h1..h6` 与 `.markdown-body h1..h6`
+   同优先级且后加载，不加前缀会被覆盖 */
+html .markdown-body h1 {
   font-size: 2.25rem;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -221,25 +223,25 @@
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--fm-border-muted);
 }
-.markdown-body h2 {
+html .markdown-body h2 {
   font-size: 1.5rem;
   font-weight: 700;
   margin-top: 2.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--fm-border-muted);
 }
-.markdown-body h3 {
+html .markdown-body h3 {
   font-size: 1.25rem;
   margin-top: 2rem;
 }
-.markdown-body h4 {
+html .markdown-body h4 {
   font-size: 1rem;
   margin-top: 1.5rem;
 }
-.markdown-body h5 {
+html .markdown-body h5 {
   font-size: 0.875rem;
 }
-.markdown-body h6 {
+html .markdown-body h6 {
   font-size: 0.85rem;
   color: var(--fm-fg-muted);
 }
