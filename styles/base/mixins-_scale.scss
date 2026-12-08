@@ -1,0 +1,19 @@
+@use "./mixins-__variable" as *;
+@use "sass:math";
+
+// 定义缩放比例列表
+$scale-values: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100;
+
+// 使用循环生成缩放类
+@mixin generate-scale-classes($index) {
+    @if $index > 0 {
+        $value: nth($scale-values, $index);
+        .scale-#{$value} {
+            $scale: math.div($value, 100);
+            transform: scale($scale);
+        }
+        @include generate-scale-classes($index - 1);
+    }
+}
+
+@include generate-scale-classes(length($scale-values));

@@ -1,28 +1,14 @@
-export const icons_main = `
-<main class="vg-main-doc flex1 overflow-y markdown-body" id="icons-main">/main>
-`
-export const icons_title = `
-<div class="icons-main-titles" style="margin-top:50px;padding-bottom:10px">
-<div class="containers">
-<h1 class="titles h1 align-center not-border font-weight-xxl color-gray-900">PIKSEL ICONS</h1>
-<p class="explain margin-auto font-size-24 font-weight-sm color-gray-700 line-height-lg text-center mt-24">PIKSEL ICONS 图标库是一个通过技术驱动矢量图标样式的开源图标库，致力于构建高质量、统一化、可定义的图标资源。</p>
-<div class="pt-48">
-<ul class="icons-main-titles-images row justify-center mt-24" id="search-info">
-<li class="mr-12"><i class="vg-icon ic-align-center"></i></li>
-</ul>
-</div>
-</div>
-</div>
-`
-
-export const icons_infos = `<div class="icons-main-contents">
-                            <div class="containers" id="icons-all"></div>
-                            </div>`
-export const search_item = `
-<div id="iconsSearch" class="icons-main-contents-search mb-48 vg-searchs searchs-size-xxl searchs-block"><i class="search-icons vg-icon ic-search"></i>
-<input placeholder="搜索图标"><div class="asdfasd ml-12 cursor-pointer">Icons</div><div class="asdfasd ml-12 cursor-pointer">Number</div></div>
-`
-
-export const icons_view = `
-<div class="icons-main-contents-icons row" id="mianIcons"></div>
-`
+export const icons_page = `
+<main class="icons-page" id="icons-main">
+  <header class="icons-header">
+    <h1 class="icons-title">Piksel Icons</h1>
+    <p class="icons-desc">通过技术驱动矢量图标样式的开源图标库，致力于构建高质量、可统一化的图标资源。</p>
+    <label class="icons-search">
+      <i class="icon-search" aria-hidden="true"></i>
+      <input id="icons-search-input" type="search" placeholder="搜索图标" autocomplete="off" />
+    </label>
+    <p class="icons-meta" id="icons-meta">加载中…</p>
+  </header>
+  <div class="icons-grid" id="mianIcons"></div>
+</main>
+`;

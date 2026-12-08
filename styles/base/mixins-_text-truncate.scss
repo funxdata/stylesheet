@@ -1,0 +1,22 @@
+@use "./mixins-__variable" as *;
+//单行超出隐藏
+@mixin text-truncate {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.text-truncate {
+    @include text-truncate;
+}
+
+// 多行超出隐藏
+@mixin text-truncate-all($text-align: left, $number: 2) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    text-align: $text-align;
+    -webkit-line-clamp: $number;
+    -webkit-box-orient: vertical;
+}

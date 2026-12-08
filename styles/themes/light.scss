@@ -1,0 +1,7 @@
+@use "../base/color" as *;
+@use "../base/fonts" as *;
+
+@mixin theme {
+  @include color;
+  @include fonts;
+}

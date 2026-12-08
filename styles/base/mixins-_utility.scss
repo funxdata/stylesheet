@@ -1,0 +1,250 @@
+// 工具类 mixin：与 layout-type 的原子类共用同一份声明
+// 该文件由 src/tools/gen_utility.ts 自动生成，请勿手工修改
+@use "./mixins-__variable" as *;
+@use "./mixins-_visibility" as *;
+@use "./mixins-_overlay" as *;
+@use "./mixins-_scrollbar" as *;
+@use "./mixins-_text-truncate" as *;
+
+@mixin color-brand { color: var(--theme-brand) }
+@mixin color-warn { color: var(--theme-warn) }
+@mixin color-error { color: var(--theme-error) }
+@mixin color-info { color: var(--theme-info) }
+@mixin color-transparent { color: transparent }
+@mixin color-black { color: var(--color-black) }
+@mixin color-gray-900 { color: var(--color-gray-900) }
+@mixin color-gray-800 { color: var(--color-gray-800) }
+@mixin color-gray-700 { color: var(--color-gray-700) }
+@mixin color-gray-600 { color: var(--color-gray-600) }
+@mixin color-gray-500 { color: var(--color-gray-500) }
+@mixin color-gray-400 { color: var(--color-gray-400) }
+@mixin color-gray-300 { color: var(--color-gray-300) }
+@mixin color-gray-200 { color: var(--color-gray-200) }
+@mixin color-gray-100 { color: var(--color-gray-100) }
+@mixin color-gray-50 { color: var(--color-gray-50) }
+@mixin color-white { color: var(--color-white) }
+@mixin color-white-90 { color: var(--color-white-90) }
+@mixin color-white-80 { color: var(--color-white-80) }
+@mixin color-white-70 { color: var(--color-white-70) }
+@mixin color-white-60 { color: var(--color-white-60) }
+@mixin color-white-50 { color: var(--color-white-50) }
+@mixin color-white-40 { color: var(--color-white-40) }
+@mixin color-white-30 { color: var(--color-white-30) }
+@mixin color-white-20 { color: var(--color-white-20) }
+@mixin color-white-10 { color: var(--color-white-10) }
+@mixin color-white-9 { color: var(--color-white-9) }
+@mixin color-white-8 { color: var(--color-white-8) }
+@mixin color-white-7 { color: var(--color-white-7) }
+@mixin color-white-6 { color: var(--color-white-6) }
+@mixin color-white-5 { color: var(--color-white-5) }
+@mixin color-white-4 { color: var(--color-white-4) }
+@mixin color-white-3 { color: var(--color-white-3) }
+@mixin color-white-2 { color: var(--color-white-2) }
+@mixin color-white-1 { color: var(--color-white-1) }
+@mixin color-black-90 { color: var(--color-black-90) }
+@mixin color-black-80 { color: var(--color-black-80) }
+@mixin color-black-70 { color: var(--color-black-70) }
+@mixin color-black-60 { color: var(--color-black-60) }
+@mixin color-black-50 { color: var(--color-black-50) }
+@mixin color-black-40 { color: var(--color-black-40) }
+@mixin color-black-30 { color: var(--color-black-30) }
+@mixin color-black-20 { color: var(--color-black-20) }
+@mixin color-black-10 { color: var(--color-black-10) }
+@mixin color-black-9 { color: var(--color-black-9) }
+@mixin color-black-8 { color: var(--color-black-8) }
+@mixin color-black-7 { color: var(--color-black-7) }
+@mixin color-black-6 { color: var(--color-black-6) }
+@mixin color-black-5 { color: var(--color-black-5) }
+@mixin color-black-4 { color: var(--color-black-4) }
+@mixin color-black-3 { color: var(--color-black-3) }
+@mixin color-black-2 { color: var(--color-black-2) }
+@mixin color-black-1 { color: var(--color-black-1) }
+@mixin bg-brand { background-color: var(--theme-brand) }
+@mixin bg-warn { background-color: var(--theme-warn) }
+@mixin bg-error { background-color: var(--theme-error) }
+@mixin bg-info { background-color: var(--theme-info) }
+@mixin bg-transparent { background-color: transparent }
+@mixin bg-black { background-color: var(--color-black) }
+@mixin bg-gray-900 { background-color: var(--color-gray-900) }
+@mixin bg-gray-800 { background-color: var(--color-gray-800) }
+@mixin bg-gray-700 { background-color: var(--color-gray-700) }
+@mixin bg-gray-600 { background-color: var(--color-gray-600) }
+@mixin bg-gray-500 { background-color: var(--color-gray-500) }
+@mixin bg-gray-400 { background-color: var(--color-gray-400) }
+@mixin bg-gray-300 { background-color: var(--color-gray-300) }
+@mixin bg-gray-200 { background-color: var(--color-gray-200) }
+@mixin bg-gray-100 { background-color: var(--color-gray-100) }
+@mixin bg-gray-50 { background-color: var(--color-gray-50) }
+@mixin bg-white { background-color: var(--color-white) }
+@mixin bg-white-90 { background-color: var(--bg-white-90) }
+@mixin bg-white-80 { background-color: var(--bg-white-80) }
+@mixin bg-white-70 { background-color: var(--bg-white-70) }
+@mixin bg-white-60 { background-color: var(--bg-white-60) }
+@mixin bg-white-50 { background-color: var(--bg-white-50) }
+@mixin bg-white-40 { background-color: var(--bg-white-40) }
+@mixin bg-white-30 { background-color: var(--bg-white-30) }
+@mixin bg-white-20 { background-color: var(--bg-white-20) }
+@mixin bg-white-10 { background-color: var(--bg-white-10) }
+@mixin bg-white-9 { background-color: var(--bg-white-9) }
+@mixin bg-white-8 { background-color: var(--bg-white-8) }
+@mixin bg-white-7 { background-color: var(--bg-white-7) }
+@mixin bg-white-6 { background-color: var(--bg-white-6) }
+@mixin bg-white-5 { background-color: var(--bg-white-5) }
+@mixin bg-white-4 { background-color: var(--bg-white-4) }
+@mixin bg-white-3 { background-color: var(--bg-white-3) }
+@mixin bg-white-2 { background-color: var(--bg-white-2) }
+@mixin bg-white-1 { background-color: var(--bg-white-1) }
+@mixin bg-black-90 { background-color: var(--bg-black-90) }
+@mixin bg-black-80 { background-color: var(--bg-black-80) }
+@mixin bg-black-70 { background-color: var(--bg-black-70) }
+@mixin bg-black-60 { background-color: var(--bg-black-60) }
+@mixin bg-black-50 { background-color: var(--bg-black-50) }
+@mixin bg-black-40 { background-color: var(--bg-black-40) }
+@mixin bg-black-30 { background-color: var(--bg-black-30) }
+@mixin bg-black-20 { background-color: var(--bg-black-20) }
+@mixin bg-black-10 { background-color: var(--bg-black-10) }
+@mixin bg-black-9 { background-color: var(--bg-black-9) }
+@mixin bg-black-8 { background-color: var(--bg-black-8) }
+@mixin bg-black-7 { background-color: var(--bg-black-7) }
+@mixin bg-black-6 { background-color: var(--bg-black-6) }
+@mixin bg-black-5 { background-color: var(--bg-black-5) }
+@mixin bg-black-4 { background-color: var(--bg-black-4) }
+@mixin bg-black-3 { background-color: var(--bg-black-3) }
+@mixin bg-black-2 { background-color: var(--bg-black-2) }
+@mixin bg-black-1 { background-color: var(--bg-black-1) }
+@mixin font-size { font-size: $font-size-14; }
+@mixin font-size-md { font-size: $font-size-14; }
+@mixin font-size-10 { font-size: $font-size-10; }
+@mixin font-size-11 { font-size: $font-size-11; }
+@mixin font-size-12 { font-size: $font-size-12; }
+@mixin font-size-13 { font-size: $font-size-13; }
+@mixin font-size-14 { font-size: $font-size-14; }
+@mixin font-size-16 { font-size: $font-size-16; }
+@mixin font-size-18 { font-size: $font-size-18; }
+@mixin font-size-20 { font-size: $font-size-20; }
+@mixin font-size-24 { font-size: $font-size-24; }
+@mixin font-size-28 { font-size: $font-size-28; }
+@mixin font-size-32 { font-size: $font-size-32; }
+@mixin font-size-38 { font-size: $font-size-38; }
+@mixin font-size-40 { font-size: $font-size-40; }
+@mixin font-size-48 { font-size: $font-size-48; }
+@mixin font-weight-sm { font-weight:$font-weight-sm }
+@mixin font-weight { font-weight:$font-weight }
+@mixin font-weight-md { font-weight:$font-weight }
+@mixin font-weight-lg { font-weight:$font-weight-lg }
+@mixin font-weight-xl { font-weight:$font-weight-xl }
+@mixin font-weight-xxl { font-weight:$font-weight-xxl }
+@mixin line-height { line-height:$line-height; }
+@mixin line-height-md { line-height:$line-height; }
+@mixin align-left { text-align: left; }
+@mixin align-right { text-align: right; }
+@mixin align-center { text-align: center; }
+@mixin align-justify { text-align: justify;word-break: break-all; }
+@mixin text-left { text-align: left; }
+@mixin text-right { text-align: right; }
+@mixin text-justify { text-align: justify;word-break: break-all; }
+@mixin text-center { text-align: center; }
+@mixin text-overflow { @include text-truncate; }
+@mixin text-overflow-all { @include text-truncate-all; }
+@mixin word-break-all { word-break:break-all; }
+@mixin white-space-nowrap { white-space: nowrap; }
+@mixin white-space-normal { white-space: normal; }
+@mixin text-underline { text-decoration: underline; }
+@mixin outline-none { outline: none; }
+@mixin overflow-hidden { position: relative;overflow: hidden; }
+@mixin not-overflow { overflow: initial !important; }
+@mixin set-scrollbar { @include scrollbar; }
+@mixin set-scrollbar-transparent { @include scrollbar('#e0e2e1', 'none'); }
+@mixin h-0 { height: 0; }
+@mixin h-24 { height: 1.5rem; }
+@mixin h-28 { height: 1.75rem; }
+@mixin h-32 { height: 2rem; }
+@mixin h-36 { height: 2.25rem; }
+@mixin h-60 { height: 3.75rem; }
+@mixin h-64 { height: 4rem; }
+@mixin h-96 { height: 6rem; }
+@mixin h-128 { height: 8rem; }
+@mixin h-160 { height: 10rem; }
+@mixin h-240 { height: 15rem; }
+@mixin h-280 { height: 17.5rem; }
+@mixin h-336 { height: 21rem; }
+@mixin h-432 { height: 27rem; }
+@mixin h-100vh { height: 100vh; }
+@mixin h-auto { height: auto; }
+@mixin w-0 { width: 0; }
+@mixin w-24 { width: 1.5rem; }
+@mixin w-28 { width: 1.75rem; }
+@mixin w-32 { width: 2rem; }
+@mixin w-36 { width: 2.25rem; }
+@mixin w-60 { width: 3.75rem; }
+@mixin w-96 { width: 6rem; }
+@mixin w-128 { width: 8rem; }
+@mixin w-160 { width: 10rem; }
+@mixin w-240 { width: 15rem; }
+@mixin w-280 { width: 17.5rem; }
+@mixin w-336 { width: 21rem; }
+@mixin w-432 { width: 27rem; }
+@mixin w-100vw { width: 100vw; }
+@mixin w-auto { width: auto; }
+@mixin w-105 { width: 6.5625rem; }
+@mixin w-200 { width: 12.5rem; }
+@mixin mt-auto { margin-top: auto; }
+@mixin mr-auto { margin-right: auto; }
+@mixin mb-auto { margin-bottom: auto; }
+@mixin ml-auto { margin-left: auto; }
+@mixin m-auto { margin: auto; }
+@mixin mcol-auto { margin-left: auto;margin-right: auto; }
+@mixin mrow-auto { margin-top: auto;margin-bottom: auto; }
+@mixin margin-auto { margin-left: auto;margin-right: auto; }
+@mixin aspect-auto { aspect-ratio: auto; }
+@mixin aspect-square { aspect-ratio: 1/1; }
+@mixin aspect-video { aspect-ratio: 16/9; }
+@mixin aspect-image { aspect-ratio: 4/3; }
+@mixin border-radius { border-radius: $border-radius-md; }
+@mixin border-radius-sm { border-radius: $border-radius-sm; }
+@mixin border-radius-md { border-radius: $border-radius-md; }
+@mixin border-radius-lg { border-radius: $border-radius-lg; }
+@mixin border-radius-xl { border-radius: $border-radius-xl; }
+@mixin border-radius-xxl { border-radius: $border-radius-xxl; }
+@mixin border-radius-max { border-radius: $border-radius-max; }
+@mixin box-shadow { box-shadow: $box-shadow-sm; }
+@mixin box-shadow-top { box-shadow: $box-shadow-top; }
+@mixin box-shadow-right { box-shadow: $box-shadow-right; }
+@mixin box-shadow-bottom { box-shadow: $box-shadow-bottom; }
+@mixin box-shadow-left { box-shadow: $box-shadow-left; }
+@mixin box-shadow-col { box-shadow: $box-shadow-col; }
+@mixin box-shadow-row { box-shadow: $box-shadow-row; }
+@mixin box-shadow-all { box-shadow: $box-shadow-all; }
+@mixin box-shadow-min { box-shadow: $box-shadow-min; }
+@mixin box-shadow-xs { box-shadow: $box-shadow-xs; }
+@mixin box-shadow-md { box-shadow: $box-shadow-md; }
+@mixin box-shadow-lg { box-shadow: $box-shadow-lg; }
+@mixin display-block { display: block; }
+@mixin display-inline { display: inline; }
+@mixin display-inline-block { display: inline-block; }
+@mixin display-flex { display: flex; }
+@mixin display-inline-flex { display: inline-flex; }
+@mixin display-grid { display: grid; }
+@mixin display-table { display: table; }
+@mixin display-table-cell { display: table-cell; }
+@mixin display-none { display: none; }
+@mixin cursor-default { cursor: default; }
+@mixin cursor-pointer { cursor: pointer; }
+@mixin cursor-text { cursor: text; }
+@mixin userselect-none { user-select: none; }
+@mixin box-popout-shadow { @include overlay-box(); }
+@mixin hide { display: none !important }
+@mixin show { display: block !important }
+@mixin visibility-hide { @include visibility("hide"); }
+@mixin vis-hide { @include visibility("hide"); }
+@mixin visibility-show { @include visibility("show"); }
+@mixin vis-show { @include visibility("show"); }
+@mixin position-fixed { position: fixed; }
+@mixin position-sticky { position: sticky; }
+@mixin position-static { position: static; }
+@mixin position-relative { position: relative; }
+@mixin position-absolute { position: absolute; }
+@mixin top-0 { top: 0; }
+@mixin right-0 { right: 0; }
+@mixin bottom-0 { bottom: 0; }
+@mixin left-0 { left: 0; }

@@ -1,0 +1,107 @@
+@use "../base/mixins" as *;
+
+.vg-tooltip {
+  &::after {
+    @include border-radius;
+    @include font-size-13;
+    @include color-white;
+    content: attr(attr-tooltip);
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    width: max-content;
+    max-width: 16rem;
+    padding: 0.3125rem 0.625rem;
+    background: rgba($black, 0.8);
+    white-space: normal;
+    text-align: center;
+    line-height: 1.4;
+    transform: translateX(-50%);
+    z-index: 3;
+  }
+
+  &::before {
+    display: none;
+    content: "";
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform: translate(-50%, -100%);
+    z-index: 3;
+  }
+
+  &:hover {
+    &::after,
+    &::before {
+      display: block;
+    }
+  }
+}
+
+// 方位
+.vg-tooltip {
+  &:not([class*="tooltip-position"])::before {
+    border-top: 0.5rem solid transparent;
+    border-right: 0.5rem solid transparent;
+    border-left: 0.5rem solid transparent;
+    border-bottom: 0.5rem solid rgba($black, 0.8);
+  }
+
+  &.tooltip-position-top {
+    &::after {
+      top: auto;
+      bottom: calc(100% + 0.5rem);
+      transform: translateX(-50%);
+    }
+    &::before {
+      top: auto;
+      bottom: calc(100% + 0.5rem);
+      transform: translate(-50%, 100%);
+      border-top: 0.5rem solid rgba($black, 0.8);
+      border-right: 0.5rem solid transparent;
+      border-left: 0.5rem solid transparent;
+      border-bottom: 0.5rem solid transparent;
+    }
+  }
+
+  &.tooltip-position-right {
+    &::after {
+      top: 50%;
+      left: calc(100% + 0.5rem);
+      transform: translateY(-50%);
+    }
+    &::before {
+      top: 50%;
+      left: calc(100% + 0.5rem);
+      transform: translate(0, -50%);
+      border-top: 0.5rem solid transparent;
+      border-right: 0.5rem solid rgba($black, 0.8);
+      border-left: 0.5rem solid transparent;
+      border-bottom: 0.5rem solid transparent;
+    }
+  }
+
+  &.tooltip-position-left {
+    &::after {
+      left: auto;
+      top: 50%;
+      bottom: auto;
+      right: calc(100% + 0.5rem);
+      transform: translateY(-50%);
+    }
+    &::before {
+      left: auto;
+      top: 50%;
+      bottom: auto;
+      right: calc(100% + 0.5rem);
+      transform: translate(100%, -50%);
+      border-top: 0.5rem solid transparent;
+      border-right: 0.5rem solid transparent;
+      border-left: 0.5rem solid rgba($black, 0.8);
+      border-bottom: 0.5rem solid transparent;
+    }
+  }
+}
