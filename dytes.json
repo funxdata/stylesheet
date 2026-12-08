@@ -1,7 +1,7 @@
 {
   "name": "stylesheet",
   "uuid": "51ac57f7-d0e0-4263-bc48-afd87b839207",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "stylesheet for html render",
   "keywords": [
     "stylesheet",
@@ -15,6 +15,7 @@
   "exports": {
     "./assets/funxui.css": "funxui.css",
     "./assets/funxdocs.css": "funxdocs.css",
-    "./assets/funxchat.css": "funxchat.css"
+    "./assets/funxchat.css": "funxchat.css",
+    "./assets/funxmark.css": "funxmark.css"
   }
 }

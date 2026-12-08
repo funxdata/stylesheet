@@ -37,8 +37,8 @@ bundle 仍可能使用缓存，页面不一定显示改动，需要重启一次 
 线上入口 `index.html` 引用构建产物：
 
 ```html
-<!-- 第三方 markdown 渲染样式（仅文档站） -->
-<link rel="stylesheet" href="./assets/markdown.min.css">
+<!-- Markdown 渲染样式（独立产物，可单独引入） -->
+<link rel="stylesheet" href="./assets/funxmark.css">
 <link rel="stylesheet" href="./assets/funxui.css">
 <link rel="stylesheet" href="./assets/funxdocs.css">
 ```
@@ -46,11 +46,12 @@ bundle 仍可能使用缓存，页面不一定显示改动，需要重启一次 
 开发入口 `view.html` 引用 SCSS 源，由 `src/dev.ts` 实时编译：
 
 ```html
+<link rel="stylesheet" href="./styles/funxmark.scss">
 <link rel="stylesheet" href="./styles/funxui.scss">
 <link rel="stylesheet" href="./styles/funxdocs.scss">
 ```
 
-- `assets/markdown.min.css`：第三方 github-markdown 样式，只用于渲染文档页面
+- `assets/funxmark.css` / `styles/funxmark.scss`：Markdown 渲染样式（token 化、跟随 light/dark），可单独引入到其他项目
 - `assets/funxui.css` / `styles/funxui.scss`：最基础的 UI 组件样式（button、input 等）
 - `assets/funxdocs.css` / `styles/funxdocs.scss`：文档站布局与基础/主题样式
 

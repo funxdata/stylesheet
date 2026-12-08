@@ -36,7 +36,8 @@ docs/                    # 文档
 - `styles/funxdocs.scss` → Sass + PostCSS → `assets/funxdocs.css`
 - `styles/funxchat.scss` → `styles/themes/chat-app` + `chat-legacy` → PostCSS → `assets/funxchat.css`
 - 组件样式源统一为 SCSS，由开发服务器按模块实时编译（`deno task dev`），不再预生成单组件产物
-- `index.html` 当前引用 `assets/markdown.min.css`（第三方）+ `assets/funxui.css` + `assets/funxdocs.css`
+- `styles/funxmark.scss` → Sass + PostCSS → `assets/funxmark.css`（Markdown 渲染样式，可单独引入）
+- `index.html` 当前引用 `assets/funxmark.css` + `assets/funxui.css` + `assets/funxdocs.css`
 
 开发辅助：
 

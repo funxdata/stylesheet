@@ -59,7 +59,7 @@ deno task dev   →  src/dev.ts --open-path /developer.html
 
 ### view 页面
 
-- 线上入口 `index.html`：引用构建产物 `assets/funxui.css`、`assets/funxdocs.css`、`assets/markdown.min.css`
+- 线上入口 `index.html`：引用构建产物 `assets/funxmark.css`、`assets/funxui.css`、`assets/funxdocs.css`、`assets/funxchat.css`（按需）
 - 开发入口 `view.html`：引用 `styles/funxui.scss`、`styles/funxdocs.scss`，由 `src/dev.ts` 实时编译
 
 `deno task view` 访问 `/` 时返回 `view.html` 并注入 LiveReload；`?tpl=chat` 会按需追加 `styles/funxchat.scss`。
