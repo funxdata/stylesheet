@@ -67,7 +67,7 @@ docs/                    # 文档
 - 删除 `styles/lizhixian/`
 - 删除 `styles/djh/`
 - 删除只包含历史主题引用的 `styles/style.css`
-- 更新 `docs/ui/color.md` 的历史主题说明
+- 更新 `docs/ele/color.md` 的历史主题说明
 
 `styles/` 下现在只保留主线主题（`light/`、`dark/`）、chat 模板样式和文档站入口。
 

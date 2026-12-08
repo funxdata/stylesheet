@@ -20,11 +20,11 @@ funxdata 样式库。本仓库只维护样式产物，不包含子模块；图�
 
 图标字体由独立的 `icons` web 包提供，支持两种模式：CDN 直接引用
 `https://packages.funxdata.com/webs/icons/0.1.0/ic.css`，或通过 dytes 安装到本地
-`web/icons/` 后引用 `/web/icons/ic.css`。详见 [`docs/ui/use.md`](./docs/ui/use.md)。
+`web/icons/` 后引用 `/web/icons/ic.css`。详见 [`docs/guide/usage.md`](./docs/guide/usage.md)。
 
 * 最新版本号以仓库根目录 [`dytes.json`](./dytes.json) 的 `version` 为准（GitHub 实时）；
   CDN 索引 `https://packages.funxdata.com/webs/packages.json` 有缓存，可能滞后。
-* 完整文件清单、版本发现方式、缓存说明与排错：见 [`docs/ui/cdn.md`](./docs/ui/cdn.md)。
+* 完整文件清单、版本发现方式、缓存说明与排错：见 [`docs/guide/cdn.md`](./docs/guide/cdn.md)。
 
 #### 相关环境
 
@@ -82,13 +82,13 @@ git push origin v1.0.8
 ```
 
 发布前需要把 `dytes.json` 的 `version` 与 tag 保持一致。详见
-[`docs/ui/cdn.md`](./docs/ui/cdn.md#5-发布与校验)。
+[`docs/guide/cdn.md`](./docs/guide/cdn.md#5-发布与校验)。
 
 #### 目录介绍
 
 * assets 网站运行文件与发布产物（`funxui.css`、`funxdocs.css`、`funxchat.css`）
 
-* docs 文档目录，CDN 使用说明见 `docs/ui/cdn.md`
+* docs 文档目录，CDN 使用说明见 `docs/guide/cdn.md`
 
 * styles 核心样式源文件目录
 

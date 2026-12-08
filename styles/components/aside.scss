@@ -288,7 +288,7 @@
     --aside-preview-position: relative;
     --aside-preview-width: 15rem;
     --aside-preview-height: 100%;
-    --aside-preview-bg: $white;
+    --aside-preview-bg: #{$white};
     --aside-preview-border-radius: calc(0.625rem * 2);
     --aside-preview-inset: 0 auto auto 0;
     --aside-preview-z-index: 1;
@@ -546,7 +546,7 @@
             &-bg{
                 --aside-preview-width: 0%;
                 --aside-preview-height: 100%;
-                --aside-preview-bg: $white;
+                --aside-preview-bg: #{$white};
                 --aside-preview-border-radius: 0.625rem 0 0 0.625rem;
                 // --aside-preview-transition: width .3s;
             }
@@ -560,8 +560,8 @@
 
 // 人工智能侧边栏
 .vg-aside-chatgpt{
-    --vg-aside-chatgpt-hover-bg: $black-6;
-    --vg-aside-chatgpt-select-bg: $black-10;
+    --vg-aside-chatgpt-hover-bg: #{$black-6};
+    --vg-aside-chatgpt-select-bg: #{$black-10};
     width: 16.25rem;
     // 
     &-header{

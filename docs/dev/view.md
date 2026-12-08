@@ -80,7 +80,8 @@ deno task dev
 
 ## 文档预览
 
-`docs/ui/*.md` 中的 `html` 代码块会由 `src/rout/ui_route.ts` 自动渲染成
+`docs/ele/*.md`、`docs/comps/*.md`、`docs/guide/*.md`、`docs/themes/*.md`
+中的 `html` 代码块会由 `src/rout/ui_route.ts` 自动渲染成
 `.doc-preview` 预览，文档站只需要 `funxui.css` + `funxdocs.css`。
 
 ## 样式构建

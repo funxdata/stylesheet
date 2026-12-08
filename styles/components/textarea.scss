@@ -1,7 +1,7 @@
 @use "../base/mixins" as *;
 /** 文本域 **/
 .vg-textarea{
-    --textarea-select-border-color:$brand;
+    --textarea-select-border-color:#{$brand};
     display: flex;
     flex-direction: column;
     position: relative;

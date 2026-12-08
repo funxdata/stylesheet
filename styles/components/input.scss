@@ -9,7 +9,7 @@
 }
 //普通输入框
 .vg-input{
-    --input-select-border-color: $brand;
+    --input-select-border-color: #{$brand};
     display: flex;
     align-items: center;
     flex-wrap: wrap;

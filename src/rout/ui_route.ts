@@ -20,6 +20,9 @@ const withHtmlPreviews = (html: string): string => {
 };
 
 export const load_ui_pages = async (path: string): Promise<void> => {
+  const updateNavActive = (globalThis as Record<string, unknown>)["updateNavActive"];
+  if (typeof updateNavActive === "function") updateNavActive();
+
   const markdown = document.getElementById("markdown-doc-body") as
     | HTMLElement
     | null;

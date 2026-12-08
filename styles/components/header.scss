@@ -58,7 +58,7 @@
     --headers-preview-width: calc(100% - var(--headers-preview-top) * 2);
     --headers-preview-height: 3rem;
     --headers-preview-border-radius: 0.75rem;
-    --headers-preview-bg: $white;
+    --headers-preview-bg: #{$white};
     --headers-preview-box-shadow: none;
     --headers-preview-border-color: rgba($white, 0.78);
 
@@ -74,8 +74,8 @@
     z-index: 2;
     &:has(.vg-headers-preview-menu-box.select){
         .vg-headers-preview{
-            --headers-preview-bg: $white;
-            --headers-preview-border-color: $border-color-100;
+            --headers-preview-bg: #{$white};
+            --headers-preview-border-color: #{$border-color-100};
         }
     }
     .vg-headers-preview{
@@ -195,13 +195,13 @@
                     }
                 }
                 .rt{
-                    --headers-preview-bg: $gray-100;
+                    --headers-preview-bg: #{$gray-100};
                     @include bg-gray-100;
                     overflow-y: auto;
                     border-radius: 0 var(--headers-preview-border-radius) var(--headers-preview-border-radius) 0;
                     background-color: var(--headers-preview-bg);
                     &:empty{ // 检测当容器没有元素时，使用样式
-                        --headers-preview-bg:$white;
+                        --headers-preview-bg:#{$white};
                     }
                 }
             }
