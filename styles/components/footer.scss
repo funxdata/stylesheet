@@ -1,0 +1,39 @@
+@use "../base/mixins" as *;
+
+// 页脚：左侧说明/版权，右侧链接组；适配 iOS 安全区
+.vg-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 1.5rem;
+  padding-bottom: calc(1rem + constant(safe-area-inset-bottom)); /*兼容 IOS<11.2*/
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom)); /*兼容 IOS>11.2*/
+  border-top: 1px solid var(--border-color-100);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-gray-500);
+
+  &-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+
+    a {
+      color: var(--color-gray-600);
+      text-decoration: none;
+      transition: color 0.15s;
+
+      &:hover {
+        color: var(--theme-brand);
+      }
+    }
+  }
+
+  @media (max-width: 576px) {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-inline: 1rem;
+  }
+}

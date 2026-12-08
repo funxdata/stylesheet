@@ -1,0 +1,51 @@
+@use "./mixins" as *;
+/** flex系统 **/
+
+// 横向布局
+.row{
+    @include row;
+}
+
+// 自动分配剩余空间(默认左对齐)
+.flex-auto{
+    flex:1;
+    font-size: 0;
+    & > *{font-size: $font-size-14;}
+    &.overflow{overflow-y: auto;}
+}
+.flex1{ 
+    flex: 1;
+    &.overflow{overflow-y: auto;}
+}
+
+// 元素对齐方式
+.justify-content-center{justify-content: center!important;}
+.justify-content-end{justify-content: flex-end!important;}
+
+
+
+//  生成flex网格系统
+@include flex-class(unquote("-"));
+
+// 超小窗口独立渲染
+@include flex-class(unquote("-xs-"));
+
+//  768px以上小窗口响应变化
+@media (min-width: $breakpoints-sm){
+    @include flex-class(unquote("-sm-"));
+}
+
+//  992px以上窗口响应变化
+// @media (min-width: $breakpoints-md){
+//     @include flex-class(unquote("-md-"));
+// }
+
+// //  1200px以上窗口响应变化
+// @media (min-width: $breakpoints-lg){
+//     @include flex-class(unquote("-lg-"));
+// }
+
+// //  1400px以上大窗口响应变化
+// @media (min-width: $breakpoints-xl){
+//     @include flex-class(unquote("-xl-"));
+// }

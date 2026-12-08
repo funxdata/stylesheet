@@ -1,0 +1,49 @@
+@use "./mixins-__variable" as *;
+// Button size
+@mixin btn-size($height,$padding-x,$padding-y,$fontSize,$border-radius,$width:initial,$value:0.25rem,){
+    width:$width;
+    height: $height;
+    padding: $padding-x $padding-y;
+    font-size: $fontSize;
+    border-radius: $border-radius;
+
+    // 图标 + 文字
+    &:not(.btn-icons) > [class~="vg-icon"]{
+        font-size: calc($fontSize + 0.25rem);
+        &.p-left{margin-inline-end: $value;}
+        &.p-right{margin-inline-start: $value;}
+    }
+}
+
+// Button color
+@mixin btn-color($color, $important: false){
+    $imp: null;
+    @if $important { $imp: !important; }
+    background-color: $color $imp;
+    color: var(--color-white) $imp;
+    border-color: $color $imp;
+    &:not(.border){box-shadow: 0 0.125rem 0 rgba(lighten(adjust-hue($color,-3),4%), .1) $imp;}
+    &:not(.btn-text,.btn-link):hover{
+        background-color: lighten(adjust-hue($color,-3),4%) $imp;
+        color: var(--color-white) $imp;
+        border-color: lighten(adjust-hue($color,-3),4%) $imp;
+    }
+    &:not(.btn-text,.btn-link):active{
+        background-color: darken($color, 5%) $imp;
+        color: var(--color-white) $imp;
+        border-color: darken($color, 5%) $imp;
+    }
+
+    &:not(.btn-text,.btn-link).border{
+        background-color: transparent $imp;
+        color: $color $imp;
+        &:hover{
+            background-color: transparent $imp;
+            color: lighten(adjust-hue($color,-3),4%) $imp;
+        }
+        &:active{
+            background-color: transparent $imp;
+            color: darken($color, 5%) $imp;
+        }
+    }
+}

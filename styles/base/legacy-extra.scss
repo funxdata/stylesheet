@@ -1,0 +1,22 @@
+// 迁移自 funxui 历史基线：关键帧与少量全局补充规则
+
+@keyframes loading-svg-rotate{to{transform:rotate(1turn)}}
+@keyframes loading-svg-dash{0%{stroke-dasharray:1,200;stroke-dashoffset:0}50%{stroke-dasharray:90,150;stroke-dashoffset:-40px}to{stroke-dasharray:90,150;stroke-dashoffset:-120px}}
+@keyframes vg-bezel-fadeout{0%{opacity:1}to{opacity:0;transform:scale(2);-webkit-transform:scale(2)}}
+@keyframes topBottonAnima{0%{opacity:0;transform:translate3d(0,100%,0)}to{opacity:1;transform:translateZ(0)}}
+@keyframes leftRightAnima{0%{opacity:0;transform:translate3d(-100%,0,0)}to{opacity:1;transform:translateZ(0)}}
+@keyframes banner-swipe{0%{left:0}30%{left:0}33.3%{left:-100%}63.3%{left:-100%}66.6%{left:-200%}97.3%{left:-200%}to{left:-300%}}
+@keyframes banner-swipe_4{0%{left:0}25%{left:0}28.6%{left:-100%}50%{left:-100%}53.6%{left:-200%}75%{left:-200%}78.6%{left:-300%}97%{left:-300%}to{left:-400%}}
+@keyframes vg-skeleton-loading{0%{background-position:100% 50%}to{background-position:0 50%}}
+@keyframes fade{0%{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes loadanimation{to{opacity:1;transform:rotate(1turn)}}
+@keyframes anim-mover{to{transform:translateX(-50%)}}
+@keyframes anim-dropdown{0%{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes upling{0%{transform:translateY(18%)}80%{transform:translateY(0)}to{transform:translateY(18%)}}
+@keyframes downling{0%{transform:translateY(0)}80%{transform:translateY(18%)}to{transform:translateY(0)}}
+@keyframes rotateling{0%{transform:rotate(0deg)}5%{transform:rotate(30deg)}80%{transform:rotate(300deg)}to{transform:rotate(1turn)}}
+@keyframes uploading{0%{opacity:1;top:0}49%{opacity:1}50%{opacity:0;top:-110%}52%{opacity:0;top:110%}53%{opacity:1}to{opacity:1;top:0}}
+@keyframes downloading{0%{opacity:1;top:0}49%{opacity:1}50%{opacity:0;top:110%}52%{opacity:0;top:-110%}53%{opacity:1}to{opacity:1;top:0}}
+.loading-spinner-content>div:first-of-type{transform:translateZ(calc(var(--loading-spinner-size)/2*-1)) rotateY(180deg)}
+.none-width .container{max-width:100%}
+#asides { flex-shrink: 0; }

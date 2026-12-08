@@ -1,0 +1,95 @@
+@use "./mixins-__variable" as *;
+@use "sass:math";
+/** 定义flex网格系统 **/
+@mixin calc-flex-col($idx, $class, $type) {
+    @if $type == width and $idx <= $flex-column {
+        .col#{$class}#{$idx} {
+            flex:0 0 auto;
+            width: percentage(math.div($idx, $flex-column));
+        }
+    } @else if $type == order and $idx <= $flex-column {
+        .col#{$class}order-#{$idx} {
+            order: $idx;
+        }
+    } @else if $type == offset and $idx <= $flex-column {
+        .col#{$class}offset-#{$idx} {
+            margin-left: percentage(math.div($idx, $flex-column));
+        }
+    }
+}
+
+//  循环flex
+@mixin close-flex-col($idx, $class, $type) {
+    @if $idx > 0 {
+        @include calc-flex-col($idx, $class, $type);
+        @include close-flex-col(($idx - 1), $class, $type);
+    }
+}
+@mixin flex-class($class){
+    @include close-flex-col($flex-column, $class, width);
+    @include close-flex-col($flex-column, $class, order);
+    @include close-flex-col($flex-column, $class, offset);
+}
+
+//row(横向布局)
+@mixin make-row($flex:flex,$width:100%,){
+    position: relative;
+    display: $flex;
+    width: $width;
+}
+
+//row(纵向布局)
+.make-col{
+    // position: absolute;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+// 设置flex混合
+@mixin flex-set($flex,$align){
+    display: flex;
+    align-items: $align;
+    justify-content: $justify-content;
+    flex-grow: $flex-grow;
+    flex-wrap: $flex-wrap;
+    
+}
+
+// 横向布局
+@mixin row{
+    @include make-row();
+    // 可以换行
+    &.flex-wrap{flex-wrap: wrap;}
+    // 垂直对齐方式
+    &.align-start{align-items: flex-start;}
+    &.align-center{align-items: center;}
+    &.align-end{align-items: flex-end;}
+    // 水平对齐方式
+    &.justify-start{justify-content: flex-start;}
+    &.justify-center{justify-content: center;}   
+    &.justify-end{justify-content: flex-end}
+    &.justify-space-between{justify-content: space-between;}
+    &.justify-space-around{justify-content: space-around}
+    &.justify-space-evenly{justify-content: space-evenly}
+    // 多轴线对齐方式
+    &.content-center{align-content: center;}
+    &.content-flex-start{align-content: flex-start;}
+    &.content-space-around{align-content: space-around;}
+    &.content-space-between{align-content: space-between;}
+    &.content-space-stretch{align-content: stretch;}
+    // inline-flex
+    &-inline{
+        @include make-row(unquote("inline-flex"),initial,);
+    }
+    //纵向布局
+    &column{display:flex;flex-direction:column;}
+    
+    //宽度自动
+    &.width-auto{
+        width: auto;
+    }
+}

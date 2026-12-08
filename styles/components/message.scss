@@ -1,0 +1,87 @@
+@use "../base/mixins" as *;
+
+/** 文本提示组件 **/
+.vg-message {
+  user-select: none;
+  position: fixed;
+  display: flex;
+  align-items: center;
+  top: 15vh;
+  right: 0;
+  left: 0;
+  width: max-content;
+  max-width: 80%;
+  padding: 0.5rem 0.75rem;
+  margin: 0 auto;
+  gap: 0.5rem;
+  background-color: $white;
+  border: 1px solid var(--border-color-100);
+  border-radius: $border-radius-lg;
+  color: $warn;
+  font-size: $font-size-14;
+  text-align: left;
+  z-index: 11;
+  box-shadow: $box-shadow-sm;
+  animation: bottonTopAnima 1s ease;
+
+  &-icon {
+    display: inline-flex;
+    align-items: center;
+    font-size: $font-size-18;
+    line-height: 1;
+  }
+
+  &-text {
+    flex: 1;
+    min-width: 0;
+    color: var(--color-gray-800);
+    line-height: $line-height;
+  }
+
+  &-close {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0.25rem;
+    color: var(--color-gray-400);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-gray-700);
+    }
+  }
+
+  // 适配768屏幕
+  @include media-pad {
+    top: 10vh;
+    box-shadow: $box-shadow-md;
+  }
+}
+
+// 位置
+.vg-message.message-bottom {
+  top: auto;
+  bottom: 15vh;
+}
+
+// 颜色类型
+.vg-message.message-success {
+  color: $brand;
+  border-color: rgba($brand, 0.3);
+}
+.vg-message.message-warn {
+  color: $warn;
+  border-color: rgba($warn, 0.3);
+}
+.vg-message.message-error {
+  color: $error;
+  border-color: rgba($error, 0.3);
+}
+.vg-message.message-info {
+  color: $info;
+  border-color: rgba($info, 0.3);
+}
+
+// 尺寸类型
+.vg-message.message-size-lg {
+  width: 17.5rem;
+}

@@ -20,11 +20,11 @@ funxdata 样式库。本仓库只维护样式产物，不包含子模块；图�
 
 图标字体由独立的 `icons` web 包提供，支持两种模式：CDN 直接引用
 `https://packages.funxdata.com/webs/icons/0.1.0/ic.css`，或通过 dytes 安装到本地
-`web/icons/` 后引用 `/web/icons/ic.css`。详见 [`docs/ui/use.md`](./docs/ui/use.md)。
+`web/icons/` 后引用 `/web/icons/ic.css`。详见 [`docs/guide/usage.md`](./docs/guide/usage.md)。
 
 * 最新版本号以仓库根目录 [`dytes.json`](./dytes.json) 的 `version` 为准（GitHub 实时）；
   CDN 索引 `https://packages.funxdata.com/webs/packages.json` 有缓存，可能滞后。
-* 完整文件清单、版本发现方式、缓存说明与排错：见 [`docs/ui/cdn.md`](./docs/ui/cdn.md)。
+* 完整文件清单、版本发现方式、缓存说明与排错：见 [`docs/guide/cdn.md`](./docs/guide/cdn.md)。
 
 #### 相关环境
 
@@ -55,17 +55,22 @@ import { app_tpl } from "@funxdata/template/uitpl";
 deno install --minimum-dependency-age 0
 ```
 
-* 启动服务
+* 启动服务（`src/dev.ts`：按请求实时编译 `styles/**/*.scss`，支持热刷新）
 
 ```
   deno task view
 ```
 
+* 开发调试：`deno task view` 启动后打开 `http://127.0.0.1:8864/`，样式由 `src/styles.ts` 按需加载，
+  每个模块只加载自己的 `styles/**/*.scss` 并实时编译
+
+* 通用样式构建：`deno task build <入口.css> <输出.css>`
+
 * 调试模式说明（热刷新、已知问题）：[`docs/dev/view.md`](./docs/dev/view.md)
 
 * 样式库架构与改进建议：[`docs/dev/styles.md`](./docs/dev/styles.md)
 
-* vango-ui 对比与开发框架评审：[`docs/dev/architecture-review.md`](./docs/dev/architecture-review.md)
+* SCSS 架构与文件关系：[`docs/dev/scss-architecture.md`](./docs/dev/scss-architecture.md)
 
 #### 发布
 
@@ -77,13 +82,13 @@ git push origin v1.0.8
 ```
 
 发布前需要把 `dytes.json` 的 `version` 与 tag 保持一致。详见
-[`docs/ui/cdn.md`](./docs/ui/cdn.md#5-发布与校验)。
+[`docs/guide/cdn.md`](./docs/guide/cdn.md#5-发布与校验)。
 
 #### 目录介绍
 
 * assets 网站运行文件与发布产物（`funxui.css`、`funxdocs.css`、`funxchat.css`）
 
-* docs 文档目录，CDN 使用说明见 `docs/ui/cdn.md`
+* docs 文档目录，CDN 使用说明见 `docs/guide/cdn.md`
 
 * styles 核心样式源文件目录
 

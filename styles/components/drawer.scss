@@ -1,0 +1,99 @@
+@use "../base/mixins" as *;
+/*
+ * Name:            drawer抽屉
+ *
+ * Description:     drawer抽屉区内容
+ *
+ * Component:   `vg-drawers`、`vg-drawers-container`、`vg-drawers-header`、
+ *              `vg-drawers-body`、`vg-drawers-footer`、`vg-drawers-module-footer`
+ *
+ * Satus:
+*/
+
+.vg-drawers {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 55%;
+  height: 100%;
+  max-width: 960px;
+  min-width: 900px;
+  margin-left: auto;
+  background: $gray-100;
+  box-shadow: $box-shadow;
+  z-index: 6;
+
+  // 遮罩
+  &-container {
+    display: flex;
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background: $black-40;
+    box-shadow: $box-shadow-lg;
+    z-index: 9;
+  }
+
+  &-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid $border-color-100;
+    font-size: $font-size-16;
+    font-weight: $font-weight-lg;
+    color: $gray-900;
+  }
+
+  &-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 1.25rem;
+    @include scrollbar;
+  }
+
+  &-footer,
+  &-module-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid $border-color-100;
+  }
+
+  &-module-footer {
+    padding-block: 0.75rem;
+  }
+
+  // 位置：默认右侧，--left 改为左侧
+  &--left {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  // 尺寸
+  &--sm {
+    width: 32%;
+    max-width: 480px;
+    min-width: 360px;
+  }
+
+  &--lg {
+    width: 72%;
+    max-width: 1200px;
+    min-width: 720px;
+  }
+
+  @include media-pad {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+}

@@ -1,29 +1,29 @@
 export const container = `
-<div class="doc-shell flex pt-16 h-screen" id="container"></div>
+<div class="doc-shell" id="container"></div>
 `
 
 export const aside =`
-<aside class="fixed top-16 left-0 w-64 h-[calc(100vh-4rem)] overflow-y-auto p-4">
+<aside class="doc-aside">
   <!-- 分组菜单 -->
-  <div class="space-y-6">
+  <div class="doc-aside-groups">
     <% it.navdata.forEach(function(rowitem){ %>
     <% if(rowitem.haschild){ %>
-      <p class="text-xs font-semibold text-gray-500 uppercase mb-2">
+      <p class="doc-aside-group-title">
         <%=rowitem.name%>
       </p>
-      <ul class="space-y-2">
+      <ul class="doc-aside-list">
         <% rowitem.item.forEach(function(itemchild){ %>
         <li>
-          <a href="<%=itemchild.rout%>" class="block text-gray-700 hover:text-green-600">
+          <a href="<%=itemchild.rout%>" class="doc-aside-link">
             <%=itemchild.title%>
           </a>
         </li>
         <% }) %>
       </ul>
     <% }else{ %>
-      <ul class="space-y-1" style="height:20px;line-height:20px;">
+      <ul class="doc-aside-list doc-aside-list-sm" style="height:20px;line-height:20px;">
         <li>
-          <a href="<%=rowitem.rout%>" class="flex items-center text-gray-700 hover:text-green-600">
+          <a href="<%=rowitem.rout%>" class="doc-aside-link doc-aside-link-inline">
             <%=rowitem.title%>
           </a>
         </li>

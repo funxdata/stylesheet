@@ -1,0 +1,72 @@
+@use "../base/mixins" as *;
+
+// 手风琴折叠面板
+.vg-accordion {
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+
+  &-li {
+    overflow: hidden;
+
+    &.select {
+      .vg-accordion-title {
+        i {
+          transform: rotate(90deg);
+        }
+      }
+      .vg-accordion-content {
+        @include show;
+        @include bg-gray-50;
+        border-radius: 0 0 6px 6px;
+      }
+    }
+
+    &:last-of-type .vg-accordion-title {
+      border-bottom-color: transparent;
+    }
+
+    &.disabled {
+      opacity: 0.45;
+      .vg-accordion-title {
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  &-title {
+    @include font-size-14;
+    @include font-weight-xl;
+    display: flex;
+    align-items: center;
+    height: 2.75rem;
+    padding: 0 1rem;
+    border-bottom: 1px solid $border-color-100;
+    color: $gray-900;
+    transition: border-color 0.15s, background-color 0.15s;
+    cursor: pointer;
+
+    &:hover {
+      border-color: $border-color-400;
+      background-color: var(--bg-gray-50);
+    }
+
+    .name {
+      flex: 1;
+    }
+
+    i {
+      color: $gray-500;
+      font-size: $font-size-18;
+      line-height: $line-height-lg;
+      transition: color 0.15s, transform 0.15s;
+    }
+  }
+
+  &-content {
+    @include hide;
+    padding: 0.75rem 1rem 1rem;
+    color: $gray-900;
+    font-size: $font-size-14;
+    line-height: $line-height-xl;
+  }
+}

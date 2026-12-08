@@ -12,14 +12,16 @@ PORT=9000 deno task view
 
 ## 调试模式与热刷新
 
-`deno task view` 是常驻调试服务器，修改以下文件后浏览器会自动刷新，不需要反复重启：
+`deno task view` 是常驻调试服务器，只有以下路径的改动会触发浏览器刷新：
 
 - `src/**/*.ts`
-- `styles/**/*.css`
+- `styles/**/*.scss`
 - `docs/**/*.md`
 - `index.html`
 
-工具链在请求时实时编译 TS 与 CSS，修改后直接看页面效果即可。
+其他文件（`issues/**`、`assets/*.css` 等）变化不会刷新页面。toolkit 的 watcher 仍负责
+TS 实时编译缓存与 SCSS 缓存失效，页面刷新由 `src/dev.ts` 自己的白名单 watcher 广播；
+样式缓存也只失效依赖变化文件的入口，不会全量重编译。
 
 ### 当前限制
 
@@ -32,32 +34,69 @@ bundle 仍可能使用缓存，页面不一定显示改动，需要重启一次 
 
 ## 文档站样式
 
-文档网站现在引入两个样式文件：
+线上入口 `index.html` 引用构建产物：
 
 ```html
+<!-- Markdown 渲染样式（独立产物，可单独引入） -->
+<link rel="stylesheet" href="./assets/funxmark.css">
 <link rel="stylesheet" href="./assets/funxui.css">
 <link rel="stylesheet" href="./assets/funxdocs.css">
 ```
 
-- `funxui.css`：最基础的 UI 组件样式（button、input 等）
-- `funxdocs.css`：文档站专用样式，包含文档布局工具类与 github-markdown 排版
+开发入口 `index.html` 的样式由 `src/styles.ts` 按需插入，由 `src/dev.ts` 实时编译：
 
-`funxdocs.css` 的生成方式：
+```html
+<link rel="stylesheet" href="./styles/funxmark.scss">
+<link rel="stylesheet" href="./styles/funxui.scss">
+<link rel="stylesheet" href="./styles/funxdocs.scss">
+```
 
-1. `deno task pack styles/styles.css` 生成 `assets/ui_styles_0_0_2.css`；
-2. 展开其中的 `@layer utilities`，再与 `assets/markdown.min.css` 合并为
-   `assets/funxdocs.css`。
+- `assets/funxmark.css` / `styles/funxmark.scss`：Markdown 渲染样式（token 化、跟随 light/dark），可单独引入到其他项目
+- `assets/funxui.css` / `styles/funxui.scss`：最基础的 UI 组件样式（button、input 等）
+- `assets/funxdocs.css` / `styles/funxdocs.scss`：文档站布局与基础/主题样式
 
-修改 `src/html` 里的布局类或 `styles/` 后，需要重新生成 `funxdocs.css`，否则 Tailwind
-工具类不会更新。
+`assets/*.css` 由 `deno task build:*` 生成；`deno task view` 访问 `/` 时返回 `index.html`。
+模板样式按需加载：访问 `/index.html?tpl=chat` 会追加 `styles/funxchat.scss`。
 
 另外，文档站外层容器使用 `doc-shell`，不要使用 `containers`，后者与 `funxui.css`
 里的组件类同名，会覆盖文档布局。
 
+## 开发调试（已统一到 index.html）
+
+`developer.html` 与 `view.html` 已移除，调试统一走 `index.html`：
+样式由 `src/styles.ts` 按需插入——开发时加载 `styles/*.scss`（由 `src/dev.ts` 实时编译），
+生产时加载 `assets/*.css`。
+
+组件模块（Button、Input、Card 等）如需单独调试，可临时调整 `src/styles.ts` 的 `entries`；
+
+`deno task view` 不再预构建：改动哪个 `.scss`，页面刷新即生效。
+`assets/` 下只保留发布产物（`funxui.css`、`funxchat.css`、`funxdocs.css`）。
+
+## 文档预览
+
+`docs/ele/*.md`、`docs/comps/*.md`、`docs/guide/*.md`、`docs/themes/*.md`
+中的 `html` 代码块会由 `src/rout/ui_route.ts` 自动渲染成
+`.doc-preview` 预览，文档站只需要 `funxui.css` + `funxdocs.css`。
+
+## 样式构建
+
+通用构建命令：
+
+```bash
+deno task build <入口.css> <输出.css>
+
+# 常用入口
+deno task build:funxui    # styles/funxui.scss -> assets/funxui.css
+deno task build:funxchat  # styles/funxchat.scss -> assets/funxchat.css
+deno task build:funxdocs  # styles/funxdocs.scss -> assets/funxdocs.css
+```
+
+构建会先编译 SCSS，再交给 PostCSS（postcss-import / autoprefixer / cssnano）处理并压缩，入口和产物都由参数显式指定。
+
 ## 依赖要求
 
 - `@funxdata/toolkit` >= `0.2.23`：修复 Windows 下静态资源 403
-- `tailwindcss`：`styles/*.css` 的 `@import "tailwindcss"` 需要项目显式安装
+- `postcss` / `postcss-import` / `autoprefixer` / `cssnano`：构建时的 PostCSS 处理链
 - `marked`：使用本地 `assets/marked.js`，避免实时 bundle 无法解析远程 import
 
 如果 Deno 的最小依赖年龄策略拦截新版本，可执行：

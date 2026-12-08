@@ -1,0 +1,11 @@
+@use "./mixins-__variable" as *;
+// visibility
+@mixin visibility($string) {
+    @if $string == "show" or $string == 'show' {
+        visibility: visible;
+        opacity: 1;
+    } @else if $string == "hide" or $string == 'hide' {
+        visibility: hidden;
+        opacity: 0;
+    }
+}

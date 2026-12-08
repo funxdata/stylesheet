@@ -1,0 +1,31 @@
+@use "../base/mixins" as *;
+
+// 模块步骤：内容区 + 底部按钮区
+// 与 frame-manager 共用步骤条结构
+.vg-module-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+
+  &-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &-button {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    flex: 0 0 auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color-100);
+
+    div > .vg-btn:hover {
+      background-color: initial !important;
+      border-color: transparent !important;
+    }
+  }
+}
