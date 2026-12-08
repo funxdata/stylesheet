@@ -20,6 +20,23 @@
 > 注意：模板五、六的类名在源文件里写作 `.vg-tempal5`、`.vg-tempal6`（`tempal` 为历史拼写），
 > 迁移时建议统一改为 `.vg-templa5`、`.vg-templa6`，并保留旧类名做过渡。
 
+## 结构参考（Pico / Pure / Bootstrap）
+
+模板结构不必从零设计，三家框架的骨架可以直接对照：
+
+| 我们的模板 | 参考框架做法 | 可借鉴点 |
+| --- | --- | --- |
+| 模板一（深色页面） | Pico 的 `header / main / footer` landmarks + `container` | 骨架用语义标签，内容区一个 `container` 收口 |
+| 模板二（参数化） | Bootstrap 的 `container` + `row/col` | 参数只控制视觉，结构固定 |
+| 模板三（绿色主题） | Pico 的 CSS 变量主题 | 只覆盖 `--*` 变量，不复制规则 |
+| 模板四（双列网格） | Pure 的 `pure-g` / `pure-u-*` | 双列用网格类，不写死百分比 |
+| 模板五（橙色卡片） | Bootstrap 的 `.card` + `.row` | 卡片与网格解耦，卡片可复用 |
+| 模板六（蓝色 banner） | Bootstrap 的 `.ratio` + 背景图 | banner 固定比例，避免布局跳动 |
+
+> 文档链接：Pico <https://picocss.com/docs/landmarks-section>、
+> Pure <https://purecss.io/grids/>、
+> Bootstrap <https://getbootstrap.com/docs/5.3/layout/grid/>。
+
 ## 结构共性
 
 6 套模板共享同一套骨架，只是视觉变量不同：

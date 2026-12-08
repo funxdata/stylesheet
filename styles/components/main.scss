@@ -1,25 +1,27 @@
 @use "../base/mixins" as *;
+
 /**
 * Name：main
 * Type: doc、manage
 **/
 
-/****************** manage ******************/ 
-.vg-main-doc{
-    position: relative;
-    height: 100vh;
-    padding: 6.5rem 0 1.5rem;
-    overflow: hidden scroll;
-    @include scrollbar;
-    -webkit-overflow-scrolling:touch;
+/****************** manage ******************/
+.vg-main-doc {
+  position: relative;
+  height: 100vh;
+  padding: 6.5rem 0 1.5rem;
+  overflow: hidden scroll;
+  @include scrollbar;
+  -webkit-overflow-scrolling: touch;
 
-    
+  @media (max-width: 768px) {
+    padding-top: 5.5rem;
+    padding-bottom: 1rem;
+  }
 }
 
-// manage (注意：此处添加overflow:hidden;因为flex:1时，宽度依然撑开了父容器的最大宽度，展品管理中的一个bug)
-.vg-mains{
-    height: 100vh;
-    @include overflow-hidden;
+// manage (注意：此处添加 overflow:hidden; 因为 flex:1 时，宽度依然撑开了父容器的最大宽度，展品管理中的一个 bug)
+.vg-mains {
+  height: 100vh;
+  @include overflow-hidden;
 }
-
-

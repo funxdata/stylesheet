@@ -1,3 +1,4 @@
+import "./styles.ts";
 import type { PagesRouterInfo, Route } from "@funxdata/pages/routtype";
 import { data_ele_json } from "@/src/cloudapi/ele_data.ts";
 import { data_comps_json } from "@/src/cloudapi/comps_data.ts";

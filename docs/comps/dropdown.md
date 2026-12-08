@@ -51,3 +51,11 @@
 - 触发区用 `<button>` 并设置 `aria-haspopup="menu"`、`aria-expanded`
 - 面板 `role="menu"`，菜单项 `role="menuitem"`
 - 打开后焦点移入第一个菜单项，关闭后回到触发区
+
+#### 样式补充（2026-12）
+
+- 变体：`dropdowns-block`、`dropdowns-inline`、`dropdowns-position`、`dropdowns-position-top`、`dropdowns-top-right`
+- 尺寸：`dropdowns-size-sm`、`dropdowns-width-sm` / `md` / `lg`
+- 行内下拉：`vg-dropdowns`、`vg-dropdowns-title`、`vg-dropdowns-content`、`vg-dropdowns-li`（表格操作列复用）
+- `.disabled` 同时作用于触发区与菜单项
+- 面板宽度默认与触发区对齐，可用 `dropdowns-width-*` 覆盖

@@ -20,3 +20,10 @@
 
 - 页面骨架：`/comps/aside`、`/comps/main`、`/comps/header`
 - 后台主内容：`/comps/main`
+
+#### 样式补充（2026-12）
+
+- `vg-frame-manager`：外层容器，`header` / `body` / `footer` 三段式
+- `vg-frame-manager-body`：内部滚动区（自带滚动条样式）
+- `vg-frame-manager-footer`：底部操作区（右对齐、上边框）
+- 步骤条继续复用 `vg-module-steps`，避免两套实现

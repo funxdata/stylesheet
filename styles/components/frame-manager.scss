@@ -1,5 +1,31 @@
 @use "../base/mixins" as *;
-// 后台管理
-.vg-module-steps{
-    
+
+// 后台管理框架：外层容器 + 内容区 + 底部操作
+// 步骤条与 module 共用 .vg-module-steps，避免两套实现
+.vg-frame-manager {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+
+  &-header {
+    flex: 0 0 auto;
+  }
+
+  &-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    @include scrollbar;
+  }
+
+  &-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    flex: 0 0 auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color-100);
+  }
 }

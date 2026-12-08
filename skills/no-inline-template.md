@@ -28,7 +28,7 @@ export const header = `<header class="doc-header"><div>...</div></header>`;
 ```
 
 ```ts
-// src/developer/modules.ts
+// src/xxx/example.ts
 html: `<div class="vg-card"><div class="vg-card-body">...</div></div>`,
 ```
 
@@ -45,8 +45,6 @@ const html = TplToHtml.renderString(card_tpl, data);
 以下位置仍有手写结构，属于待迁移存量，新改动不得继续新增：
 
 - `src/html/aside.ts`、`header.ts`、`docmain.ts`、`icons.ts`
-- `src/developer/modules.ts` 的 `html` 字段
-- `src/developer/chat/*.ts`、`src/developer/app.ts` 等模板字符串
 
 迁移按模块逐步进行，每次迁移在提交说明里写清对应的 template 模板与 issue 链接。
 

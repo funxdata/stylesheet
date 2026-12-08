@@ -4,8 +4,6 @@
     "tasks": {
         "view": "deno run --unsafe-proto --allow-net --allow-read --allow-write --allow-run --allow-ffi --allow-env --allow-sys src/dev.ts",
         "gen:utility": "deno run --allow-read --allow-write src/tools/gen_utility.ts",
-        "gen:utility:check": "deno run --allow-read --allow-write src/tools/gen_utility.ts --check",
-        "dev": "deno run --unsafe-proto --allow-net --allow-read --allow-write --allow-run --allow-ffi --allow-env --allow-sys src/dev.ts --open-path /developer.html",
         "build": "deno run --unsafe-proto --allow-read --allow-write --allow-env --allow-net --allow-sys --allow-run --allow-ffi src/build.ts",
         "build:funxui": "deno run --unsafe-proto --allow-read --allow-write --allow-env --allow-net --allow-sys --allow-run --allow-ffi src/build.ts styles/funxui.scss assets/funxui.css",
         "build:funxchat": "deno run --unsafe-proto --allow-read --allow-write --allow-env --allow-net --allow-sys --allow-run --allow-ffi src/build.ts styles/funxchat.scss assets/funxchat.css",

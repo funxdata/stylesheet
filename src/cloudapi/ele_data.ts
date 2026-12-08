@@ -48,6 +48,7 @@ export const data_ele_json = [
       { name: "divider", title: "Divider 分隔线", rout: "/ele/divider", haschild: false },
       { name: "list", title: "List 列表", rout: "/ele/list", haschild: false },
       { name: "image", title: "Image 图片", rout: "/ele/image", haschild: false },
+      { name: "icon", title: "Icon 图标", rout: "/ele/icon", haschild: false },
       { name: "text", title: "Text 文本", rout: "/ele/text", haschild: false },
       { name: "textarea", title: "Textarea 文本域", rout: "/ele/textarea", haschild: false },
       { name: "searchs", title: "Searchs 搜索框", rout: "/ele/searchs", haschild: false },

@@ -169,3 +169,11 @@ template.render(avatar.default,data,"app")
   </div>
 
 </section>
+
+#### 样式补充（2026-12）
+
+- 尺寸类完整列表：`avatar-size-xxxs` / `xxs` / `xs` / `sm` / `md` / `lg` / `xl` / `xxl` / `xxxl`，以及像素尺寸 `avatar-size-16` / `20` / `24` / `28` / `32` / `36` / `64` / `80`
+- 结构：`.vg-avatar` 容器 + `.vg-avatar-bg` 背景层，内部可放 `<img>` 或文字
+- `.avatar-container`：多个头像的叠放容器
+- 圆角：`.border-radius-max` 可切换为圆形头像
+- 状态圆点由业务叠加定位，组件本身不内置在线/离线逻辑

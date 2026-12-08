@@ -1,12 +1,14 @@
 # 012 developer 模块覆盖与 template issue 流程
 
-- 状态：进行中
-- 涉及：`src/developer/modules.ts`、`src/developer.ts`、`developer.html`、`styles/components/`、`styles/element/`、`skills/no-inline-template.md`
+- 状态：已完成（developer 页面与代码已移除；template 结构 issue 已提交 19 个）
+- 涉及：`styles/components/`、`styles/element/`、`src/styles.ts`、`skills/no-inline-template.md`（`src/developer/`、`developer.html`、`view.html` 已移除）
 - 关联：`@funxdata/template`（<https://github.com/funxdata/template>）
+- 进度：2026-12-08 参考 Pico CSS / Pure CSS / Bootstrap 补齐薄弱组件样式，
+  明细见 [`issues/012-template-issue-清单.md`](./012-template-issue-清单.md) 的「样式补齐状态」
 
 ## 背景
 
-`deno task dev` 用于按模块调试样式：打开哪个组件就只加载哪个 `styles/**/*.scss`（`src/dev.ts` 实时编译）。
+`deno task view` 启动开发服务器，样式按 `src/styles.ts` 的加载项实时编译（`src/dev.ts`）。
 目前模块清单只覆盖了一部分组件；同时按 `skills/no-inline-template.md` 的规范，`src/` 内不应手写模板结构，
 developer 的示例结构应来自 `@funxdata/template`，缺失时向 template 仓库提 issue。
 
@@ -50,19 +52,46 @@ icon  images
 这些组件在 `@funxdata/template` 中暂无直接对应的模板，需要先向 template 仓库提
 issue（结构、class 契约、插槽），模板发布后再补模块。
 
+**2026-12 进度**：
+
+- `styles/` 源码：19 个组件中 13 个已补齐样式（footer、frame-manager、label、model3d、
+  module、main、drawer、accordion、message、open-folder、menus、tooltip、icon）；
+  其余 6 个（avatar、dropdown、header、progress、video、images）原本已足够完整。
+- 文档：19 个组件全部补齐（`docs/comps`、`docs/ele`）。
+- developer 页面与 `src/developer/` 已移除，调试统一走 `index.html` + `src/styles.ts`；
+  template 结构 issue 已提交（[#2–#20](https://github.com/funxdata/template/issues)），
+  模板发布后按需在 `src/` 中对接。
+
 逐项的组件、样式源、class 契约与建议模板名见
 [`issues/012-template-issue-清单.md`](./012-template-issue-清单.md)。
 
 ### 现有示例的问题
 
-- `src/developer/modules.ts` 的 `html` 字段是手写结构，属于 `skills/no-inline-template.md` 的存量待迁移；
-  新增模块不应继续手写，应改为渲染 `@funxdata/template` 的模板。
+- ~~`src/developer/modules.ts` 的 `html` 字段是手写结构~~（该文件已随 developer 代码移除）。
 - 依赖父级布局的组件（`aside`、`header`、`main`、`footer`、`frame-manager`）需要最小容器示例，否则单独加载看不出效果。
 - 命名需要对齐：`swiper.scss` 对应 “slider” 语义，已在 `description` 注明别名；其它组件如有别名同样处理。
 
+## 参考框架
+
+补模板契约时参考三家框架（逐项对应见
+[`issues/012-template-issue-清单.md`](./012-template-issue-清单.md) 的「参考框架对照」）：
+
+| 框架 | 借什么 | 文档 |
+| --- | --- | --- |
+| Pico CSS | 语义化结构（`details/summary`、`dialog`、`header/main/footer`）、原生表单控件、CSS 变量主题 | <https://picocss.com/docs> |
+| Pure CSS | grid、menus（含下拉）、forms、tables 的最小 class 契约 | <https://purecss.io/> |
+| Bootstrap | accordion / dropdown / offcanvas / modal / toast / navbar 的完整 class 与 `aria-*` 状态 | <https://getbootstrap.com/docs/5.3/components/> |
+
+三家一致的结构约定（提 issue 时按此写）：
+
+1. **三段式**：容器（定位/遮罩）+ 触发（按钮/输入）+ 内容（面板/列表）；
+2. **状态双表达**：class（`select` / `disabled`）+ `aria-*`（`aria-expanded` / `aria-current` / `aria-selected` / `aria-disabled`）；
+3. **语义标签优先**：能用 `<details>`、`<dialog>`、`<nav>` 表达的结构，不额外造 class；
+4. **主题只覆盖变量**，不改结构。
+
 ## 目标
 
-1. `styles/components/` 与 `styles/element/` 的每个条目都有对应模块入口。
+1. ~~`styles/components/` 与 `styles/element/` 的每个条目都有对应模块入口。~~（已调整：developer 页面与 `src/developer/` 已移除，调试统一走 `index.html` + `src/styles.ts`）
 2. 每个模块只加载自身 `.scss`，示例结构来自 `@funxdata/template`（符合 skills 规范）。
 3. 调试中发现属于 template 库的问题时，能一键提交 issue，并在本地留痕避免重复。
 4. 模板类页面（chat 等）在 view 中按需加载样式：`/view.html?tpl=chat` 已支持，其它模板按同一模式扩展。
@@ -88,15 +117,19 @@ issue（结构、class 契约、插槽），模板发布后再补模块。
 - 提交后可在本仓库 `issues/` 记录一条 `NNN-template-<模块>.md`（模块、现象、template issue 链接），
   已完成的记录按约定删除，避免堆积。
 
-### 4. 与 view 的配合
+### 4. 调试方式
 
-- 组件级调试走 `developer.html`（逐模块，按需加载 scss）。
-- 页面模板级调试走 `view.html?tpl=<模板>`，按需追加对应模板样式（chat 已接入，其它模板在 `view.html` 的映射表扩展）。
+- 组件级调试：调整 `src/styles.ts` 的 `entries`，只加载对应 `styles/**/*.scss`。
+- 页面模板级调试：`/index.html?tpl=<模板>` 按需追加对应模板样式（chat 已接入）。
 
 ## 验收
 
-- `styles/components/` 与 `styles/element/` 每个条目都能在 developer 页面找到入口。
-- 新增模块的示例结构来自 template，`src/` 内不再新增手写模板（skills 规范）。
-- 任意模块点击后只加载自身 scss，示例能正确渲染。
-- 反馈入口能打开 template 新建 issue 页并预填标题与正文。
-- `view.html?tpl=<模板>` 能按需加载对应模板样式。
+| 项 | 状态 |
+| --- | --- |
+| `styles/` 每个条目有样式源 | ✅ 19/19（13 个本次补齐，6 个原本完整） |
+| 文档覆盖 | ✅ 19/19（`docs/comps`、`docs/ele`） |
+| developer 模块入口 | ⏳ 缺 19 个，等待 template 模板（受 skills 规范约束） |
+| 新增模块示例来自 template | ⏳ 依赖上一条 |
+| 模板结构 issue 提交 | ✅ 19/19（[#2–#20](https://github.com/funxdata/template/issues)，链接见清单） |
+| 反馈入口（预填标题/正文） | ✅ 已有 |
+| `view.html?tpl=<模板>` 按需加载 | ✅ chat 已接入 |

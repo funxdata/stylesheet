@@ -39,4 +39,5 @@
 
 | 编号 | 标题 | 状态 |
 | --- | --- | --- |
-| 012 | developer 模块覆盖与 template issue 流程 | 进行中 |
+| 012 | developer 模块覆盖与 template issue 流程 | 已完成（developer 页面已移除，template issue 已提交） |
+| 012-附 | template issue 清单（19 个组件，含参考实现） | 已提交（[#2–#20](https://github.com/funxdata/template/issues)） |

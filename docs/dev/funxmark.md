@@ -203,7 +203,7 @@ funxchat.css   聊天模板
 # 构建
 deno task build:funxmark
 
-# 开发时实时编译（view.html 引用 styles/funxmark.scss）
+# 开发时实时编译（src/styles.ts 按需加载 styles/funxmark.scss）
 deno task view
 ```
 
@@ -251,4 +251,4 @@ deno task view
 - [ ] 任务列表、脚注、折叠块、`markdown-alert` 正常
 - [ ] `/guide`、`/ele`、`/comps`、`/themes` 文档页无视觉回归
 - [ ] 窄屏（≤768px）字号与间距正常
-- [ ] `index.html`、`view.html` 不再引用 `markdown.min.css`
+- [x] `index.html` 不再引用 `markdown.min.css`（样式由 `src/styles.ts` 加载）

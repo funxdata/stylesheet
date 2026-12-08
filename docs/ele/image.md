@@ -38,3 +38,10 @@
 - 预览层设置 `role="dialog"` 与 `aria-modal="true"`
 - `Esc` 关闭预览，焦点在打开与关闭时回到触发元素
 - 关闭按钮必须有可访问名称（`aria-label` 或文字）
+
+#### 样式补充（2026-12）
+
+- 缩放：`.reduce` / `.increase`，与 `.vg-image-preview-btn` 组合
+- PDF 预览：`.vg-pdf` 容器（内部缩放 0.8、最大宽度 1200）
+- 信息侧栏：`.vg-image-preview-aside`（`-header` / `-body` / `.text-item` / `.title` / `.space`）
+- 关闭按钮尺寸由 `--vg-image-preview-close-size` 控制（默认 2.75rem）

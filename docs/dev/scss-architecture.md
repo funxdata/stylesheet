@@ -41,11 +41,10 @@ chat 模板用到的工具类（`.chat-list`、`.chat-icon` 等）在 `chat-app.
 
 ## 2. 开发层（实时编译）
 
-`deno task view` 与 `deno task dev` 都启动 `src/dev.ts`：
+`deno task view` 启动 `src/dev.ts`：
 
 ```
 deno task view  →  src/dev.ts                          默认打开 /
-deno task dev   →  src/dev.ts --open-path /developer.html
 ```
 
 `src/dev.ts` 在 toolkit 的 view 之上加了一层 SCSS 编译：
@@ -55,29 +54,21 @@ deno task dev   →  src/dev.ts --open-path /developer.html
   - 入口（`funxui` / `funxchat` / `funxdocs` 等）：直接返回 Sass 编译结果
 - 请求 `/assets/funxui.css`、`/assets/funxchat.css`、`/assets/funxdocs.css` → 映射回 `styles/*.scss` 实时编译
 - 其余请求（`.ts` 实时编译、静态文件、`/live` 热刷新）交给 toolkit 的 `ReqHandler`
-- 文件变化时只失效依赖它的入口缓存；`styles/`、`src/`、`docs/`、`index.html`、`developer.html` 的改动会触发浏览器刷新
+- 文件变化时只失效依赖它的入口缓存；`styles/`、`src/`、`docs/`、`index.html` 的改动会触发浏览器刷新
 
 ### view 页面
 
 - 线上入口 `index.html`：引用构建产物 `assets/funxmark.css`、`assets/funxui.css`、`assets/funxdocs.css`、`assets/funxchat.css`（按需）
-- 开发入口 `view.html`：引用 `styles/funxui.scss`、`styles/funxdocs.scss`，由 `src/dev.ts` 实时编译
+- 开发入口 `index.html`：样式由 `src/styles.ts` 首次加载时插入 `styles/*.scss`，由 `src/dev.ts` 实时编译
 
-`deno task view` 访问 `/` 时返回 `view.html` 并注入 LiveReload；`?tpl=chat` 会按需追加 `styles/funxchat.scss`。
+`deno task view` 访问 `/` 时返回 `index.html`，并注入 `__DEV__` 标记与 LiveReload；`?tpl=chat` 仍可追加 `styles/funxchat.scss`。
 
-### dev 页面（developer.html）
+### 开发调试（已统一到 index.html）
 
-`developer.html` 是逐模板/逐组件的样式测试页：
+`developer.html`、`view.html` 与 `src/developer/` 均已移除，调试统一走 `index.html` + `src/styles.ts`。
 
-- 页面模板（app/material/project/...）：加载 `funxui`，chat 模板再追加 `funxchat`
-- 组件模块（button/input/card/...）：只加载该模块对应的 `styles/**/*.scss`，用到哪个编译哪个
-
-模块清单在 `src/developer/modules.ts`，每项包含：
-
-```ts
-{ id, title, description, css: "styles/components/xxx.scss", html }
-```
-
-新增组件测试时：在 `modules.ts` 增加一条，`html` 写该组件的实际结构即可。
+- 页面模板：加载 `funxui`，chat 模板再追加 `funxchat`
+- 组件调试：临时调整 `src/styles.ts` 的 `entries`，只加载该组件对应的 `styles/**/*.scss`，用到哪个编译哪个
 
 ## 3. 发布层（打包压缩）
 
@@ -101,9 +92,9 @@ deno task build:funxdocs  styles/funxdocs.scss → assets/funxdocs.css
 
 ## 5. 与 @funxdata/template 的关系
 
-`developer.html` 的组件示例与页面模板结构来自 `@funxdata/template`：
+组件示例与页面模板结构来自 `@funxdata/template`：
 
 - 样式问题（声明、变量、层叠）在 `styles/` 修；
 - 模板结构、组件约定、插槽/属性问题属于 template 库，向
   <https://github.com/funxdata/template/issues> 提交；
-- developer 页面提供“反馈模板问题”入口，点击会带上当前模块信息预填 issue。
+- 模板结构问题直接向 template issues 提交（developer 页面与反馈入口已随代码移除）。

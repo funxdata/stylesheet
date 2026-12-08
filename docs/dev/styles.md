@@ -35,14 +35,13 @@ docs/                    # 文档
   （`deno task build:funxui`）
 - `styles/funxdocs.scss` → Sass + PostCSS → `assets/funxdocs.css`
 - `styles/funxchat.scss` → `styles/themes/chat-app` + `chat-legacy` → PostCSS → `assets/funxchat.css`
-- 组件样式源统一为 SCSS，由开发服务器按模块实时编译（`deno task dev`），不再预生成单组件产物
+- 组件样式源统一为 SCSS，由开发服务器按模块实时编译（`deno task view`），不再预生成单组件产物
 - `styles/funxmark.scss` → Sass + PostCSS → `assets/funxmark.css`（Markdown 渲染样式，可单独引入）
-- `index.html` 当前引用 `assets/funxmark.css` + `assets/funxui.css` + `assets/funxdocs.css`
+- `index.html` 不再直接引用 CSS，样式由 `src/styles.ts` 按需加载（开发：`styles/*.scss`；生产：`assets/*.css`）
 
 开发辅助：
 
 - `src/build.ts` + `src/tools/`：通用样式构建（Sass 编译、PostCSS 处理、压缩）
-- `developer.html` + `src/developer/`：`@funxdata/template` 的逐模板样式测试页
 
 ## 3. 对你提出的 6 点建议
 

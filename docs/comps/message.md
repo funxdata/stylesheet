@@ -48,3 +48,10 @@ template.nodeRender(message.default, {}, oPopout)
   </div>
 
 </section>
+
+#### 样式补充（2026-12）
+
+- 结构：`vg-message-icon` + `vg-message-text` + `vg-message-close`
+- `message-bottom`：底部提示（默认顶部 `15vh`，窄屏 `10vh`）
+- 语义色同时作用于文字与边框（`message-success` / `warn` / `error` / `info`）
+- `message-size-lg`：固定宽度 `17.5rem`，用于长文案
