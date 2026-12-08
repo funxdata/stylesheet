@@ -51,3 +51,11 @@
 - 遮罩设置 `role="dialog"` 与 `aria-modal="true"`
 - 打开时把焦点移入抽屉，并锁定背景滚动
 - 提供明确的关闭按钮与 `Esc` 关闭方式
+
+#### 样式补充（2026-12）
+
+- `vg-drawers--left`：左侧抽屉（默认右侧）
+- `vg-drawers--sm` / `vg-drawers--lg`：窄/宽抽屉
+- 头部与底部固定，仅 `vg-drawers-body` 内部滚动
+- 窄屏（≤768px）自动全屏，允许宽度覆盖
+- 底部操作默认右对齐，`vg-drawers-module-footer` 为紧凑版

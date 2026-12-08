@@ -59,3 +59,10 @@
 - 弹层设置 `role="dialog"` 与 `aria-modal="true"`
 - 面包屑当前层不带链接
 - 文件项支持键盘聚焦与 `Enter` 选择
+
+#### 样式补充（2026-12）
+
+- `vg-open-folder-content-list`：文件列表滚动区
+- `vg-open-folder-item`：文件项（`hover` / `select` / `disabled`）
+- `vg-open-folder-empty`：空态提示
+- `open-folder-type-design`：设计工具场景，面板更大（90% × 80%）

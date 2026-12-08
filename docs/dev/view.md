@@ -17,7 +17,7 @@ PORT=9000 deno task view
 - `src/**/*.ts`
 - `styles/**/*.scss`
 - `docs/**/*.md`
-- `index.html`、`developer.html`
+- `index.html`
 
 其他文件（`issues/**`、`assets/*.css` 等）变化不会刷新页面。toolkit 的 watcher 仍负责
 TS 实时编译缓存与 SCSS 缓存失效，页面刷新由 `src/dev.ts` 自己的白名单 watcher 广播；
@@ -43,7 +43,7 @@ bundle 仍可能使用缓存，页面不一定显示改动，需要重启一次 
 <link rel="stylesheet" href="./assets/funxdocs.css">
 ```
 
-开发入口 `view.html` 引用 SCSS 源，由 `src/dev.ts` 实时编译：
+开发入口 `index.html` 的样式由 `src/styles.ts` 按需插入，由 `src/dev.ts` 实时编译：
 
 ```html
 <link rel="stylesheet" href="./styles/funxmark.scss">
@@ -55,28 +55,21 @@ bundle 仍可能使用缓存，页面不一定显示改动，需要重启一次 
 - `assets/funxui.css` / `styles/funxui.scss`：最基础的 UI 组件样式（button、input 等）
 - `assets/funxdocs.css` / `styles/funxdocs.scss`：文档站布局与基础/主题样式
 
-`assets/*.css` 由 `deno task build:*` 生成；`deno task view` 访问 `/` 时返回 `view.html`。
-模板样式按需加载：访问 `/view.html?tpl=chat` 会追加 `styles/funxchat.scss`。
+`assets/*.css` 由 `deno task build:*` 生成；`deno task view` 访问 `/` 时返回 `index.html`。
+模板样式按需加载：访问 `/index.html?tpl=chat` 会追加 `styles/funxchat.scss`。
 
 另外，文档站外层容器使用 `doc-shell`，不要使用 `containers`，后者与 `funxui.css`
 里的组件类同名，会覆盖文档布局。
 
-## 模板样式测试（developer.html）
+## 开发调试（已统一到 index.html）
 
-`developer.html` + `src/developer.ts` 用于测试 `@funxdata/template` 的每个页面模板：
+`developer.html` 与 `view.html` 已移除，调试统一走 `index.html`：
+样式由 `src/styles.ts` 按需插入——开发时加载 `styles/*.scss`（由 `src/dev.ts` 实时编译），
+生产时加载 `assets/*.css`。
 
-```bash
-deno task dev
-# 自动打开 http://127.0.0.1:8864/developer.html（--no-open 可关闭）
-```
+组件模块（Button、Input、Card 等）如需单独调试，可临时调整 `src/styles.ts` 的 `entries`；
 
-页面左侧列出 `app / material / project / workspace / setting / docs / chat`，
-每个模板对应 `src/developer/` 下的一个文件，右侧渲染该模板的实际结构。
-
-组件模块（Button、Input、Card 等）只加载自己的样式，例如 Button 只请求
-`styles/element/button.scss`，由开发服务器实时编译返回，不会加载整份 `funxui.css`。
-
-`deno task dev` 不再预构建：打开哪个模块就编译哪个 `.scss`，改完保存即生效。
+`deno task view` 不再预构建：改动哪个 `.scss`，页面刷新即生效。
 `assets/` 下只保留发布产物（`funxui.css`、`funxchat.css`、`funxdocs.css`）。
 
 ## 文档预览

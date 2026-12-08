@@ -141,11 +141,12 @@ const cssResponse = (css: string, status = 200): Response =>
     },
   });
 
-/** 开发入口：返回 view.html（引用 styles/*.scss），并注入 LiveReload。 */
-const serveViewHtml = async (): Promise<Response> => {
+/** 开发入口：返回 index.html，注入开发标记（__DEV__）与 LiveReload。 */
+const serveIndexHtml = async (): Promise<Response> => {
   try {
-    let html = await Deno.readTextFile(resolve(ROOT, "view.html"));
-    const reloadScript = `
+    let html = await Deno.readTextFile(resolve(ROOT, "index.html"));
+    const injected = `
+<script>globalThis.__DEV__ = true;</script>
 <script defer>
 (() => {
   const proto = location.protocol === "https:" ? "wss:" : "ws:";
@@ -154,13 +155,13 @@ const serveViewHtml = async (): Promise<Response> => {
 })();
 </script>
 </body>`;
-  html = html.replace("</body>", reloadScript);
+    html = html.replace("</body>", injected);
     return new Response(html, {
       headers: { "Content-Type": "text/html; charset=utf-8" },
     });
   } catch (err) {
-    console.error("[dev] view.html:", err);
-    return new Response("view.html not found", { status: 500 });
+    console.error("[dev] index.html:", err);
+    return new Response("index.html not found", { status: 500 });
   }
 };
 
@@ -171,7 +172,7 @@ const base = ReqHandler(clients);
 const watch = Watch_Files(new Set(), (paths) => invalidate(paths));
 
 /** 只有这些路径的改动才会触发浏览器刷新。 */
-const WATCH_PATHS = ["styles", "src", "docs", "index.html", "view.html", "developer.html"];
+const WATCH_PATHS = ["styles", "src", "docs", "index.html"];
 const reloadWatcher = Deno.watchFs(WATCH_PATHS);
 const RELOAD_DEBOUNCE_MS = 100;
 
@@ -210,9 +211,9 @@ const handler = (req: Request): Promise<Response> => {
   const url = new URL(req.url);
   const pathname = decodeURIComponent(url.pathname);
 
-  // 开发页面用 view.html（引用 SCSS）；index.html 保留给线上发布产物
-  if (pathname === "/" || pathname === "/index.html" || pathname === "/view.html") {
-    return serveViewHtml();
+  // 开发环境同样返回 index.html，注入 __DEV__ 标记；样式由 src/styles.ts 按需加载
+  if (pathname === "/" || pathname === "/index.html") {
+    return serveIndexHtml();
   }
 
   const target = scssTarget(pathname);

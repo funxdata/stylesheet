@@ -48,3 +48,10 @@
 - 控件使用原生 `controls` 或 video.js 自带的无障碍支持
 - 视频提供字幕轨道（`<track kind="captions">`）
 - 静音、播放等按钮保留可读名称
+
+#### 样式补充（2026-12）
+
+- 视频列表与容器：`.vg-videos`、`.vg-videos-container`、`.vg-videos-cover`
+- 控件：`.vjs-button`、`.vjs-play-progress`、`.vjs-progress-control`、`.vjs-mouse-display`、`.vjs-playback-rate`
+- 状态：`vjs-paused`、`vjs-error`、`vjs-loading-spinner`
+- 比例：`vjs-fluid` / `vjs-16-9` / `vjs-4-3`

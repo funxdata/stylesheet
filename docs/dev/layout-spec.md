@@ -1,6 +1,6 @@
 # 文档站布局规范
 
-统一文档站（`view.html`）与组件页（`developer.html`）的布局、间距与字号，避免页面之间风格不一致。
+统一文档站（`index.html`）的布局、间距与字号。`view.html` 与 `developer.html` 已移除，样式统一由 `src/styles.ts` 加载。
 样式实现集中在 `styles/base/docs.scss`，颜色/圆角/字号优先使用主题变量。
 
 ## 1. 页面结构

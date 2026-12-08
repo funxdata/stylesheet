@@ -61,7 +61,7 @@ deno install --minimum-dependency-age 0
   deno task view
 ```
 
-* 模板样式测试：`deno task dev` 会自动打开 `http://127.0.0.1:8864/developer.html`，
+* 开发调试：`deno task view` 启动后打开 `http://127.0.0.1:8864/`，样式由 `src/styles.ts` 按需加载，
   每个模块只加载自己的 `styles/**/*.scss` 并实时编译
 
 * 通用样式构建：`deno task build <入口.css> <输出.css>`

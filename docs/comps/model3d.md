@@ -28,3 +28,9 @@
 - 同一页面只保留一个活跃的 3D 场景，切换时销毁旧渲染器
 - 提供静态截图作为降级方案，兼容不支持 WebGL 的环境
 - 容器加 `role="img"` 与描述性 `aria-label`
+
+#### 样式补充（2026-12）
+
+- 容器默认 `aspect-ratio: 16 / 9`，圆角 `0.5rem`、浅色底
+- `vg-model3d-canvas`：画布区域（100% 填充）
+- `vg-model3d-loading` / `vg-model3d-fallback`：加载与降级占位

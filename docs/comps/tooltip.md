@@ -41,3 +41,9 @@
 - 触发元素需要可聚焦（`tabindex="0"` 或本身是按钮）
 - 提示文本同时作为 `aria-describedby` 的内容
 - 触屏设备无法悬浮，关键说明必须常驻可见
+
+#### 样式补充（2026-12）
+
+- 支持 `tooltip-position-top` / `tooltip-position-left` / `tooltip-position-right` 三种方向
+- 提示最大宽度 `16rem`，支持多行居中显示
+- 触发元素需要可聚焦，并保留 `:focus-visible` 反馈

@@ -33,3 +33,8 @@
 
 - 按钮：`/ele/buttons`
 - 分页与步骤：`/comps/paginations`
+
+#### 样式补充（2026-12）
+
+- `vg-module-steps-content`：内容区，超出时内部滚动
+- `vg-module-steps-button`：底部按钮区（右对齐、上边框、按钮 hover 重置）

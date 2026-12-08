@@ -58,3 +58,10 @@
 - 标题使用 `<button>` 并设置 `aria-expanded`
 - 内容区用 `aria-controls` 关联，收起时可用 `hidden`
 - 键盘 `Enter` / `Space` 可切换展开状态
+
+#### 样式补充（2026-12）
+
+- 容器圆角 `0.75rem`，最后一项标题去掉底边框
+- `vg-accordion-li.disabled`：禁用态（降低不透明度、不可点击）
+- 标题 hover 增加浅灰背景
+- 内容区展开时带 `0.75rem 1rem 1rem` 内边距

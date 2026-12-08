@@ -74,6 +74,7 @@ export const data_comps_json = [
       { name: "header", title: "Header 页头", rout: "/comps/header", haschild: false },
       { name: "aside", title: "Aside 侧边栏", rout: "/comps/aside", haschild: false },
       { name: "main", title: "Main 主内容", rout: "/comps/main", haschild: false },
+      { name: "footer", title: "Footer 页脚", rout: "/comps/footer", haschild: false },
       { name: "frame-manager", title: "FrameManager 管理框架", rout: "/comps/frame-manager", haschild: false },
     ],
   },

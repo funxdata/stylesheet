@@ -58,3 +58,11 @@
 
 - 使用原生 `<progress>` 时自带语义；自定义进度条需要 `role="progressbar"` 与 `aria-valuenow` / `aria-valuemin` / `aria-valuemax`
 - 进度变化频繁时使用 `aria-live="off"`，避免屏幕阅读器反复播报
+
+#### 样式补充（2026-12）
+
+- 自定义进度：`.vg-progresss` > `.vg-progresss-bar` > `.bar`，文本 `.vg-progresss-text`
+- 原生进度：`<progress class="vg-progress">`，语义变体 `progress-error` / `progress-warn` / `progress-info`
+- 小尺寸：`.progresss-size-sm .vg-progresss-bar`
+- 环形：`.vg-progress-circle-module` + `-content` + `-svg`（`.circle` / `.circle-bg` / `-value`）
+- 不确定进度：使用 `indeterminate`

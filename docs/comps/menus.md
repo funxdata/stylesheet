@@ -60,3 +60,9 @@
 - 使用 `<nav>` 包裹菜单，菜单项用 `<a>` 或 `<button>` 表达跳转/动作
 - 当前项加 `aria-current="page"`
 - 键盘可聚焦每一项，展开/收起状态用 `aria-expanded`
+
+#### 样式补充（2026-12）
+
+- `vg-menus--horizontal`：水平菜单（图标与文字同行）
+- `vg-menus-group-title`：分组标题（小号、大写、灰色）
+- `vg-menus-li.disabled`：禁用项（降低不透明度、不可点击）
