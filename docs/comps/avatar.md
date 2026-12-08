@@ -58,7 +58,7 @@ import template from 'template';
 import { avatar } from 'fx-pages/module/avatar';
 // 数据
 const data = {
-    "avatarUrl": "https://book.funxdata.com/public/img/webmanage/AI.png",
+    "avatarUrl": "/assets/avatar.svg",
     "avatarType": "avatar-size-xxxs"
 }
 // 默认类型
@@ -73,13 +73,13 @@ template.render(avatar.default,data,"app")
 <section class='row justify-center pcol-10 prow-20 border-radius-md box-shadow-all mb-16'>
   <div class="col-6 pcol-10">
 
-    <div class="vg-avatar {{avatarType}}" fxtag="avatar"><img src="{{avatarUrl}}" /></div>
+    <div class="vg-avatar {{avatarType}}" fxtag="avatar"><img src="/assets/avatar.svg" /></div>
 
   </div>
   
   <div class="col-6 row align-center justify-center pcol-10">
     <div class="vg-avatar {{avatarType}}" fxtag="avatar">
-        <img src="https://book.funxdata.com/public/img/webmanage/AI.png" />
+        <img src="/assets/avatar.svg" />
     </div>
   </div>
 
@@ -93,50 +93,50 @@ template.render(avatar.default,data,"app")
   <div class="col-6 pcol-10">
 
     <div class="vg-avatar avatar-size-xxxs" fxtag="avatar">
-        <img src="{{avatarUrl}}" />
+        <img src="/assets/avatar.svg" />
     </div>
     <div class="vg-avatar avatar-size-xxs" fxtag="avatar">
-        <img src="{{avatarUrl}}" />
+        <img src="/assets/avatar.svg" />
     </div>
     <div class="vg-avatar avatar-size-xs" fxtag="avatar">
-        <img src="{{avatarUrl}}" />
+        <img src="/assets/avatar.svg" />
     </div>
     <div class="vg-avatar avatar-size-sm" fxtag="avatar">
-        <img src="{{avatarUrl}}" />
+        <img src="/assets/avatar.svg" />
     </div>
     <div class="vg-avatar">
-        <img src="{{avatarUrl}}" />
+        <img src="/assets/avatar.svg" />
     </div>
     <div class="vg-avatar avatar-size-lg" fxtag="avatar">
-        <img src="{{avatarUrl}}" />
+        <img src="/assets/avatar.svg" />
     </div>
     <div class="vg-avatar avatar-size-xxxl" fxtag="avatar">
-        <img src="{{avatarUrl}}" />
+        <img src="/assets/avatar.svg" />
     </div>
 
   </div>
   
   <div class="col-6 row align-center justify-center pcol-10">
     <div class="vg-avatar avatar-size-xxxs m-4" fxtag="fxtag">
-        <img src="https://book.funxdata.com/public/img/webmanage/AI.png" />
+        <img src="/assets/avatar.svg" />
     </div>
     <div class="vg-avatar avatar-size-xxs m-4" fxtag="fxtag">
-        <img src="https://book.funxdata.com/public/img/webmanage/AI.png" />
+        <img src="/assets/avatar.svg" />
     </div>
     <div class="vg-avatar avatar-size-xs m-4" fxtag="fxtag">
-        <img src="https://book.funxdata.com/public/img/webmanage/AI.png" />
+        <img src="/assets/avatar.svg" />
     </div>
     <div class="vg-avatar avatar-size-sm m-4" fxtag="fxtag">
-        <img src="https://book.funxdata.com/public/img/webmanage/AI.png" />
+        <img src="/assets/avatar.svg" />
     </div>
     <div class="vg-avatar m-4" fxtag="fxtag">
-        <img src="https://book.funxdata.com/public/img/webmanage/AI.png" />
+        <img src="/assets/avatar.svg" />
     </div>
     <div class="vg-avatar avatar-size-lg m-4" fxtag="fxtag">
-        <img src="https://book.funxdata.com/public/img/webmanage/AI.png" />
+        <img src="/assets/avatar.svg" />
     </div>
     <div class="vg-avatar avatar-size-xxxl m-4" fxtag="fxtag">
-        <img src="https://book.funxdata.com/public/img/webmanage/AI.png" />
+        <img src="/assets/avatar.svg" />
     </div>
   </div>
 
@@ -151,20 +151,20 @@ template.render(avatar.default,data,"app")
   <div class="col-6 pcol-10">
 
     <div class="vg-avatar" fxtag="fxtag">
-        <img src="{{avatarUrl}}" />
+        <img src="/assets/avatar.svg" />
     </div>
     <div class="vg-avatar border-radius-max" fxtag="fxtag">
-        <img src="{{avatarUrl}}" />
+        <img src="/assets/avatar.svg" />
     </div>
 
   </div>
   
   <div class="col-6 row align-center justify-center pcol-10">
     <div class="vg-avatar m-4" fxtag="fxtag">
-        <img src="https://book.funxdata.com/public/img/webmanage/AI.png" />
+        <img src="/assets/avatar.svg" />
     </div>
     <div class="vg-avatar border-radius-max m-4" fxtag="fxtag">
-        <img src="https://book.funxdata.com/public/img/webmanage/AI.png" />
+        <img src="/assets/avatar.svg" />
     </div>
   </div>
 

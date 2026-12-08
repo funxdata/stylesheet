@@ -5,8 +5,8 @@
 #### 示例
 
 ```html
-<div class="vg-dialog dialog-size-md">
-  <div class="vg-dialog-box">
+<div class="vg-dialog-box dialog-size-md">
+  <div class="vg-dialog">
     <div class="vg-dialog-header">
       <span>删除确认</span>
       <i class="vg-icon icon-close" aria-label="关闭"></i>
@@ -36,8 +36,8 @@
 
 | 类名 | 说明 |
 | --- | --- |
-| `vg-dialog` | 遮罩层（固定定位） |
-| `vg-dialog-box` | 对话框主体 |
+| `vg-dialog-box` | 遮罩层（固定定位） |
+| `vg-dialog` | 对话框主体 |
 | `vg-dialog-header` / `-body` / `-footer` | 头、内容、底部操作区 |
 | `vg-dialog-window` | 内容滚动容器 |
 | `notpadding` | 去掉内容区内边距（如内嵌表格） |

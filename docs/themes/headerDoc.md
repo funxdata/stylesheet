@@ -112,7 +112,7 @@ export const pages = (method:string, data:any, node:any) => {
 }
 
 const data = {
-    logoUrl: "https://book.funxdata.com/public/img/webmanage/logo.png",
+    logoUrl: "/assets/logo.png",
     logoTile: "GUI",
     dataNav: [
         { title: "UI" },
@@ -132,7 +132,7 @@ const data = {
         <div class="containers">
             <div class="row align-center">
                 <a class="logo" href="#" fxtag="logo">
-                    <img src="{{logoUrl}}" />
+                    <img src="/assets/logo.png" />
                     <p class="name">{{logoTile}}</p>
                 </a>
                 <div class="flex-auto row align-center justify-end">
@@ -154,7 +154,7 @@ const data = {
         <div class="containers">
             <div class="row align-center">
                 <a class="logo" href="#" fxtag="logo">
-                    <img src="https://book.funxdata.com/public/img/webmanage/logo.png" />
+                    <img src="/assets/logo.png" />
                     <p class="name">UED</p>
                 </a>
                 <div class="flex-auto row align-center justify-end">

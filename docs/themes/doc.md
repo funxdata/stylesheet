@@ -42,7 +42,7 @@ template.nodeRender(doc.default, {}, oApp);
 
 // 在doc框架中插入对应的header
 let headerData = {
-    logoUrl: "https://book.funxdata.com/public/img/webmanage/logo.png",
+    logoUrl: "/assets/logo.png",
     logoTile: "GUI",
     dataNav: [
         { title: "UI" },
