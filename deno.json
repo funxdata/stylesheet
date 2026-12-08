@@ -10,6 +10,7 @@
         "build:funxui": "deno run --unsafe-proto --allow-read --allow-write --allow-env --allow-net --allow-sys --allow-run --allow-ffi src/build.ts styles/funxui.scss assets/funxui.css",
         "build:funxchat": "deno run --unsafe-proto --allow-read --allow-write --allow-env --allow-net --allow-sys --allow-run --allow-ffi src/build.ts styles/funxchat.scss assets/funxchat.css",
         "build:funxdocs": "deno run --unsafe-proto --allow-read --allow-write --allow-env --allow-net --allow-sys --allow-run --allow-ffi src/build.ts styles/funxdocs.scss assets/funxdocs.css",
+        "build:funxmark": "deno run --unsafe-proto --allow-read --allow-write --allow-env --allow-net --allow-sys --allow-run --allow-ffi src/build.ts styles/funxmark.scss assets/funxmark.css",
         "pack": "deno run --allow-net --allow-read --allow-env --allow-ffi --allow-run --allow-sys --allow-write jsr:@funxdata/toolkit/pack",
         "release": "deno run --allow-net --allow-read --allow-env --allow-ffi --allow-run --allow-sys --allow-write jsr:@funxdata/toolkit/release"
     },
