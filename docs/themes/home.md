@@ -77,6 +77,7 @@ localStorage.setItem("theme", isDark ? "dark" : "light");
 
 ## 相关文档
 
+- 整页组合预览：`/themes/preview`（HeaderDoc + AsideDoc + Doc + Footer）
 - 颜色与色阶：`/ele/color`
 - 字号与排版：`/ele/typography`
 - 样式架构：`docs/dev/scss-architecture.md`

@@ -14,26 +14,26 @@
     border-radius: $border-radius-md;
     transition: border-color .15s;
     &:not([class*="bg-"]){
-        background-color: $gray-100;
-        border-color: $btn-default-border;
+        background-color: var(--bg-gray-100);
+        border-color: var(--border-color-200);
     }
     &:hover,
     &:focus-within{
-        border-color: $brand;
+        border-color: var(--theme-brand);
     }
     &.error-tip{
-        border-color: $error;
+        border-color: var(--theme-error);
         .vg-textarea-numbers{color: $error;}
     }
     &-value{
         flex: 1;
         width: 100%;
-        color: $gray-800;
+        color: var(--color-gray-800);
         
         resize: none;
         @include scrollbar;
         &::placeholder{
-            color: $gray-500;
+            color: var(--color-gray-500);
             font-weight: normal;
         }
     }
@@ -41,7 +41,7 @@
         width: 100%;
         padding: .5rem .5rem 0;
         font-size: $font-size-12;
-        color: $gray-500;
+        color: var(--color-gray-500);
         text-align: right;
         vertical-align: middle;
     }

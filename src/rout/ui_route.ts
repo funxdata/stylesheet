@@ -1,5 +1,10 @@
 import { marked } from "../../assets/marked.js";
 import { load_md } from "@/src/cloudapi/loadfile.ts";
+import { renderThemePreview } from "./theme_preview.ts";
+import { aside } from "../html/aside.ts";
+import { docmain } from "../html/docmain.ts";
+import { data_themes_json } from "@/src/cloudapi/themes_data.ts";
+import type { Tpl } from "@funxdata/pages/tplstype";
 
 /** 全屏浮层类组件的根类名。 */
 const OVERLAY_CLASSES = [
@@ -41,6 +46,25 @@ const withHtmlPreviews = (html: string): string => {
 export const load_ui_pages = async (path: string): Promise<void> => {
   const updateNavActive = (globalThis as Record<string, unknown>)["updateNavActive"];
   if (typeof updateNavActive === "function") updateNavActive();
+
+  // 主题整页组合预览：不使用 markdown 文档布局
+  if (path === "/themes/preview") {
+    const container = document.getElementById("container");
+    if (container) await renderThemePreview(container);
+    return;
+  }
+
+  // 从整页预览返回其它 themes 页面时，预览替换了文档骨架，需要恢复
+  if (path.startsWith("/themes/") && !document.getElementById("markdown-doc-body")) {
+    const container = document.getElementById("container");
+    const TplToHtml = (globalThis as Record<string, unknown>)["TplToHtml"] as
+      | Tpl
+      | undefined;
+    if (container && TplToHtml) {
+      container.innerHTML = TplToHtml.renderString(aside, { navdata: data_themes_json }) +
+        docmain;
+    }
+  }
 
   const markdown = document.getElementById("markdown-doc-body") as
     | HTMLElement

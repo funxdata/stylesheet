@@ -42,4 +42,11 @@ export const data_themes_json = [
       { name: "templates", title: "Templates 模板总览", rout: "/themes/templates", haschild: false },
     ],
   },
+  {
+    name: "组合预览",
+    haschild: true,
+    item: [
+      { name: "preview", title: "整页预览", rout: "/themes/preview", haschild: false },
+    ],
+  },
 ];
