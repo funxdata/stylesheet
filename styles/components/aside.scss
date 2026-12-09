@@ -114,6 +114,7 @@
     }
     // 模式切换
     &-toggle{
+        position: relative;
         white-space: nowrap;
         &:hover{
             &::after{

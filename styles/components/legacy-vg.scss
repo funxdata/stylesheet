@@ -30,7 +30,7 @@
 .vg-headers-preview-container .vg-headers-preview-tool .vg-btn:nth-of-type(3):after{content:"流程"}
 .vg-asides-menus .vg-menus-visible-btns .bars-content:after{position:absolute}
 .vg-asides-toggle:hover:after{display:block}
-.vg-asides-toggle{white-space:nowrap}.vg-asides-toggle:after{background-color:rgba(0,0,0,.4);background:rgba(0,0,0,.8);border-radius:.375rem;color:#fff;content:"设计模式";display:none;font-size:.75rem;left:100%;margin-left:.25rem;padding:.5rem;position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;width:max-content;z-index:5}
+.vg-asides-toggle{position:relative;white-space:nowrap}.vg-asides-toggle:after{background-color:rgba(0,0,0,.4);background:rgba(0,0,0,.8);border-radius:.375rem;color:#fff;content:"设计模式";display:none;font-size:.75rem;left:100%;margin-left:.25rem;padding:.5rem;position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;width:max-content;z-index:5}
 .vg-card.is-cloud .figure:before{background-color:hsla(156,2%,44%,.65);content:"";height:100%;left:0;position:absolute;top:0;width:100%;z-index:1}
 .vg-card-task:after{background:#13c483;border-bottom-left-radius:inherit;border-top-left-radius:inherit;bottom:auto;content:"";height:100%;left:0;position:absolute;right:auto;top:0;width:.25rem}
 .vg-card-steps .line:after{border-left:1px dashed #c9d1ce;content:"";height:100%;left:50%;position:absolute;top:0;transform:translateX(-50%);width:1px}
