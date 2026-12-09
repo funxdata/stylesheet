@@ -72,6 +72,29 @@
     padding-block: 0.75rem;
   }
 
+  /* 抽屉表单分区：标题 + 分组字段 */
+  &-module {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    background: var(--bg-white);
+    border: 1px solid $border-color-100;
+    border-radius: 0.5rem;
+
+    & + & {
+      margin-top: 0.75rem;
+    }
+  }
+
+  &-module-title {
+    margin: 0;
+    color: $gray-900;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
   // 位置：默认右侧，--left 改为左侧
   &--left {
     margin-left: 0;

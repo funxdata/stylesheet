@@ -1,75 +1,75 @@
 # 页面模板（templates）
 
-本页汇总从 `vango-ui` 迁移过来的页面模板。这些模板的样式源文件仍在
-`D:\codes\gitee\ui\vango-ui\styles\templa`、`styles\web`、`styles\app`，
-**尚未并入本仓库的 `styles/`**，这里先记录结构、特征与迁移状态。
+本页是整页模板的总览入口。每个模板都有独立的整页预览，用
+[`@funxdata/template`](https://github.com/funxdata/template) 的真实模板渲染，
+配合本仓库的 `tpl-*` 语义类，用来查看整体样式效果（不再把文档页拼进画布）。
 
-## 模板清单
+## 预览入口
 
-| 模板 | 来源文件 | 特征 | 状态 |
-| --- | --- | --- | --- |
-| 模板一 | `styles/templa/templa_1.less` | 深色页面（`.templa-page`，背景 `#1C2021`），隐藏滚动条 | 待迁移 |
-| 模板二 | `styles/templa/templa_2.less` | 参数化样式（`#parameter_style`），红色标题 `#DB3A2F` | 待迁移 |
-| 模板三 | `styles/templa/templa_3.less` | 绿色主题（`.templa3-page`，`#7DAB2C`），浅灰底 `#F7F7F7` | 待迁移 |
-| 模板四 | `styles/templa/templa_4.less` | 双列网格（`.templa4-page` / `.div-row` / `.div-col-6`），粘性页头 | 待迁移 |
-| 模板五 | `styles/templa/templa_5.less` | 橙色主题变量（`--tempal5-color-1: #F69F24`），白底卡片 + 阴影 | 待迁移 |
-| 模板六 | `styles/templa/templa_6.less` | 蓝色主题（`--tempal6-color-1: #00567C`），带 banner 背景图 | 待迁移 |
-| 官网 | `styles/web/index.less` | `--web-*` 变量体系，品牌色 `#13c483`，大字号营销版式 | 待迁移 |
-| 应用外壳 | `styles/app/*.less` | `.vg-app-header` 固定页头、登录页、标签栏、body 背景 | 待迁移 |
-
-> 注意：模板五、六的类名在源文件里写作 `.vg-tempal5`、`.vg-tempal6`（`tempal` 为历史拼写），
-> 迁移时建议统一改为 `.vg-templa5`、`.vg-templa6`，并保留旧类名做过渡。
-
-## 结构参考（Pico / Pure / Bootstrap）
-
-模板结构不必从零设计，三家框架的骨架可以直接对照：
-
-| 我们的模板 | 参考框架做法 | 可借鉴点 |
+| 页面 | 路由 | 覆盖的模块 |
 | --- | --- | --- |
-| 模板一（深色页面） | Pico 的 `header / main / footer` landmarks + `container` | 骨架用语义标签，内容区一个 `container` 收口 |
-| 模板二（参数化） | Bootstrap 的 `container` + `row/col` | 参数只控制视觉，结构固定 |
-| 模板三（绿色主题） | Pico 的 CSS 变量主题 | 只覆盖 `--*` 变量，不复制规则 |
-| 模板四（双列网格） | Pure 的 `pure-g` / `pure-u-*` | 双列用网格类，不写死百分比 |
-| 模板五（橙色卡片） | Bootstrap 的 `.card` + `.row` | 卡片与网格解耦，卡片可复用 |
-| 模板六（蓝色 banner） | Bootstrap 的 `.ratio` + 背景图 | banner 固定比例，避免布局跳动 |
+| Material 素材管理 | `/themes/tpl-material` | `tpl-app` 骨架、页头、工具条、搜索、标签页、卡片网格、新建卡 |
+| Workspace 工作区 | `/themes/tpl-workspace` | 页头、标签页、面包屑、设计文件卡片网格 |
+| Setting 设置 | `/themes/tpl-setting` | 页头、标签页、设置列表、分组设置、输入框 |
+| Project 项目列表 | `/themes/tpl-project` | 页头、工具条、新建卡、项目卡 |
+| Dashboard 工作台 | `/themes/tpl-dashboard` | 欢迎区、指标卡（`vg-statistic`）、快捷操作、最近活动 |
+| Detail 详情页 | `/themes/tpl-detail` | 页头操作 + 描述字段列表（旧 `vg-card`） |
+| Result 结果页 | `/themes/tpl-result` | 操作结果 + 后续操作 |
+| Exception 异常页 | `/themes/tpl-exception` | 403 / 404 / 500 状态页 |
 
-> 文档链接：Pico <https://picocss.com/docs/landmarks-section>、
-> Pure <https://purecss.io/grids/>、
-> Bootstrap <https://getbootstrap.com/docs/5.3/layout/grid/>。
+预览页顶部工具栏可以：
 
-## 结构共性
+- 返回本总览（「← 页面模板」）；
+- 用下拉框在同一组模板之间切换；
+- 切换浅色 / 深色主题，观察 `tpl-*` 在两种主题下的配色。
 
-6 套模板共享同一套骨架，只是视觉变量不同：
+## 类名与落点
 
+`tpl-*` 语义类与对应文件见 [`docs/dev/tpl-mapping.md`](../dev/tpl-mapping.md)：
+
+| 模块 | 文件 | 产物 |
+| --- | --- | --- |
+| 骨架（`tpl-app*`、`tpl-shell*`、`tpl-aside-*`） | `styles/components/tpl-shell.scss` | `funxui.css` |
+| 页面（`tpl-page*`、`tpl-tabs*`、`tpl-breadcrumbs*`、`tpl-empty*`） | `styles/components/tpl-page.scss` | `funxui.css` |
+| 卡片（`tpl-card*`、`tpl-grid`、`tpl-add-card*`） | `styles/components/tpl-card.scss` | `funxui.css` |
+| 表单（`tpl-input*`、`tpl-form-row`、`tpl-search*`） | `styles/components/tpl-form.scss` | `funxui.css` |
+| 设置（`tpl-setting*`） | `styles/components/tpl-setting.scss` | `funxui.css` |
+| 会话（`tpl-thread*`） | `styles/components/chat.scss` | `funxchat.css` |
+
+整页模板只需要 `funxui.css`；chat 页面再额外引入 `funxchat.css`。
+
+## 产物收敛
+
+014 / 015 / 016 三条 issue 的共同结论是：**整页模板不再分包发布样式**。
+
+| 产物 | 作用 | 状态 |
+| --- | --- | --- |
+| `funxui.css` | 所有整页模板（app / material / project / workspace / setting / dashboard …）+ 组件 + 工具类 | 唯一基础产物 |
+| `funxchat.css` | chat 页面（`tpl-thread-*` / `tpl-chat-*` 与 chat 主题） | chat 专用 |
+| `funxdocs.css` | 文档站布局与 markdown 排版 | 文档站专用 |
+| `funxmark.css` | Markdown 渲染样式 | 可选 |
+
+历史尝试里的 `funxadmin.css`（管理后台）、`funxpro.css`（专业版）、`funxtpl.css`（模板）
+**不再发布，也不存在**（CDN 上均 404）。对应能力已收敛进 `funxui.css`：
+
+- 管理后台类页面（`/app`、`/material`、`/setting`、`/dashboard` 等）→ `tpl-*` 语义类；
+- 工具类（`flex` / `gap-*` / `p-3` / `text-sm` …）→ `styles/base/layout-utilities.scss`；
+- 组件模板用到的 `vg-rate*`、`vg-statistic`、`vg-input-group` 等 → `styles/element|components/`。
+
+因此业务方与 `@funxdata/template` 只需要记住一条：**整页模板引 `funxui.css`，
+chat 页面再加 `funxchat.css`**，不要再去寻找 `funxadmin` / `funxpro` / `funxtpl` 这些旧包。
+
+## 引入方式
+
+```html
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/<version>/funxui.css">
 ```
-页面容器（.templa*-page）
-├── 页头（header / -header）
-├── 内容区（main / 网格容器）
-│   ├── 卡片 / 列表 / 表单
-│   └── 分页 / 操作条
-└── 底部（可选）
-```
 
-迁移到本仓库时，建议按主题的方式组织：
-
-```
-styles/themes/templates/
-├── templa-1.scss   // 只放变量与差异化规则
-├── templa-2.scss
-├── ...
-└── index.scss      // @use 汇总
-```
-
-## 迁移建议
-
-1. 先把 6 套模板的**变量**（主色、背景、字号、圆角）抽成 `--templa-*` 变量，样式规则复用现有组件
-2. `#parameter_style` 这类 less mixin 改为 scss `@mixin`
-3. `#flex.row()` / `#position(...)` / `#funFont(...)` 等 less 命名空间混入，映射到 `styles/base/mixins/*`
-4. 官网与应用外壳优先级最低，先迁移模板一至模板六
-5. 每套模板迁移后，在 `/themes` 下补一篇对应文档（含截图与使用方式）
+模板侧用法见 `@funxdata/template` 的 `template/*` 与 `docs/`。
 
 ## 相关文档
 
+- 类名映射与分层：`docs/dev/tpl-mapping.md`
 - 主题机制：`/themes/home`
 - 文档框架：`/themes/doc`
-- 页头 / 侧栏 / 主内容：`/comps/header`、`/comps/aside`、`/comps/main`
+- Chat 页面预览：`/themes/chat-empty`

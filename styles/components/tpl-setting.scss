@@ -1,0 +1,77 @@
+@use "../base/mixins" as *;
+/**
+ * Name: tpl-setting
+ * Type: 整页模板设置列表
+ *
+ * 对应 `@funxdata/template` 的 `tpl-setting*`。
+ */
+
+.tpl-setting-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-setting-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--border-color-100);
+
+  &:last-of-type {
+    border-bottom: 0;
+  }
+}
+
+.tpl-setting-avatar {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--bg-gray-100) center / cover no-repeat;
+}
+
+.tpl-setting-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.tpl-setting-title {
+  margin: 0;
+  color: var(--color-gray-900);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.tpl-setting-desc {
+  margin: 0;
+  color: var(--color-gray-500);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.tpl-setting-input,
+.tpl-setting-file {
+  max-width: 20rem;
+  margin-top: 0.25rem;
+}
+
+.tpl-setting-file {
+  color: var(--color-gray-500);
+  font-size: 0.75rem;
+}
+
+.tpl-setting-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
+}

@@ -227,6 +227,43 @@ body:has(.theme-preview) .doc-shell {
   padding-top: 0;
   height: 100vh;
 }
+
+/* 页面模板整页预览：整页占满视口，隐藏站点页头与文档骨架 */
+body:has(.tpl-preview) .doc-header {
+  display: none;
+}
+body:has(.tpl-preview) .doc-shell {
+  display: block;
+  padding-top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+.tpl-preview {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-gray-100);
+}
+.tpl-preview-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 1rem;
+
+  > .tpl-app {
+    min-height: calc(100vh - 2rem);
+    overflow: hidden;
+    border: 1px solid var(--border-color-100);
+    border-radius: 0.75rem;
+    background: var(--bg-gray-50);
+  }
+
+  /* 预览内不用 sticky 侧栏，避免与滚动容器叠加 */
+  .tpl-app-aside {
+    position: static;
+    height: auto;
+  }
+}
 .theme-preview {
   display: flex;
   flex-direction: column;
@@ -466,8 +503,14 @@ body:has(.theme-preview) .doc-shell {
   flex: 1;
   width: 100%;
   max-width: 1200px;
+  height: calc(100vh - 4rem);
   margin: 0 auto;
   padding: 2rem 1.5rem 3rem;
+  /* 页面自身滚动：.doc-shell 是 100vh + overflow:hidden，
+     图标网格远高于视口，不在这里滚动会被直接裁掉 */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 .icons-header {
   margin-bottom: 1.5rem;

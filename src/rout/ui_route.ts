@@ -1,6 +1,6 @@
 import { marked } from "../../assets/marked.js";
 import { load_md } from "@/src/cloudapi/loadfile.ts";
-import { renderThemePreview } from "./theme_preview.ts";
+import { renderTplPreview } from "./tpl_preview.ts";
 import { renderChatPreview } from "./chat_preview.ts";
 import { aside } from "../html/aside.ts";
 import { docmain } from "../html/docmain.ts";
@@ -51,29 +51,14 @@ const withHtmlPreviews = (html: string): string => {
   return template.innerHTML;
 };
 
-/** 在 themes 文档内容顶部插入「预览主题」入口。 */
-const ensureThemePreviewEntry = (markdown: HTMLElement): void => {
-  const content = markdown.parentElement;
-  if (!content || content.querySelector(".theme-preview-entry")) return;
-
-  const entry = document.createElement("div");
-  entry.className = "theme-preview-entry";
-  entry.innerHTML = `
-    <a class="vg-btn btn-type-brand btn-size-sm" href="/themes/preview">
-      <i class="vg-icon icon-eye p-left" aria-hidden="true"></i>
-      <span>预览主题</span>
-    </a>`;
-  content.prepend(entry);
-};
-
 export const load_ui_pages = async (path: string): Promise<void> => {
   const updateNavActive = (globalThis as Record<string, unknown>)["updateNavActive"];
   if (typeof updateNavActive === "function") updateNavActive();
 
-  // 主题整页组合预览：不使用 markdown 文档布局
-  if (path === "/themes/preview") {
+  // 页面模板整页预览：不使用 markdown 文档布局
+  if (path.startsWith("/themes/tpl-")) {
     const container = document.getElementById("container");
-    if (container) await renderThemePreview(container);
+    if (container) await renderTplPreview(container, path.replace("/themes/tpl-", ""));
     return;
   }
 
@@ -102,10 +87,6 @@ export const load_ui_pages = async (path: string): Promise<void> => {
     | HTMLElement
     | null;
   if (!markdown) return;
-
-  if (path.startsWith("/themes/") && path !== "/themes/markdown") {
-    ensureThemePreviewEntry(markdown);
-  }
 
   const mdText = await load_md(path);
   const html = await marked.parse(mdText);

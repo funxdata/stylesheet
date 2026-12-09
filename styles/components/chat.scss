@@ -623,3 +623,109 @@
     }
   }
 }
+
+/*
+ * 整页模板 thread（@funxdata/template 的 tpl_thread）：
+ * 会话布局与 tpl-chat-* 同属 chat 主题，合并进 funxchat.css，
+ * 不放进 funxui.css 的公共层。
+ */
+.tpl-thread {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--bg-gray-50);
+}
+
+.tpl-thread-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.tpl-thread-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.tpl-thread-welcome {
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.tpl-thread-message {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 80%;
+
+  &.is-user {
+    align-items: flex-end;
+    margin-left: auto;
+  }
+}
+
+.tpl-thread-bubble {
+  padding: 0.625rem 0.875rem;
+  color: var(--color-gray-800);
+  background: var(--bg-white);
+  border: 1px solid var(--border-color-100);
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.tpl-thread-message.is-user .tpl-thread-bubble {
+  color: var(--color-white);
+  background: var(--theme-brand);
+  border-color: transparent;
+}
+
+.tpl-thread-meta {
+  margin: 0;
+  color: var(--color-gray-400);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+}
+
+.tpl-thread-composer {
+  flex: 0 0 auto;
+  padding: 0.75rem 1rem 1rem;
+}
+
+.tpl-thread-composer-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0.625rem 0.75rem;
+  background: var(--bg-white);
+  border: 1px solid var(--border-color-200);
+  border-radius: 0.75rem;
+}
+
+.tpl-thread-composer-input {
+  min-height: 2.5rem;
+  max-height: 10rem;
+  overflow-y: auto;
+  color: var(--color-gray-900);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  outline: none;
+
+  &:empty::before {
+    content: attr(data-placeholder);
+    color: var(--color-gray-400);
+  }
+}
+
+.tpl-thread-composer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

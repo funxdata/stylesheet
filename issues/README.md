@@ -37,4 +37,30 @@
 
 ## 索引
 
-当前没有未完成事项。
+| 编号 | 事项 | 状态 | 远端 |
+| --- | --- | --- | --- |
+| 014 | [整页模板 `tpl-*` 语义类缺失（78 个）](./014-tpl-语义类缺失.md) | 已完成 | [#30](https://github.com/funxdata/stylesheet/issues/30) |
+| 015 | [整页模板工具类缺失（flex / 间距 / 字号 / 文字色 / 宽高百分比）](./015-模板工具类缺失.md) | 已完成 | [#31](https://github.com/funxdata/stylesheet/issues/31) |
+| 016 | [组件模板使用的 `vg-*` 类缺失（rate / statistic / input-group 等）](./016-vg-组件类缺失.md) | 已完成 | [#32](https://github.com/funxdata/stylesheet/issues/32) |
+
+2026-12-09 同步远端 open issue；结论：
+
+- `#30`、`#31` 的现象在 1.2.4 上仍成立，已建本地记录 014 / 015。
+- `#32` 部分完成：`vg-menus`、`vg-aside-chatgpt-header/-footer` 已在 `funxui.css` 实现，
+  仍缺 `vg-rate*`、`vg-statistic`、`vg-input-group`、`vg-drawers-module-title`、`vg-img`
+  （见 016），本地标「进行中」。
+- `#29`（`doc-aside-group` 上下间距过大）已在 `444b2fd` 修复（`.doc-aside-groups` 改为
+  `gap: 0.375rem`，标题改为 `margin: 0` + `padding: 0.375rem 0.5rem`，箭头旋转表示展开态），
+  按本约定不再保留本地记录；远端 #29 已评论并关闭。
+
+2026-12-09 修复 014 / 015 / 016，落点见 [`docs/dev/tpl-mapping.md`](../docs/dev/tpl-mapping.md)：
+
+- 新增 `styles/components/tpl-shell.scss`、`tpl-page.scss`、`tpl-card.scss`、
+  `tpl-form.scss`、`tpl-setting.scss`，覆盖 014 的 78 个 `tpl-*` 类；`tpl-thread-*`
+  与 `tpl-chat-*` 同属 chat 主题，放在 `styles/components/chat.scss`（随 `funxchat.css` 发布）。
+- 新增 `styles/base/layout-utilities.scss`，把 015 列的通用工具类收进 `funxui.css`。
+- 新增 `styles/element/rate.scss`、`styles/components/statistic.scss`，并在
+  `styles/components/input.scss`、`drawer.scss` 补 `vg-input-group`、
+  `vg-drawers-module` / `vg-drawers-module-title`。`vg-img` 属旧演示脚本，不提供样式。
+- `assets/funxui.css`、`assets/funxchat.css` 已按新源码重建，类覆盖与浏览器计算样式
+  均已验证。

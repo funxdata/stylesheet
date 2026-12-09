@@ -159,7 +159,8 @@ html.dark{
     --bg-gray-300: #{$gray-700};
     --bg-gray-200: #{$gray-800};
     --bg-gray-100: #{$gray-900};
-    --bg-gray-50: #{$gray-50};
+    // 暗色下这一档必须一起反转，否则页面底色/卡片封面占位仍是浅灰（白底）
+    --bg-gray-50: #{darken($gray-900, 4%)};
     --bg-white: #{$black};
     --bg-white-90:#{$black-90};
     --bg-white-80:#{$black-80};
