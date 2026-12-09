@@ -21,7 +21,7 @@ const render = (tpl: string, data: Record<string, unknown>): string => {
   return TplToHtml ? TplToHtml.renderString(tpl, data) : "";
 };
 
-const themeModeButtons = (): string => `
+export const themeModeButtons = (): string => `
   <div class="theme-preview-actions">
     <button class="vg-btn btn-size-sm" type="button" data-theme-mode="light">浅色</button>
     <button class="vg-btn btn-size-sm" type="button" data-theme-mode="dark">深色</button>
@@ -63,7 +63,7 @@ const footerData = {
 };
 
 /** 应用主题到根节点与 body，并同步工具栏按钮状态。 */
-const applyTheme = (dark: boolean): void => {
+export const applyTheme = (dark: boolean): void => {
   const root = document.documentElement;
   root.classList.toggle("dark", dark);
   root.classList.toggle("light", !dark);
@@ -91,7 +91,7 @@ const applyTheme = (dark: boolean): void => {
   }
 };
 
-const bindThemeSwitch = (): void => {
+export const bindThemeSwitch = (): void => {
   for (
     const button of document.querySelectorAll<HTMLElement>("[data-theme-mode]")
   ) {
@@ -114,7 +114,7 @@ const bindThemeSwitch = (): void => {
 };
 
 /** 预览内只展示组合效果，不触发站内路由跳转。 */
-const bindStaticLinks = (root: HTMLElement): void => {
+export const bindStaticLinks = (root: HTMLElement): void => {
   root.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
     // 移除 href，避免路由在捕获阶段拦截点击
     link.removeAttribute("href");

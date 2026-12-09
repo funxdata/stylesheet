@@ -49,4 +49,26 @@ export const data_themes_json = [
       { name: "preview", title: "整页预览", rout: "/themes/preview", haschild: false },
     ],
   },
+  {
+    name: "Chat 页面",
+    haschild: true,
+    item: [
+      { name: "chat-empty", title: "默认空状态", rout: "/themes/chat-empty", haschild: false },
+      {
+        name: "chat-conversation",
+        title: "对话内容",
+        rout: "/themes/chat-conversation",
+        haschild: false,
+      },
+      {
+        name: "chat-attachments",
+        title: "输入区附件",
+        rout: "/themes/chat-attachments",
+        haschild: false,
+      },
+      { name: "chat-streaming", title: "生成中", rout: "/themes/chat-streaming", haschild: false },
+      { name: "chat-rich", title: "推理与工具", rout: "/themes/chat-rich", haschild: false },
+      { name: "chat-models", title: "模型与建议", rout: "/themes/chat-models", haschild: false },
+    ],
+  },
 ];

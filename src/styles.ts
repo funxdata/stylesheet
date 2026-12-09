@@ -18,11 +18,13 @@ const entries = isDev
   ? [
     "styles/funxmark.scss",
     "styles/funxui.scss",
+    "styles/funxchat.scss",
     "styles/funxdocs.scss",
   ]
   : [
     "assets/funxmark.css",
     "assets/funxui.css",
+    "assets/funxchat.css",
     "assets/funxdocs.css",
   ];
 

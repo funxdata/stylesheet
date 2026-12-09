@@ -1,0 +1,213 @@
+/**
+ * Chat 组件：对应 @funxdata/template 的 tpl_chat_* 模板。
+ * 只使用主题变量，保证 light / dark 下组合页面一致。
+ */
+
+.tpl-chat-thread {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--color-gray-900);
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-color-100);
+  border-radius: 0.75rem;
+}
+
+.tpl-chat-thread-list {
+  flex: 0 0 15rem;
+  min-width: 0;
+  overflow-y: auto;
+  background-color: var(--bg-gray-50);
+  border-right: 1px solid var(--border-color-100);
+  scrollbar-width: thin;
+
+  .vg-input {
+    width: 100%;
+  }
+}
+
+.tpl-chat-thread-item {
+  color: var(--color-gray-700);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+
+  &:hover {
+    color: var(--color-gray-900);
+    background-color: var(--bg-gray-100);
+  }
+
+  &.is-active {
+    color: var(--theme-brand);
+    background-color: color-mix(in srgb, var(--theme-brand) 10%, transparent);
+  }
+}
+
+.tpl-chat-thread-header {
+  flex: 0 0 auto;
+  background-color: var(--bg-white);
+  border-bottom: 1px solid var(--border-color-100);
+
+  .vg-dropdowns-title > .vg-btn {
+    color: var(--color-gray-700);
+    background-color: var(--bg-white);
+    border-color: var(--border-color-200);
+  }
+}
+
+.tpl-chat-welcome {
+  flex: 1;
+  min-height: 12rem;
+  color: var(--color-gray-700);
+
+  .vg-icon {
+    color: var(--theme-brand);
+  }
+}
+
+.tpl-chat-message {
+  max-width: 78%;
+  min-width: 0;
+
+  &[data-role="user"] {
+    align-items: flex-end;
+
+    .tpl-chat-bubble {
+      color: var(--color-gray-900);
+      background-color: var(--bg-gray-100);
+    }
+  }
+}
+
+.tpl-chat-bubble {
+  overflow-wrap: anywhere;
+  color: var(--color-gray-800);
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-color-100);
+
+  pre,
+  .tpl-chat-code {
+    max-width: 100%;
+    overflow-x: auto;
+    color: var(--color-gray-800);
+    background-color: var(--bg-gray-100);
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+}
+
+.tpl-chat-image {
+  max-width: min(100%, 24rem);
+  height: auto;
+}
+
+.tpl-chat-action-bar {
+  color: var(--color-gray-500);
+}
+
+.tpl-chat-branch-picker {
+  color: var(--color-gray-500);
+}
+
+.tpl-chat-attachment,
+.tpl-chat-reasoning,
+.tpl-chat-tool-call,
+.tpl-chat-sources,
+.tpl-chat-error,
+.tpl-chat-edit-composer {
+  color: var(--color-gray-800);
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-color-100);
+  border-radius: 0.5rem;
+}
+
+.tpl-chat-attachment {
+  .vg-icon {
+    flex: 0 0 auto;
+    color: var(--theme-brand);
+  }
+}
+
+.tpl-chat-reasoning {
+  summary {
+    cursor: pointer;
+    color: var(--color-gray-500);
+  }
+}
+
+.tpl-chat-tool-call {
+  &[data-status="running"] {
+    border-color: color-mix(in srgb, var(--theme-warn) 40%, transparent);
+  }
+
+  &[data-status="error"] {
+    border-color: color-mix(in srgb, var(--theme-error) 40%, transparent);
+  }
+}
+
+.tpl-chat-sources {
+  a {
+    color: var(--theme-brand);
+  }
+}
+
+.tpl-chat-error {
+  color: var(--theme-error);
+  border-color: color-mix(in srgb, var(--theme-error) 35%, transparent);
+}
+
+.tpl-chat-loading {
+  color: var(--color-gray-500);
+}
+
+.tpl-chat-composer {
+  flex: 0 0 auto;
+  background-color: var(--bg-white);
+  border-top: 1px solid var(--border-color-100);
+
+  > div {
+    background-color: var(--bg-white);
+    border-color: var(--border-color-100);
+  }
+
+  .vg-dropdowns-title > .vg-btn {
+    color: var(--color-gray-700);
+    background-color: var(--bg-white);
+    border-color: var(--border-color-200);
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 2.5rem;
+    max-height: 10rem;
+    resize: vertical;
+    color: var(--color-gray-900);
+    background-color: transparent;
+    border: 0;
+    outline: none;
+  }
+}
+
+.tpl-chat-edit-composer {
+  textarea {
+    width: 100%;
+    resize: vertical;
+    color: var(--color-gray-900);
+    background-color: transparent;
+    border: 0;
+    outline: none;
+  }
+}
+
+.tpl-chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
