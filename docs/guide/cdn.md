@@ -17,7 +17,7 @@ curl -fsSL https://raw.githubusercontent.com/funxdata/stylesheet/main/dytes.json
   | node -pe 'JSON.parse(require("fs").readFileSync(0, "utf8")).version'
 ```
 
-当前文档示例版本：`1.2.5`。
+当前文档示例版本：`1.2.6`。
 
 ## 2. 文件清单
 
@@ -93,11 +93,11 @@ Content-Type 是 `application/octet-stream`，浏览器不会加载（dytes#42�
 
 ```html
 <!-- 基础 UI 组件 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.5/funxui.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.6/funxui.css">
 <!-- chat 模板专用（仅调试/渲染 chat 模板时引入） -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.5/funxchat.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.6/funxchat.css">
 <!-- 文档网站专用（业务项目不要引入） -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.5/funxdocs.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.6/funxdocs.css">
 <!-- 图标字体：本地模式见 2.2（CDN 模式受 dytes#42 影响只能用 0.1.0） -->
 <link rel="stylesheet" href="/web/icons/ic.css">
 ```
@@ -126,10 +126,10 @@ Content-Type 是 `application/octet-stream`，浏览器不会加载（dytes#42�
 发布由 tag 触发（也可以在 Actions 里手动 `workflow_dispatch`）：
 
 ```bash
-# 1. 修改 dytes.json 的 version，例如 1.2.5
+# 1. 修改 dytes.json 的 version，例如 1.2.6
 # 2. 提交后打 tag
-git tag v1.2.5
-git push origin v1.2.5
+git tag v1.2.6
+git push origin v1.2.6
 ```
 
 Actions 会依次执行：
@@ -167,11 +167,11 @@ MIME 检查，会拒绝应用这种响应。
 
 ```bash
 # 检查状态、类型与缓存头
-curl -sI https://packages.funxdata.com/webs/stylesheet/1.2.5/funxui.css
+curl -sI https://packages.funxdata.com/webs/stylesheet/1.2.6/funxui.css
 
 # 校验内容与 git 一致
 git show HEAD:assets/funxui.css | sha256sum
-curl -s https://packages.funxdata.com/webs/stylesheet/1.2.5/funxui.css | sha256sum
+curl -s https://packages.funxdata.com/webs/stylesheet/1.2.6/funxui.css | sha256sum
 ```
 
 常见问题：
