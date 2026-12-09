@@ -83,17 +83,6 @@
     &.progress-info::-webkit-progress-value{
         background-color: var(--theme-info);
     }
-    
-    // 环形进度条
-    &-circle-module{
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: 3;
-    }
-
 }
 
 
@@ -115,9 +104,26 @@
 
 // 环形进度条
 .vg-progress-circle-module{
+    position: relative;
+    display: inline-flex;
+    width: 5rem;
+    height: 5rem;
+    overflow: hidden;
+    border-radius: 50%;
     background: rgba($black,50%);
-    &-content{position: relative;}
-    &-svg{
+
+    // 嵌入到进度条内部时铺满父容器
+    .vg-progress &,
+    .vg-progresss &{
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        z-index: 3;
+    }
+
+    &-content{position: relative;}    &-svg{
         .circle{
             stroke: $brand;
             &-bg{
@@ -136,4 +142,15 @@
         left: 0;
         margin: auto;
     }
+}
+
+// 环形进度文字（tpl_progress 输出）
+.vg-progress-circle-text{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    inset: 0;
+    font-size: $font-size-16;
+    color: $white;
 }

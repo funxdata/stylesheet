@@ -1,10 +1,11 @@
 # 012 developer 模块覆盖与 template issue 流程
 
-- 状态：已完成（developer 页面与代码已移除；template 结构 issue 已提交 19 个）
+- 状态：已完成（developer 页面与代码已移除；template 0.1.16 已提供全部 19 个组件模板）
 - 涉及：`styles/components/`、`styles/element/`、`src/styles.ts`、`skills/no-inline-template.md`（`src/developer/`、`developer.html`、`view.html` 已移除）
 - 关联：`@funxdata/template`（<https://github.com/funxdata/template>）
-- 进度：2026-12-08 参考 Pico CSS / Pure CSS / Bootstrap 补齐薄弱组件样式，
-  明细见 [`issues/012-template-issue-清单.md`](./012-template-issue-清单.md) 的「样式补齐状态」
+- 进度：2026-12-09 `@funxdata/template@0.1.16` 发布，19 个组件模板可用；
+  本仓库完成模板 class 契约与样式/文档对齐，明细见
+  [`issues/012-template-issue-清单.md`](./012-template-issue-清单.md)
 
 ## 背景
 
@@ -33,7 +34,7 @@ developer 的示例结构应来自 `@funxdata/template`，缺失时向 template 
 实现方式：`DeveloperModule` 支持 `template` + `data` 字段，`showModule` 用
 `TplToHtml.renderString(template, data)` 渲染，不再手写结构。
 
-### 未覆盖
+### 未覆盖（历史记录，已由 template 0.1.16 解决）
 
 `styles/components/` 中缺少模块的组件（17 个）：
 
@@ -49,8 +50,11 @@ module     open-folder  progress  tooltip   video
 icon  images
 ```
 
-这些组件在 `@funxdata/template` 中暂无直接对应的模板，需要先向 template 仓库提
-issue（结构、class 契约、插槽），模板发布后再补模块。
+这些组件当时在 `@funxdata/template` 中暂无直接对应的模板；`0.1.16` 已于 2026-12-09
+补齐全部 19 个模板（`tpl_accordion`、`tpl_avatar`、`tpl_drawer`、`tpl_dropdown`、
+`tpl_footer`、`tpl_frame_manager`、`tpl_header`、`tpl_label`、`tpl_main`、`tpl_menus`、
+`tpl_message`、`tpl_model3d`、`tpl_module_steps`、`tpl_open_folder`、`tpl_progress`、
+`tpl_tooltip`、`tpl_video`、`tpl_icon`、`tpl_image_preview`），本仓库样式与文档已完成对齐。
 
 **2026-12 进度**：
 
@@ -128,8 +132,9 @@ issue（结构、class 契约、插槽），模板发布后再补模块。
 | --- | --- |
 | `styles/` 每个条目有样式源 | ✅ 19/19（13 个本次补齐，6 个原本完整） |
 | 文档覆盖 | ✅ 19/19（`docs/comps`、`docs/ele`） |
-| developer 模块入口 | ⏳ 缺 19 个，等待 template 模板（受 skills 规范约束） |
-| 新增模块示例来自 template | ⏳ 依赖上一条 |
+| 依赖版本 | ✅ `@funxdata/template@^0.1.16` |
+| developer 模块入口 | — 已移除 developer 页面，改由文档站直接展示模板结构 |
+| 新增模块示例来自 template | ✅ template 0.1.16 提供 19 个模板，文档示例结构已对齐 |
 | 模板结构 issue 提交 | ✅ 19/19（[#2–#20](https://github.com/funxdata/template/issues)，链接见清单） |
 | 反馈入口（预填标题/正文） | ✅ 已有 |
 | `view.html?tpl=<模板>` 按需加载 | ✅ chat 已接入 |

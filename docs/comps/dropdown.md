@@ -6,14 +6,15 @@
 
 ```html
 <div class="vg-dropdown">
-  <div class="vg-dropdown-title">
+  <button class="vg-dropdown-title" type="button" aria-haspopup="menu" aria-expanded="false">
     <span class="names">更多操作</span>
     <i class="vg-icon icon-down" aria-hidden="true"></i>
-  </div>
-  <div class="vg-dropdown-content">
-    <div class="vg-dropdown-li">编辑</div>
-    <div class="vg-dropdown-li">复制</div>
-    <div class="vg-dropdown-li deletetxt">删除</div>
+  </button>
+  <div class="vg-dropdown-content" role="menu">
+    <button class="vg-dropdown-li" type="button" role="menuitem">编辑</button>
+    <button class="vg-dropdown-li" type="button" role="menuitem">复制</button>
+    <div class="vg-dropdown-divider" role="separator"></div>
+    <button class="vg-dropdown-li deletetxt" type="button" role="menuitem">删除</button>
   </div>
 </div>
 ```
@@ -23,9 +24,10 @@
 | 类名 | 说明 |
 | --- | --- |
 | `vg-dropdown` | 下拉容器 |
-| `vg-dropdown-title` | 触发区（含 `.names` 文案与图标） |
-| `vg-dropdown-content` | 菜单面板 |
+| `vg-dropdown-title` | 触发区（`<button>`，含 `.names` 文案与图标） |
+| `vg-dropdown-content` | 菜单面板，收起时追加 `hide` |
 | `vg-dropdown-li` | 菜单项 |
+| `vg-dropdown-divider` | 菜单分隔线 |
 | `deletetxt` | 危险操作项（红色 + 分隔线） |
 | `select` | 选中项 |
 | `disabled` | 禁用 |

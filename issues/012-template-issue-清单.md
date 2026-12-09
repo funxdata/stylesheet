@@ -2,7 +2,7 @@
 
 - 关联：`issues/012-developer-模块覆盖与-template-issue-流程.md`
 - 目标仓库：<https://github.com/funxdata/template/issues>
-- 状态：已完成（template 结构 issue 已全部提交：[#2–#20](https://github.com/funxdata/template/issues)；developer 页面已移除，后续按模板发布情况在 `src/` 中对接）
+- 状态：已完成（template 0.1.16 已实现全部 19 个组件模板；本仓库样式与文档已对齐）
 - 参考资料：Pico CSS、Pure CSS、Bootstrap（见「参考框架对照」）
 
 ## 样式补齐状态（2026-12）
@@ -27,10 +27,12 @@
 
 原本已足够完整、未改动的：`avatar`、`dropdown`、`header`、`progress`、`video`、`images`。
 
-模板结构层面的差异（div 结构、插槽）仍需按本清单向 template 提 issue。
+模板结构层面的差异（div 结构、插槽）已在 `@funxdata/template@0.1.16` 中实现；
+本仓库已按模板输出补齐 class 契约（dropdown 分隔线、header actions、module steps、
+model3d poster、progress circle text、avatar bg、image preview hidden）并同步文档示例。
 
 每个条目写清：组件、样式源、关键 class、建议模板名、与现有模板的关系、**参考实现**。
-提交后把「状态」改为「已提交（链接）」，template 发布后在本仓库补模块并跑 `deno task view` 验证。
+`0.1.16` 发布后已按模板输出核对本仓库样式与文档，并用 `deno task view` 验证。
 
 ---
 
@@ -56,8 +58,8 @@
 
 ## 组件（17）
 
-> 当前状态：17 个组件的样式源均已存在，其中 13 个已补齐细节；本文档负责记录
-> 待向 template 提交的结构契约，每个条目都附有参考实现。
+> 当前状态：17 个组件的样式源均已存在，`@funxdata/template@0.1.16` 已提供对应模板；
+> 本文档保留结构契约与参考实现，便于后续核对。
 
 ### 1. accordion（手风琴）
 - 状态：已提交（[#2](https://github.com/funxdata/template/issues/2)）
