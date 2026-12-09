@@ -487,11 +487,47 @@ body:has(.theme-preview) .doc-shell {
 .doc-aside {
   font-size: 0.875rem;
 }
+.doc-aside-groups {
+  gap: 0.375rem;
+}
+.doc-aside-group {
+  min-width: 0;
+}
 .doc-aside-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.375rem 0.5rem;
   font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--color-gray-400);
-  margin: 1.5rem 0 0.5rem;
+  text-transform: uppercase;
+  list-style: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  user-select: none;
+}
+.doc-aside-group-title::-webkit-details-marker {
+  display: none;
+}
+.doc-aside-group-title:hover {
+  color: var(--color-gray-600);
+  background: var(--bg-gray-100);
+}
+.doc-aside-group-title .vg-icon {
+  flex: 0 0 auto;
+  font-size: 0.625rem;
+  transition: transform 0.15s;
+}
+.doc-aside-group[open] > .doc-aside-group-title .vg-icon {
+  transform: rotate(180deg);
+}
+.doc-aside-group > .doc-aside-list {
+  gap: 0.125rem;
+  padding: 0.125rem 0 0.25rem 0.25rem;
 }
 .doc-aside-list {
   gap: 0.125rem;
@@ -501,11 +537,11 @@ body:has(.theme-preview) .doc-shell {
   padding: 0.375rem 0.5rem;
   border-radius: 0.375rem;
   color: var(--color-gray-700);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   line-height: 1.5;
 }
 .doc-aside-link:hover {
-  background: var(--bg-gray-50);
+  background: var(--bg-gray-100);
   color: var(--color-gray-900);
 }
 .doc-content {
