@@ -78,6 +78,7 @@ localStorage.setItem("theme", isDark ? "dark" : "light");
 ## 相关文档
 
 - 整页组合预览：`/themes/preview`（HeaderDoc + AsideDoc + Doc + Footer）
+- Markdown 渲染：`/themes/markdown`（标题、列表、表格、代码块与引用）
 - 颜色与色阶：`/ele/color`
 - 字号与排版：`/ele/typography`
 - 样式架构：`docs/dev/scss-architecture.md`
