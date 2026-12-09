@@ -17,7 +17,7 @@ curl -fsSL https://raw.githubusercontent.com/funxdata/stylesheet/main/dytes.json
   | node -pe 'JSON.parse(require("fs").readFileSync(0, "utf8")).version'
 ```
 
-当前文档示例版本：`1.2.4`。
+当前文档示例版本：`1.2.5`。
 
 ## 2. 文件清单
 
@@ -34,36 +34,51 @@ CDN 路径规则：`webs/stylesheet/<version>/<file>`，与 `dytes.json` 的 `ex
 调试或渲染 chat 类型模板时，再加入 `funxchat.css`。`funxdocs.css` 包含文档站布局与
 markdown 排版，`funxchat.css` 包含 chat 模板样式，都不要用于普通业务页面。
 
+> 产物只有这四个（另有可选的 `funxmark.css`）。`funxadmin.css`、`funxpro.css`、
+> `funxtpl.css` 等分包**不再发布**（CDN 上均 404），整页模板（app / material / project /
+> workspace / setting / dashboard …）的样式已收敛进 `funxui.css` 的 `tpl-*` 语义类，
+> 不要再去寻找这些旧包。
+
 图标字体由独立的 dytes `web` 包 [`icons`](https://github.com/funxdata/icons)
-提供，包名 `icons`，当前版本 `0.1.0`，class 前缀为 `icon-*`。
+提供，包名 `icons`，当前版本 `0.1.2`（156 个图标），class 前缀为 `icon-*`。
+本仓库与文档站统一走**本地模式**（见 2.2）：`icons@0.1.1` 起的 CDN 产物
+Content-Type 是 `application/octet-stream`，浏览器不会加载（dytes#42）。
 
 ### 2.1 icons：CDN 模式
 
-直接在页面中引入：
+> ⚠️ `icons@0.1.1` / `0.1.2` 的 CDN 产物 Content-Type 是
+> `application/octet-stream`（[dytes#42](https://github.com/dytescn/dytes/issues/42)），
+> 引入后图标全部空白。修复并重发之前，CDN 模式只能用 `0.1.0`（150 个图标，缺
+> `image` / `loading` / `more` / `refresh` / `send` / `stop`）；需要新图标请用 2.2。
 
 ```html
+<!-- 修复前唯一可用的 CDN 版本 -->
 <link rel="stylesheet" href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css">
 ```
 
 升级时修改 URL 中的版本号。`ic.css` 与 `ic.woff2` 等字体文件在同一版本目录，
 浏览器会自动加载。
 
-### 2.2 icons：本地模式（dytes 安装）
+### 2.2 icons：本地模式（dytes 安装，本仓库默认）
 
 在 `dytes.json` 中声明依赖（本仓库已配置）：
 
 ```json
 "dependencies-web": {
-  "icons": "0.1.0"
+  "icons": "0.1.2"
 }
 ```
 
-执行 `dytes install web icons@0.1.0`（或 `dytes update`）后，产物安装在应用根目录
+执行 `dytes install web icons@0.1.2`（或 `dytes update`）后，产物安装在应用根目录
 `web/icons/`，页面引用本地文件：
 
 ```html
 <link rel="stylesheet" href="/web/icons/ic.css">
 ```
+
+本仓库的 `src/styles.ts` 与 `src/cloudapi/icons.ts` 都读这个本地目录：
+`ic.css` 负责字体，`ic.json` 负责图标名单，升级时改 `dytes.json` 后重跑
+`dytes install web icons` 即可，无需改代码。
 
 | 对比项 | CDN 模式 | 本地模式 |
 | --- | --- | --- |
@@ -78,13 +93,13 @@ markdown 排版，`funxchat.css` 包含 chat 模板样式，都不要用于普�
 
 ```html
 <!-- 基础 UI 组件 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.4/funxui.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.5/funxui.css">
 <!-- chat 模板专用（仅调试/渲染 chat 模板时引入） -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.4/funxchat.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.5/funxchat.css">
 <!-- 文档网站专用（业务项目不要引入） -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.4/funxdocs.css">
-<!-- 图标字体：CDN 模式（本地模式见 2.2） -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.5/funxdocs.css">
+<!-- 图标字体：本地模式见 2.2（CDN 模式受 dytes#42 影响只能用 0.1.0） -->
+<link rel="stylesheet" href="/web/icons/ic.css">
 ```
 
 图标 class 使用 `icon-*` 前缀，例如 `<i class="icon-home"></i>`。图标包的版本
@@ -111,10 +126,10 @@ markdown 排版，`funxchat.css` 包含 chat 模板样式，都不要用于普�
 发布由 tag 触发（也可以在 Actions 里手动 `workflow_dispatch`）：
 
 ```bash
-# 1. 修改 dytes.json 的 version，例如 1.2.4
+# 1. 修改 dytes.json 的 version，例如 1.2.5
 # 2. 提交后打 tag
-git tag v1.2.4
-git push origin v1.2.4
+git tag v1.2.5
+git push origin v1.2.5
 ```
 
 Actions 会依次执行：
@@ -152,11 +167,11 @@ MIME 检查，会拒绝应用这种响应。
 
 ```bash
 # 检查状态、类型与缓存头
-curl -sI https://packages.funxdata.com/webs/stylesheet/1.2.4/funxui.css
+curl -sI https://packages.funxdata.com/webs/stylesheet/1.2.5/funxui.css
 
 # 校验内容与 git 一致
 git show HEAD:assets/funxui.css | sha256sum
-curl -s https://packages.funxdata.com/webs/stylesheet/1.2.4/funxui.css | sha256sum
+curl -s https://packages.funxdata.com/webs/stylesheet/1.2.5/funxui.css | sha256sum
 ```
 
 常见问题：

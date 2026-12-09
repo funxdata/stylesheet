@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="移动端应用界面设计稿">
+  <rect width="320" height="240" fill="#eef2f6"/>
+  <rect x="108" y="16" width="104" height="208" rx="18" fill="#212529"/>
+  <rect x="114" y="22" width="92" height="196" rx="14" fill="#fff"/>
+  <rect x="146" y="28" width="28" height="5" rx="2.5" fill="#dee2e6"/>
+  <rect x="124" y="44" width="46" height="8" rx="4" fill="#343a40"/>
+  <rect x="124" y="60" width="72" height="40" rx="8" fill="#d0ebff"/>
+  <rect x="132" y="68" width="30" height="6" rx="3" fill="#1971c2"/>
+  <rect x="132" y="80" width="46" height="5" rx="2.5" fill="#74c0fc"/>
+  <rect x="124" y="108" width="34" height="34" rx="8" fill="#f1f3f5"/>
+  <rect x="162" y="108" width="34" height="34" rx="8" fill="#f1f3f5"/>
+  <rect x="124" y="150" width="72" height="6" rx="3" fill="#dee2e6"/>
+  <rect x="124" y="162" width="58" height="6" rx="3" fill="#dee2e6"/>
+  <rect x="124" y="182" width="72" height="22" rx="11" fill="#1c7ed6"/>
+  <rect x="228" y="60" width="52" height="52" rx="10" fill="#fff" stroke="#dee2e6"/>
+  <rect x="40" y="120" width="52" height="52" rx="10" fill="#fff" stroke="#dee2e6"/>
+  <circle cx="66" cy="140" r="9" fill="#69db7c"/>
+  <rect x="54" y="156" width="24" height="5" rx="2.5" fill="#dee2e6"/>
+</svg>

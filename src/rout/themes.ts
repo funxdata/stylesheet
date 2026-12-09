@@ -11,9 +11,9 @@ const TplToHtml = (globalThis as any)["TplToHtml"] as Tpl;
 const init_themes = () => {
   const container = document.getElementById("container") as HTMLElement;
 
-  // 整页组合预览 / Chat 页面预览：由 load_ui_pages 渲染，这里只放加载态
+  // 整页预览（页面模板 / Chat 页面）：不使用 markdown 文档布局
   if (
-    location.pathname === "/themes/preview" ||
+    location.pathname.startsWith("/themes/tpl-") ||
     location.pathname.startsWith("/themes/chat-")
   ) {
     container.innerHTML = `<div class="theme-preview-loading">正在组合页面…</div>`;

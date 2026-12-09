@@ -141,4 +141,6 @@ publish*
 # 已移除的子模块目录，避免本地残留被误提交
 /template/
 /icons/
+# dytes 安装的 web 包产物（含 icons 字体），由 dytes.json 声明、dytes install 生成
+/web/
 

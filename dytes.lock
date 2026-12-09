@@ -1,0 +1,45 @@
+{
+  "package": [
+    {
+      "name": "icons",
+      "uuid": "7f7c39d5-9784-486d-a0c8-dc49b2adfa1b",
+      "version": "0.1.2",
+      "declared": "0.1.2",
+      "type": "web",
+      "loader": [
+        [
+          "./assets/fonts/ic.woff2",
+          "ic.woff2"
+        ],
+        [
+          "./assets/fonts/ic.css",
+          "ic.css"
+        ],
+        [
+          "./assets/fonts/ic.json",
+          "ic.json"
+        ],
+        [
+          "./assets/fonts/ic.ttf",
+          "ic.ttf"
+        ],
+        [
+          "./assets/fonts/ic.woff",
+          "ic.woff"
+        ],
+        [
+          "./assets/fonts/ic.eot",
+          "ic.eot"
+        ],
+        [
+          "./assets/fonts/ic.svg",
+          "ic.svg"
+        ],
+        [
+          "./assets/fonts/ic.html",
+          "ic.html"
+        ]
+      ]
+    }
+  ]
+}

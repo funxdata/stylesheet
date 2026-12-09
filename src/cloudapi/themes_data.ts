@@ -1,8 +1,18 @@
 /**
  * 主题（themes）文档导航数据，对应 docs/themes/*.md。
- * 模板结构（doc / header / aside / manage）与 light、dark 主题说明。
+ *
+ * 顺序：主题说明 → 模板结构 → 页面模板 → Chat 页面。
+ * 「页面模板」分组下是独立整页预览，用来查看 `tpl-*` 模板的整体样式效果。
  */
 export const data_themes_json = [
+  {
+    name: "主题",
+    haschild: true,
+    item: [
+      { name: "home", title: "主题说明", rout: "/themes/home", haschild: false },
+      { name: "markdown", title: "Markdown 渲染", rout: "/themes/markdown", haschild: false },
+    ],
+  },
   {
     name: "模板结构",
     haschild: true,
@@ -29,25 +39,53 @@ export const data_themes_json = [
     ],
   },
   {
-    name: "主题",
-    haschild: true,
-    item: [
-      { name: "home", title: "主题说明", rout: "/themes/home", haschild: false },
-      { name: "markdown", title: "Markdown 渲染", rout: "/themes/markdown", haschild: false },
-    ],
-  },
-  {
     name: "页面模板",
     haschild: true,
     item: [
       { name: "templates", title: "Templates 模板总览", rout: "/themes/templates", haschild: false },
-    ],
-  },
-  {
-    name: "组合预览",
-    haschild: true,
-    item: [
-      { name: "preview", title: "整页预览", rout: "/themes/preview", haschild: false },
+      {
+        name: "tpl-material",
+        title: "Material 素材管理",
+        rout: "/themes/tpl-material",
+        haschild: false,
+      },
+      {
+        name: "tpl-workspace",
+        title: "Workspace 工作区",
+        rout: "/themes/tpl-workspace",
+        haschild: false,
+      },
+      {
+        name: "tpl-setting",
+        title: "Setting 设置",
+        rout: "/themes/tpl-setting",
+        haschild: false,
+      },
+      {
+        name: "tpl-project",
+        title: "Project 项目列表",
+        rout: "/themes/tpl-project",
+        haschild: false,
+      },
+      {
+        name: "tpl-dashboard",
+        title: "Dashboard 工作台",
+        rout: "/themes/tpl-dashboard",
+        haschild: false,
+      },
+      {
+        name: "tpl-detail",
+        title: "Detail 详情页",
+        rout: "/themes/tpl-detail",
+        haschild: false,
+      },
+      { name: "tpl-result", title: "Result 结果页", rout: "/themes/tpl-result", haschild: false },
+      {
+        name: "tpl-exception",
+        title: "Exception 异常页",
+        rout: "/themes/tpl-exception",
+        haschild: false,
+      },
     ],
   },
   {

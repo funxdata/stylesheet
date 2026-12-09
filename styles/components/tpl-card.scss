@@ -1,0 +1,282 @@
+@use "../base/mixins" as *;
+/**
+ * Name: tpl-card
+ * Type: 整页模板卡片与网格
+ *
+ * 对应 `@funxdata/template` 的 `tpl-card*`、`tpl-grid`、`tpl-add-card*`。
+ *
+ * 两种规格：
+ * - 默认（项目卡 / 设计文件卡）：大卡，名称、时间、操作常显；
+ * - 紧凑（素材墙等大量列表）：`.tpl-grid--compact` / `.tpl-card--compact`，
+ *   只保留一行名称，右上角操作无底色、悬停才出现。
+ *
+ * 兼容写法：`[data-page="material"]` 与紧凑修饰类等价，模板未输出修饰类时也生效。
+ */
+
+.tpl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.75rem;
+}
+
+.tpl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  background: var(--bg-white);
+  border: 1px solid var(--border-color-100);
+  border-radius: 0.625rem;
+  text-decoration: none;
+  /* 只过渡颜色与阴影，不做位移，避免 hover 时卡片「跳一下」 */
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--theme-brand) 45%, var(--border-color-100));
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* 封面 */
+.tpl-card-cover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-gray-50) center / cover no-repeat;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.tpl-card-placeholder {
+  color: var(--color-gray-300);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.tpl-card-fileicon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.tpl-card-body {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.625rem;
+}
+
+.tpl-card-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.tpl-card-name {
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-gray-800);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tpl-card-meta {
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-gray-500);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tpl-card-avatar {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--bg-gray-100) center / cover no-repeat;
+}
+
+/* 操作：默认常显半透明，hover 完全显示；按钮为白底圆形 */
+.tpl-card-tools {
+  position: absolute;
+  top: 0.375rem;
+  right: 0.375rem;
+  z-index: 1;
+  display: flex;
+  gap: 0.25rem;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+
+  .vg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    color: var(--color-gray-700);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--border-color-100);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+
+    &:hover {
+      color: var(--theme-brand);
+      border-color: var(--theme-brand);
+    }
+  }
+}
+
+.tpl-card:hover .tpl-card-tools,
+.tpl-card:focus-within .tpl-card-tools {
+  opacity: 1;
+}
+
+/* 底部操作：常显 */
+.tpl-card-tools-bottom {
+  position: static;
+  justify-content: flex-end;
+  padding: 0 0.625rem 0.625rem;
+  opacity: 1;
+}
+
+/* 新建卡片 */
+.tpl-add-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 9rem;
+  padding: 0.75rem;
+  color: var(--color-gray-500);
+  background: var(--bg-gray-50);
+  border: 1px dashed var(--border-color-200);
+  border-radius: 0.625rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+
+  &:hover {
+    color: var(--theme-brand);
+    background: var(--bg-white);
+    border-color: var(--theme-brand);
+  }
+}
+
+.tpl-add-card-icon {
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.tpl-add-card-text {
+  font-size: 0.75rem;
+}
+
+/* ------------------------------------------------------------------
+ * 紧凑规格：素材墙等需要大量列表的场景
+ * ------------------------------------------------------------------ */
+
+.tpl-grid--compact,
+[data-page="material"] .tpl-grid {
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+  gap: 0.5rem;
+}
+
+.tpl-card--compact,
+[data-page="material"] .tpl-card {
+  border-radius: 0.5rem;
+}
+
+.tpl-card--compact .tpl-card-cover,
+[data-page="material"] .tpl-card-cover {
+  aspect-ratio: 1 / 1;
+}
+
+.tpl-card--compact .tpl-card-body,
+[data-page="material"] .tpl-card-body {
+  padding: 0.3125rem 0.4375rem;
+}
+
+.tpl-card--compact .tpl-card-name,
+[data-page="material"] .tpl-card-name {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+/* 紧凑卡只保留一行名称，时间不占位 */
+.tpl-card--compact .tpl-card-meta,
+[data-page="material"] .tpl-card-meta {
+  display: none;
+}
+
+.tpl-card--compact .tpl-card-avatar,
+[data-page="material"] .tpl-card-avatar {
+  display: none;
+}
+
+/* 操作：默认隐藏，悬停才出现；去掉圆形底色，只留图标 */
+.tpl-card--compact .tpl-card-tools,
+[data-page="material"] .tpl-card-tools {
+  opacity: 0;
+}
+
+.tpl-card--compact:hover .tpl-card-tools,
+.tpl-card--compact:focus-within .tpl-card-tools,
+[data-page="material"] .tpl-card:hover .tpl-card-tools,
+[data-page="material"] .tpl-card:focus-within .tpl-card-tools {
+  opacity: 1;
+}
+
+.tpl-card--compact .tpl-card-tools .vg-btn,
+[data-page="material"] .tpl-card-tools .vg-btn {
+  width: auto;
+  height: auto;
+  padding: 0.125rem;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+
+  &:hover {
+    color: var(--color-white);
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.75));
+  }
+}
+
+/* 紧凑新建卡：与图墙同比例 */
+.tpl-add-card--compact,
+[data-page="material"] .tpl-add-card {
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  padding: 0.5rem;
+}
+
+.tpl-add-card--compact .tpl-add-card-text,
+[data-page="material"] .tpl-add-card-text {
+  font-size: 0.6875rem;
+}
+
+[data-page="project"] .tpl-add-card {
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+}

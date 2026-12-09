@@ -1,13 +1,18 @@
 import { HttpClient } from "./request.ts";
 
 /**
- * icons web 包版本：与 index.html 中 ic.css 的引用版本保持一致。
- * 升级图标包时同步修改这两处，页面会从同版本的 ic.json 读取图标清单。
+ * icons web 包版本：与 `dytes.json` 的 `dependencies-web.icons` 保持一致。
+ * 升级图标包时先改 `dytes.json`，再执行 `dytes install web icons`，页面会从
+ * 本地同版本的 `ic.json` 读取图标清单。
  */
-export const ICONS_VERSION = "0.1.0";
+export const ICONS_VERSION = "0.1.2";
 
-/** icons web 包在当前版本的 CDN 目录（ic.css / ic.json / 字体文件同目录）。 */
-export const ICONS_BASE = `https://packages.funxdata.com/webs/icons/${ICONS_VERSION}`;
+/**
+ * icons 产物目录：走 dytes 本地安装（应用根 `web/icons/`），不直连 CDN。
+ * `icons@0.1.1` 起的 CDN 产物 Content-Type 是 application/octet-stream，
+ * 浏览器会拒绝把它当作样式表加载（dytes#42）。
+ */
+export const ICONS_BASE = "./web/icons";
 
 /** CDN 不可用时的兜底图标，保证页面仍有内容可看。 */
 const FALLBACK_ICONS = [

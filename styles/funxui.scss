@@ -11,6 +11,7 @@
 @use "./base/layout-app";
 @use "./base/layout-containers";
 @use "./base/layout-grid";
+@use "./base/layout-utilities";
 @use "./base/animation-animate";
 @use "./base/animation-transition";
 @use "./base/legacy-extra";
@@ -19,6 +20,7 @@
 @use "./element/icon";
 @use "./element/text";
 @use "./element/images";
+@use "./element/rate";
 
 @use "./components/accordion";
 @use "./components/aside";
@@ -54,6 +56,13 @@
 @use "./components/tooltip";
 @use "./components/upload";
 @use "./components/video";
+
+@use "./components/statistic";
+@use "./components/tpl-shell";
+@use "./components/tpl-page";
+@use "./components/tpl-card";
+@use "./components/tpl-form";
+@use "./components/tpl-setting";
 
 @use "./components/legacy-vg";
 
