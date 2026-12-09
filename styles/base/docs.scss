@@ -222,6 +222,108 @@
   }
 }
 
+/* 主题整页预览：隐藏站点页头，把组合画布铺满视口 */
+body:has(.theme-preview) .doc-header {
+  display: none;
+}
+body:has(.theme-preview) .doc-shell {
+  padding-top: 0;
+  height: 100vh;
+}
+.theme-preview {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  background: var(--bg-gray-50);
+}
+.theme-preview-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  flex: 0 0 auto;
+  padding: 0.5rem 1rem;
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border-color-100);
+}
+.theme-preview-back {
+  color: var(--color-gray-600);
+  text-decoration: none;
+}
+.theme-preview-back:hover {
+  color: var(--theme-brand);
+}
+.theme-preview-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gray-900);
+}
+.theme-preview-desc {
+  font-size: 0.8125rem;
+  color: var(--color-gray-500);
+}
+.theme-preview-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+.theme-preview-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 1rem;
+}
+.theme-preview-canvas {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  overflow: hidden;
+  background: var(--bg-white);
+  border: 1px solid var(--border-color-200);
+  border-radius: 0.75rem;
+}
+.theme-preview-canvas .vg-headers-doc {
+  position: relative;
+  top: auto;
+  flex: 0 0 auto;
+  height: 4rem;
+  padding: 0 1.5rem;
+}
+.theme-preview-content {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 32rem;
+}
+.theme-preview-canvas .doc-aside {
+  position: relative;
+  top: auto;
+  left: auto;
+  flex: 0 0 15rem;
+  width: 15rem;
+  height: auto;
+  max-height: none;
+  border-right: 1px solid var(--border-color-100);
+}
+.theme-preview-canvas .vg-main-doc {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: auto;
+  padding: 1.5rem;
+  overflow: visible;
+}
+.theme-preview-canvas .vg-mains {
+  height: auto;
+  overflow: visible;
+}
+.theme-preview-canvas .vg-footer {
+  flex: 0 0 auto;
+}
+.theme-preview-loading {
+  padding: 2rem;
+  color: var(--color-gray-500);
+}
+
 /* 图标页（布局参考 heroicons.com/micro） */
 .icons-page {
   flex: 1;

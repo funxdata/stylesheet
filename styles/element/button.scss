@@ -25,7 +25,7 @@
     -webkit-box-pack: center;
     position: relative;
     @include btn-size-md;
-    // background-color: $btn-default-bg;
+    background-color: var(--bg-white);
     font-weight: $font-weight-lg;
     color: var(--color-gray-800);
     line-height: 1;
@@ -127,6 +127,7 @@
     }
 
     border-color: transparent;
+    background-color: transparent;
     box-shadow: initial;
     &:not(.border,.btn-type-brand,.btn-type-error,.btn-type-warn,.btn-type-info){
         &:hover{
@@ -146,6 +147,7 @@
 
 /********** text类型 **********/
 .btn-text{
+    background-color: transparent;
     border-color: transparent;
     box-shadow: initial;
     &:hover,&:active{color: var(--color-gray-900);}
