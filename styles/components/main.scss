@@ -25,3 +25,9 @@
   height: 100vh;
   @include overflow-hidden;
 }
+
+// 流式宽度：不受文档/管理页固定宽度约束
+.vg-mains-fluid {
+  width: 100%;
+  max-width: none;
+}

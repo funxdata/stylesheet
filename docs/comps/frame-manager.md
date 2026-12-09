@@ -1,14 +1,32 @@
 ### frame-manager
 
-后台管理框架预留类，当前样式文件只声明了 `.vg-module-steps`，没有实际规则。
+后台管理框架：外层容器 + 步骤条 + 内容区，步骤条复用 `vg-module-steps`。
+
+#### 示例
+
+```html
+<div class="vg-frame-manager">
+  <div class="vg-module-steps">
+    <ol class="vg-module-steps-list">
+      <li class="vg-module-steps-item current" aria-current="step">
+        <span class="vg-module-steps-index">1</span>
+        <span class="vg-module-steps-title">选择模板</span>
+      </li>
+    </ol>
+  </div>
+  <div class="vg-frame-manager-body">
+    <!-- 框架内容 -->
+  </div>
+</div>
+```
 
 #### 说明
 
 | 项 | 内容 |
 | --- | --- |
 | 样式文件 | `styles/components/frame-manager.scss` |
-| 现有规则 | `.vg-module-steps {}`（空规则） |
-| 状态 | 预留，待补充 |
+| 现有规则 | `.vg-frame-manager` + `-body` + `-footer` |
+| 状态 | 已完成，步骤条复用 `vg-module-steps` |
 
 #### 使用建议
 

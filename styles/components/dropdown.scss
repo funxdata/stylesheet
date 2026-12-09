@@ -421,3 +421,10 @@
     line-height: $line-height-lg;
     border-radius: $border-radius-sm;
 }
+
+/********** 菜单分隔线（tpl_dropdown 输出） **********/
+.vg-dropdown-divider{
+    height: 0;
+    margin: 0.25rem 0;
+    border-top: 1px solid var(--border-color-200);
+}

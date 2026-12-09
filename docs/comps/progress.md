@@ -37,13 +37,12 @@
 #### 环形进度
 
 ```html
-<div class="vg-progress-circle-module">
-  <div class="vg-progress-circle-module-content">
-    <svg class="vg-progress-circle-module-svg">
-      <circle class="circle-bg"></circle>
-      <circle class="circle"></circle>
-    </svg>
-  </div>
+<div class="vg-progress-circle-module"
+     role="progressbar"
+     aria-valuenow="60"
+     aria-valuemin="0"
+     aria-valuemax="100">
+  <span class="vg-progress-circle-text">60%</span>
 </div>
 ```
 
@@ -64,5 +63,5 @@
 - 自定义进度：`.vg-progresss` > `.vg-progresss-bar` > `.bar`，文本 `.vg-progresss-text`
 - 原生进度：`<progress class="vg-progress">`，语义变体 `progress-error` / `progress-warn` / `progress-info`
 - 小尺寸：`.progresss-size-sm .vg-progresss-bar`
-- 环形：`.vg-progress-circle-module` + `-content` + `-svg`（`.circle` / `.circle-bg` / `-value`）
+- 环形：`.vg-progress-circle-module` + `.vg-progress-circle-text`；嵌入 `.vg-progress` / `.vg-progresss` 时自动铺满父容器
 - 不确定进度：使用 `indeterminate`

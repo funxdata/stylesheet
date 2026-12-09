@@ -6,6 +6,23 @@
 
 ```html
 <div class="vg-module-steps">
+  <ol class="vg-module-steps-list">
+    <li class="vg-module-steps-item done">
+      <span class="vg-module-steps-index">1</span>
+      <span class="vg-module-steps-title">基本信息</span>
+    </li>
+    <li class="vg-module-steps-item current" aria-current="step">
+      <span class="vg-module-steps-index">2</span>
+      <span class="vg-module-steps-title">配置参数</span>
+    </li>
+    <li class="vg-module-steps-item">
+      <span class="vg-module-steps-index">3</span>
+      <span class="vg-module-steps-title">完成</span>
+    </li>
+  </ol>
+  <div class="vg-module-steps-body">
+    <!-- 步骤内容 -->
+  </div>
   <div class="vg-module-steps-button">
     <div>
       <button class="vg-btn btn-size-sm" type="button">上一步</button>
@@ -20,7 +37,12 @@
 | 类名 | 说明 |
 | --- | --- |
 | `vg-module-steps` | 模块容器 |
+| `vg-module-steps-list` / `-item` | 步骤列表与步骤项 |
+| `vg-module-steps-index` / `-title` | 步骤序号与标题 |
+| `vg-module-steps-body` | 内容区，超出时内部滚动 |
 | `vg-module-steps-button` | 步骤按钮区 |
+
+步骤项状态使用 `done` / `current`，当前项同时输出 `aria-current="step"`。
 
 #### 说明
 
