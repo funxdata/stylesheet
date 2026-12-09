@@ -44,6 +44,21 @@ const withHtmlPreviews = (html: string): string => {
   return template.innerHTML;
 };
 
+/** 在 themes 文档内容顶部插入「预览主题」入口。 */
+const ensureThemePreviewEntry = (markdown: HTMLElement): void => {
+  const content = markdown.parentElement;
+  if (!content || content.querySelector(".theme-preview-entry")) return;
+
+  const entry = document.createElement("div");
+  entry.className = "theme-preview-entry";
+  entry.innerHTML = `
+    <a class="vg-btn btn-type-brand btn-size-sm" href="/themes/preview">
+      <i class="vg-icon icon-eye p-left" aria-hidden="true"></i>
+      <span>预览主题</span>
+    </a>`;
+  content.prepend(entry);
+};
+
 export const load_ui_pages = async (path: string): Promise<void> => {
   const updateNavActive = (globalThis as Record<string, unknown>)["updateNavActive"];
   if (typeof updateNavActive === "function") updateNavActive();
@@ -80,6 +95,8 @@ export const load_ui_pages = async (path: string): Promise<void> => {
     | HTMLElement
     | null;
   if (!markdown) return;
+
+  if (path.startsWith("/themes/")) ensureThemePreviewEntry(markdown);
 
   const mdText = await load_md(path);
   const html = await marked.parse(mdText);
