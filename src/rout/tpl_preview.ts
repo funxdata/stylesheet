@@ -11,6 +11,7 @@ import {
   workspace_tpl,
 } from "@funxdata/template/uitpl";
 import {
+  pagination,
   tpl_action,
   tpl_add_card,
   tpl_app_aside,
@@ -71,6 +72,7 @@ const TEMPLATES: Record<string, string> = {
   tpl_design_grid,
   tpl_search,
   tpl_statistic,
+  tpl_pagination: pagination,
 };
 
 /** 侧栏数据：所有整页预览共用。 */
@@ -293,6 +295,7 @@ const SCENARIOS: Scenario[] = [
         actions: [{ key: "create", title: "新建项目", icon: "icon-plus", variant: "brand" }],
         search: { placeholder: "搜索项目" },
         filters: [{ key: "archived", title: "已归档", icon: "icon-archive" }],
+        pagination: { total: 12, num: 1, amount: 2 },
         addCard: { key: "create-project", title: "创建项目" },
         items: [
           { name: "品牌项目", updated_at: "2026-12-09", icon: "/assets/logo.png" },
