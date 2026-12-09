@@ -1,6 +1,7 @@
 import { marked } from "../../assets/marked.js";
 import { load_md } from "@/src/cloudapi/loadfile.ts";
 import { renderThemePreview } from "./theme_preview.ts";
+import { renderChatPreview } from "./chat_preview.ts";
 import { aside } from "../html/aside.ts";
 import { docmain } from "../html/docmain.ts";
 import { data_themes_json } from "@/src/cloudapi/themes_data.ts";
@@ -51,6 +52,15 @@ export const load_ui_pages = async (path: string): Promise<void> => {
   if (path === "/themes/preview") {
     const container = document.getElementById("container");
     if (container) await renderThemePreview(container);
+    return;
+  }
+
+  // Chat 页面场景预览
+  if (path.startsWith("/themes/chat-")) {
+    const container = document.getElementById("container");
+    if (container) {
+      await renderChatPreview(container, path.replace("/themes/", ""));
+    }
     return;
   }
 
