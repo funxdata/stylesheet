@@ -4,22 +4,25 @@ export const container = `
 
 export const aside =`
 <aside class="doc-aside">
-  <!-- 分组菜单 -->
+  <!-- 分组菜单：有子项的组使用 details 折叠 -->
   <div class="doc-aside-groups">
     <% it.navdata.forEach(function(rowitem){ %>
     <% if(rowitem.haschild){ %>
-      <p class="doc-aside-group-title">
-        <%=rowitem.name%>
-      </p>
-      <ul class="doc-aside-list">
-        <% rowitem.item.forEach(function(itemchild){ %>
-        <li>
-          <a href="<%=itemchild.rout%>" class="doc-aside-link">
-            <%=itemchild.title%>
-          </a>
-        </li>
-        <% }) %>
-      </ul>
+      <details class="doc-aside-group" open>
+        <summary class="doc-aside-group-title">
+          <span><%=rowitem.name%></span>
+          <i class="vg-icon icon-down" aria-hidden="true"></i>
+        </summary>
+        <ul class="doc-aside-list">
+          <% rowitem.item.forEach(function(itemchild){ %>
+          <li>
+            <a href="<%=itemchild.rout%>" class="doc-aside-link">
+              <%=itemchild.title%>
+            </a>
+          </li>
+          <% }) %>
+        </ul>
+      </details>
     <% }else{ %>
       <ul class="doc-aside-list doc-aside-list-sm" style="height:20px;line-height:20px;">
         <li>
