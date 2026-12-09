@@ -11,11 +11,11 @@ funxdata 样式库。本仓库只维护样式产物，不包含子模块；图�
 
 ```html
 <!-- 基础 UI 组件（button、input 等） -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.8/funxui.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.4/funxui.css">
 <!-- chat 模板专用：仅调试/渲染 chat 模板时引入 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.8/funxchat.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.4/funxchat.css">
 <!-- 文档网站专用：布局 + markdown 排版 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.8/funxdocs.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.4/funxdocs.css">
 ```
 
 图标字体由独立的 `icons` web 包提供，支持两种模式：CDN 直接引用
@@ -77,8 +77,8 @@ deno install --minimum-dependency-age 0
 发布由 tag 触发，GitHub Actions 会同步到 CDN、修正 `Content-Type` 并校验产物可访问：
 
 ```
-git tag v1.0.8
-git push origin v1.0.8
+git tag v1.2.4
+git push origin v1.2.4
 ```
 
 发布前需要把 `dytes.json` 的 `version` 与 tag 保持一致。详见

@@ -6,14 +6,14 @@
 
 ```html
 <!-- 基础 UI 组件（button、input 等） -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.8/funxui.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.4/funxui.css">
 ```
 
 文档网站还需要额外引入文档专用样式：
 
 ```html
 <!-- 文档网站专用：布局 + markdown 排版 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.8/funxdocs.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.4/funxdocs.css">
 ```
 
 业务项目只需要 `funxui.css`，不要引入 `funxdocs.css`。
@@ -22,7 +22,7 @@
 
 ```html
 <!-- chat 模板专用 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.8/funxchat.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.4/funxchat.css">
 ```
 
 普通页面不要引入 `funxchat.css`。
