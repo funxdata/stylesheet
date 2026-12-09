@@ -24,6 +24,9 @@ const isOverlayDemo = (root: HTMLElement): boolean =>
     el.style.position === "fixed"
   );
 
+/** 会改变文档本身或加载外部资源的 HTML 不适合做内联预览。 */
+const UNSAFE_PREVIEW = /<(link|script|style|meta|title|head|html|body)\b/i;
+
 /** 将 markdown 中的 html 代码块同时渲染为可视化预览。 */
 const withHtmlPreviews = (html: string): string => {
   const template = document.createElement("template");
@@ -33,9 +36,13 @@ const withHtmlPreviews = (html: string): string => {
     const pre = code.parentElement;
     if (!pre) continue;
 
+    const source = code.textContent ?? "";
+    // 避免预览 <link> / <body> 等标签影响整个文档（例如 README 的 CDN 示例）
+    if (UNSAFE_PREVIEW.test(source)) continue;
+
     const preview = document.createElement("div");
     preview.className = "doc-preview";
-    preview.innerHTML = code.textContent ?? "";
+    preview.innerHTML = source;
     // 浮层组件在固定高度的展示框内静态呈现，而不是覆盖整个页面
     if (isOverlayDemo(preview)) preview.classList.add("doc-preview-stage");
     pre.before(preview);
