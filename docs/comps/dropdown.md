@@ -11,8 +11,8 @@
     <i class="vg-icon icon-down" aria-hidden="true"></i>
   </button>
   <div class="vg-dropdown-content" role="menu">
-    <button class="vg-dropdown-li" type="button" role="menuitem">编辑</button>
-    <button class="vg-dropdown-li" type="button" role="menuitem">复制</button>
+    <button class="vg-dropdown-li select" type="button" role="menuitem">编辑</button>
+    <button class="vg-dropdown-li" type="button" role="menuitem" disabled>复制（禁用）</button>
     <div class="vg-dropdown-divider" role="separator"></div>
     <button class="vg-dropdown-li deletetxt" type="button" role="menuitem">删除</button>
   </div>
