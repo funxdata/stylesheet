@@ -324,6 +324,13 @@ body:has(.theme-preview) .doc-shell {
   color: var(--color-gray-500);
 }
 
+/* themes 文档顶部的整页预览入口 */
+.theme-preview-entry {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
 /* Chat 页面预览：固定画布尺寸，内部由 tpl-chat-thread 撑满 */
 .theme-chat-stage {
   width: min(1100px, 100%);
