@@ -2,12 +2,10 @@
 @use "../base/fonts" as *;
 @use "./dark-header" as *;
 @use "./dark-logo" as *;
-@use "./dark-nav" as *;
 
 @mixin theme {
   @include color;
   @include fonts;
   @include dark-header;
   @include dark-logo;
-  @include dark-nav;
 }

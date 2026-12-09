@@ -101,26 +101,23 @@
   align-items: center;
   gap: 0.25rem;
 }
-.doc-nav a {
+.doc-nav .nav-li {
   padding: 0.375rem 0.75rem;
-  border-radius: 0.375rem;
+  border-radius: 0.5rem;
   font-size: 0.875rem;
   color: var(--color-gray-600);
   text-decoration: none;
   transition: color 0.15s, background-color 0.15s;
 }
-.doc-nav a:hover {
+.doc-nav .nav-li:hover {
   color: var(--color-gray-900);
-  /* 与前景色混合：亮色主题得到浅灰、暗色主题得到浅白，避免 --bg-gray-50 在暗色下变成刺眼白块 */
-  background: color-mix(in srgb, var(--color-gray-900) 8%, transparent);
+  background: var(--bg-gray-100);
 }
-.doc-nav a.is-active,
-.doc-nav a.is-active:hover {
-  /* 文字颜色与未选中项保持一致，仅用背景与品牌色下划线标识当前页 */
-  color: var(--color-gray-600);
-  background: color-mix(in srgb, var(--color-gray-900) 10%, transparent);
-  font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--theme-brand);
+.doc-nav .nav-li.select,
+.doc-nav .nav-li.select:hover {
+  color: var(--theme-brand);
+  background: color-mix(in srgb, var(--theme-brand) 10%, transparent);
+  font-weight: 500;
 }
 .doc-actions {
   display: flex;
@@ -346,6 +343,117 @@ body:has(.theme-preview) .doc-shell {
   background: var(--bg-white);
   border: 1px solid var(--border-color-200);
   border-radius: 0.375rem;
+}
+
+/* nav 预览：避免 markdown 链接色覆盖组件状态 */
+.doc-preview .nav .nav-li {
+  color: var(--color-gray-700);
+}
+.doc-preview .nav .nav-li:hover {
+  color: var(--color-gray-900);
+}
+.doc-preview .nav .nav-li.select {
+  color: var(--theme-brand);
+}
+
+/* aside 组件预览：把整页侧栏收成静态卡片，避免 100vh 撑满文档 */
+.doc-preview .vg-asides-doc,
+.doc-preview .vg-asides {
+  display: block;
+  flex: none;
+  width: 16rem;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0.75rem;
+  overflow: visible;
+  background: var(--bg-white);
+  border: 1px solid var(--border-color-100);
+  border-radius: 0.75rem;
+}
+.doc-preview .vg-asides-menus,
+.doc-preview .vg-asides-menus-content {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  transform: none;
+}
+.doc-preview .vg-asides-menus-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.doc-preview .menu-item {
+  display: block;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-gray-700);
+  text-decoration: none;
+  border-radius: 0.375rem;
+}
+.doc-preview .menu-item:hover {
+  color: var(--color-gray-900);
+  background: var(--bg-gray-100);
+}
+.doc-preview .menu-item.select {
+  color: var(--theme-brand);
+  background: color-mix(in srgb, var(--theme-brand) 10%, transparent);
+}
+.doc-preview .vg-asides .vg-asides-logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  margin-bottom: 0.5rem;
+}
+.doc-preview .vg-asides .vg-asides-logo img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: none;
+}
+.doc-preview .vg-asides .vg-menus-visible {
+  position: static;
+  width: auto;
+  padding: 0;
+}
+.doc-preview .vg-asides .bars-title {
+  padding: 0.375rem 0.5rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--color-gray-500);
+  background: transparent;
+}
+.doc-preview .vg-asides .bars-content {
+  display: block !important;
+  width: auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.doc-preview .vg-asides .bars-item {
+  display: block;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-gray-700);
+  border-radius: 0.375rem;
+}
+.doc-preview .vg-asides .bars-item:hover {
+  color: var(--color-gray-900);
+  background: var(--bg-gray-100);
+}
+.doc-preview .vg-asides .bars-item.select {
+  color: var(--theme-brand);
+  background: color-mix(in srgb, var(--theme-brand) 10%, transparent);
+}
+.doc-preview .vg-asides .vg-asides-toggle {
+  margin-top: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-gray-500);
+  border-top: 1px solid var(--border-color-100);
 }
 
 /* 图标页（布局参考 heroicons.com/micro） */
