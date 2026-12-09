@@ -345,6 +345,11 @@ body:has(.theme-preview) .doc-shell {
   border-radius: 0.375rem;
 }
 
+/* 下拉菜单预览：给展开的菜单留出空间 */
+.doc-preview:has(.vg-dropdown-content) {
+  min-height: 13rem;
+}
+
 /* nav 预览：避免 markdown 链接色覆盖组件状态 */
 .doc-preview .nav .nav-li {
   color: var(--color-gray-700);

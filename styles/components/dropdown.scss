@@ -6,33 +6,46 @@
     align-content: center;
     font-size: $font-size-14;
     line-height: $line-height-lg;
-    color: $gray-800;
+    color: var(--color-gray-800);
     vertical-align: middle;
     &-title{
         display: flex;
         align-items: center;
+        padding: 0;
         font-size: $font-size-14;
-        color: $gray-800;
+        color: var(--color-gray-800);
+        background-color: transparent;
+        border: 0;
         cursor: pointer;
         .names{
             flex: 1;
             @include text-truncate;
         }
         >p.text{margin-right: 0.25rem;}
-        &:hover p.text{color: $gray-900;}
+        &:hover p.text{color: var(--color-gray-900);}
     }
     &-content{
         display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: max-content;
+        min-width: 100%;
+        max-width: 16rem;
+        max-height: 12.5rem;
+        overflow-y: auto;
         // min-width: 10px;
         // padding: 0.5rem 0;
-        background-color: $white;
-        color: $gray-800;
+        background-color: var(--bg-white);
+        color: var(--color-gray-800);
+        border: 1px solid var(--border-color-200);
         border-radius: $border-radius-lg;
         box-shadow: $default-box-shadow;
         // border:1px solid @border-color-200;
         transform: translate(0, 0);
         word-wrap: break-word;
         visibility: visible;
+        z-index: 20;
         // transition: all .3s;
 
         // opacity: 1;
@@ -41,8 +54,8 @@
         .dropdowns-header{
             display: flex;
             padding: .5rem 0.75rem;
-            color: $gray-500;
-            border-bottom: 1px solid $border-color-100;
+            color: var(--color-gray-500);
+            border-bottom: 1px solid var(--border-color-100);
             user-select: none;
             .dropdowns-btn{
                 display: flex;
@@ -65,7 +78,7 @@
         padding: 0.5rem 0.75rem;
         // margin-bottom: 4px;
         font-size: $font-size-14;
-        color: $gray-800;
+        color: var(--color-gray-800);
         transition: background-color .15s;
         cursor: pointer;
         user-select: none;
@@ -78,7 +91,7 @@
         &.deletetxt{
             position: relative;
             margin-top: 0.625rem;
-            color: $error;
+            color: var(--theme-error);
             &::before{
                 content: '';
                 position: absolute;
@@ -86,7 +99,7 @@
                 top: 0;
                 left: 0;
                 width: 100%;
-                border-top: 1px solid $border-color-100;
+                border-top: 1px solid var(--border-color-100);
 
             }
 
@@ -95,16 +108,16 @@
         >i{
             // margin-left: 0.5rem;
             font-size: $font-size-16;
-            color: $gray-400;
+            color: var(--color-gray-400);
         }
         &.select i{
-            color: $brand;
+            color: var(--theme-brand);
             &:hover{
                 background-color: initial;
             }
         }
         &:hover{
-            background-color: $gray-100;
+            background-color: var(--bg-gray-100);
         }
     }
     // 禁用
@@ -159,7 +172,7 @@
             box-shadow: initial;
             &:hover{color: var(--color-gray-800) !important;}
             &:not(.btn-icons){
-                background-color: $gray-100;
+                background-color: var(--bg-gray-100);
                 .vg-icon{
                     @include color-gray-500;
                 }
@@ -284,6 +297,7 @@
         max-height: 12.5rem ;
         padding-left: initial;
         background-color: var(--bg-white);
+        border: 1px solid var(--border-color-100);
         border-radius: $border-radius-sm;
         box-shadow: $default-box-shadow;
         z-index: 20;
@@ -334,7 +348,7 @@
         margin-top: initial;
         // margin-bottom: 4px;
         font-size: $font-size-14;
-        color: $gray-800;
+        color: var(--color-gray-800);
         // transition: background-color .15s;
         cursor: pointer;
         user-select: none;
@@ -347,7 +361,7 @@
         &.deletetxt{
             position: relative;
             // margin-top: 0.625rem;
-            color: $error;
+            color: var(--theme-error);
             &::before{
                 content: '';
                 position: absolute;
@@ -364,15 +378,22 @@
         >i{
             // margin-left: 0.5rem;
             font-size: $font-size-16;
-            color: $gray-400;
+            color: var(--color-gray-400);
         }
         &.select{
-            color: $brand;
-            color: $brand;
-            &:hover{background-color: initial;}
+            color: var(--theme-brand);
+            background-color: color-mix(in srgb, var(--theme-brand) 10%, transparent);
+            &:hover{background-color: color-mix(in srgb, var(--theme-brand) 14%, transparent);}
+        }
+        &.disabled,
+        &[disabled]{
+            color: var(--color-gray-500) !important;
+            opacity: .7;
+            cursor: not-allowed;
+            background-color: transparent !important;
         }
         &:hover{
-            background-color: $gray-100;
+            background-color: var(--bg-gray-100);
         }
     }
 
@@ -427,4 +448,29 @@
     height: 0;
     margin: 0.25rem 0;
     border-top: 1px solid var(--border-color-200);
+}
+.vg-dropdown-divider + .vg-dropdown-li.deletetxt::before{
+    display: none;
+}
+
+/********** 单数下拉（tpl_dropdown）状态 **********/
+.vg-dropdown-li{
+    border: 0;
+    background-color: transparent;
+}
+.vg-dropdown-li.select{
+    color: var(--theme-brand);
+    background-color: color-mix(in srgb, var(--theme-brand) 10%, transparent);
+}
+.vg-dropdown-li.select:hover{
+    color: var(--theme-brand);
+    background-color: color-mix(in srgb, var(--theme-brand) 14%, transparent);
+}
+.vg-dropdown-li.disabled,
+.vg-dropdown-li[disabled]{
+    color: var(--color-gray-500) !important;
+    opacity: .7;
+    cursor: not-allowed;
+    background-color: transparent !important;
+    border-color: transparent !important;
 }
