@@ -162,15 +162,15 @@
   padding: 2rem 1rem;
   color: var(--color-gray-700);
 
-  .vg-icon {
+  > .vg-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
     color: var(--theme-brand);
     background-color: color-mix(in srgb, var(--theme-brand) 10%, transparent);
-    border-radius: 0.875rem;
+    border-radius: 0.75rem;
   }
 
   .font-medium {
@@ -342,7 +342,7 @@
 .tpl-chat-error,
 .tpl-chat-edit-composer {
   color: var(--color-gray-800);
-  background-color: var(--bg-gray-100);
+  background-color: var(--bg-white);
   border: 1px solid var(--border-color-100);
   border-radius: 0.75rem;
 }
@@ -380,13 +380,14 @@
 .tpl-chat-sources,
 .tpl-chat-error,
 .tpl-chat-edit-composer {
-  padding: 0.75rem;
+  padding: 0.875rem;
 }
 
 .tpl-chat-reasoning {
   summary {
     gap: 0.375rem;
     font-size: 0.75rem;
+    font-weight: 500;
     color: var(--color-gray-500);
     cursor: pointer;
     list-style: none;
@@ -397,17 +398,18 @@
   }
 
   .text-sm {
+    margin-top: 0.5rem;
     font-size: 0.8125rem;
-    line-height: 1.65;
-    color: var(--color-gray-600);
+    line-height: 1.7;
+    color: var(--color-gray-700);
   }
 }
 
 .tpl-chat-tool-call {
-  padding: 0.75rem;
-
   .text-sm {
     font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-gray-600);
   }
 
   .font-size-12 {
@@ -416,11 +418,14 @@
   }
 
   pre {
+    margin-top: 0.5rem;
     padding: 0.5rem 0.625rem;
     overflow-x: auto;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.75rem;
-    background-color: var(--bg-white);
+    color: var(--color-gray-700);
+    background-color: var(--bg-gray-100);
+    border: 1px solid var(--border-color-100);
     border-radius: 0.5rem;
   }
 
@@ -438,7 +443,17 @@
     font-size: 0.8125rem;
   }
 
+  ol {
+    gap: 0.5rem;
+  }
+
+  li + li {
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-color-100);
+  }
+
   a {
+    font-size: 0.8125rem;
     color: var(--theme-brand);
     text-decoration: none;
 
@@ -448,9 +463,10 @@
   }
 
   .font-size-12 {
-    font-size: 0.6875rem;
-    line-height: 1.5;
-    color: var(--color-gray-400);
+    margin-top: 0.125rem;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--color-gray-500);
   }
 }
 
@@ -568,11 +584,12 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    min-width: 2.25rem;
-    padding: 0;
-    border-radius: 50%;
+    width: auto;
+    min-width: 3.5rem;
+    height: 2rem;
+    padding: 0 0.875rem;
+    font-size: 0.75rem;
+    border-radius: 0.5rem;
   }
 
   .tpl-chat-attachment {
