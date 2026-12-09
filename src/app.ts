@@ -70,6 +70,7 @@ const updateNavActive = (): void => {
     const key = link.dataset.nav ?? "";
     const active = path === `/${key}` || path.startsWith(`/${key}/`);
     link.classList.toggle("is-active", active);
+    link.classList.toggle("select", active);
     if (active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
     if (!active && link.classList.length === 0) link.removeAttribute("class");
