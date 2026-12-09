@@ -96,7 +96,9 @@ export const load_ui_pages = async (path: string): Promise<void> => {
     | null;
   if (!markdown) return;
 
-  if (path.startsWith("/themes/")) ensureThemePreviewEntry(markdown);
+  if (path.startsWith("/themes/") && path !== "/themes/markdown") {
+    ensureThemePreviewEntry(markdown);
+  }
 
   const mdText = await load_md(path);
   const html = await marked.parse(mdText);

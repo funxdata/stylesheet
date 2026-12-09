@@ -33,6 +33,7 @@ export const data_themes_json = [
     haschild: true,
     item: [
       { name: "home", title: "主题说明", rout: "/themes/home", haschild: false },
+      { name: "markdown", title: "Markdown 渲染", rout: "/themes/markdown", haschild: false },
     ],
   },
   {
