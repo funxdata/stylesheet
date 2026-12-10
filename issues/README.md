@@ -51,6 +51,9 @@
   `webs/stylesheet/1.2.6/funxui.css` 实际 212878 字节 / `516f40ea…`，而清单
   `windows/funxui.css` 与无前缀 `funxui.css` 仍是 250845 / `bdca59cc…`，与 issue 描述一致。
 - 当前远端无其它 open issue。
+- 2026-12-10 发布 1.2.7（`5703399`）后复核：CDN 产物大小正确，但
+  `webs/stylesheet/1.2.7/dytes.json` 的 `windows/funxui.css` / 无前缀 `funxui.css`
+  仍为 250845 / `bdca59cc…`，017 未解决，普通发版不能刷新旧 key。
 
 2026-12-09 同步远端 issue：
 

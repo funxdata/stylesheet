@@ -29,6 +29,11 @@
 - `release.yml` 的「Verify CDN artifacts」只比对对象内容与 `git HEAD` blob 的 SHA-256，
   没有校验清单 `checksums` 条目，因此该问题不会让发布流水线失败。
 
+2026-12-10 发布 1.2.7（`5703399`，tag `v1.2.7`）后复现：产物 `funxui.css` 为 212878 字节，
+但 `webs/stylesheet/1.2.7/dytes.json` 与未版本化 `webs/stylesheet/dytes.json` 中
+`windows/funxui.css`、无前缀 `funxui.css` 仍是 250845 / `bdca59cc…`。说明新版本清单继续
+继承旧值，单纯重新发版不能止血。
+
 ## 目标
 
 Windows 上 `dytes update` 能正常通过校验；清单中每个 checksums key 的 `size` / `sha256`
