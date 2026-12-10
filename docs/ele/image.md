@@ -21,6 +21,7 @@
 | 类名 | 说明 |
 | --- | --- |
 | `vg-image-preview` | 全屏遮罩层（固定定位、模糊背景） |
+| `.hidden` | 关闭状态（隐藏预览层） |
 | `vg-image-preview-close` | 右上角关闭按钮 |
 | `vg-image-preview-img` | 预览图片 |
 | `vg-image-preview-btn` | 底部操作按钮 |

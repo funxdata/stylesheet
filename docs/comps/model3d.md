@@ -5,16 +5,22 @@
 #### 示例
 
 ```html
-<div class="vg-model3d">
-  <!-- 3D 画布由业务渲染（three.js / model-viewer 等） -->
+<div class="vg-model3d" aria-label="产品模型">
+  <img class="vg-model3d-poster" src="/assets/logo.png" alt="模型封面" />
 </div>
 ```
+
+加载中与降级状态由业务按需插入 `.vg-model3d-loading` / `.vg-model3d-fallback`，两者会覆盖在封面上方。
 
 #### 类名
 
 | 类名 | 说明 |
 | --- | --- |
 | `vg-model3d` | 3D 预览容器 |
+| `vg-model3d-canvas` | 画布区域 |
+| `vg-model3d-poster` | 加载前封面图 |
+| `vg-model3d-loading` | 加载态 |
+| `vg-model3d-fallback` | 降级占位 |
 
 #### 说明
 

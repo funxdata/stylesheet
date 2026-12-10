@@ -11,10 +11,13 @@
     <span class="name">Piksel UI</span>
   </a>
   <nav class="nav">
-    <a class="nav-li select" href="/guide">指南</a>
+    <a class="nav-li select" href="/guide" aria-current="page">指南</a>
     <a class="nav-li" href="/ele">元素</a>
     <a class="nav-li" href="/comps">组件</a>
   </nav>
+  <div class="vg-headers-doc-actions">
+    <button class="vg-btn btn-size-sm" type="button">登录</button>
+  </div>
 </header>
 ```
 
@@ -40,6 +43,7 @@
 | 类名 | 说明 |
 | --- | --- |
 | `vg-headers-doc` | 文档站页头 |
+| `vg-headers-doc-actions` | 右侧操作区（与导航一起使用） |
 | `vg-headers-preview-container` | 预览页头容器（含遮罩） |
 | `vg-headers-preview` | 预览页头主体 |
 | `vg-headers-preview-logo` / `-title` | 品牌与标题 |

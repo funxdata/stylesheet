@@ -114,6 +114,8 @@
     }
     // 模式切换
     &-toggle{
+        position: relative;
+        white-space: nowrap;
         &:hover{
             &::after{
                 display: block;
@@ -125,6 +127,8 @@
             position: absolute;
             top: 50%;
             left: 100%;
+            width: max-content;
+            white-space: nowrap;
             background-color: rgba($black, 40%);
             margin-left: 0.25rem;
             padding: 0.5rem;

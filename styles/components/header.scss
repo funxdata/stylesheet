@@ -18,6 +18,12 @@
     -webkit-backdrop-filter: saturate(180%) blur(1.25rem);
     border-bottom: 1px solid var(--border-color-200);
     z-index: 1;
+    &-actions{
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-left: auto;
+    }
     .logo{
         position: relative;
         height: 1.75rem;

@@ -11,16 +11,18 @@ funxdata 样式库。本仓库只维护样式产物，不包含子模块；图�
 
 ```html
 <!-- 基础 UI 组件（button、input 等） -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.8/funxui.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.8/funxui.css">
 <!-- chat 模板专用：仅调试/渲染 chat 模板时引入 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.8/funxchat.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.8/funxchat.css">
 <!-- 文档网站专用：布局 + markdown 排版 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.8/funxdocs.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.8/funxdocs.css">
 ```
 
-图标字体由独立的 `icons` web 包提供，支持两种模式：CDN 直接引用
-`https://packages.funxdata.com/webs/icons/0.1.0/ic.css`，或通过 dytes 安装到本地
-`web/icons/` 后引用 `/web/icons/ic.css`。详见 [`docs/guide/usage.md`](./docs/guide/usage.md)。
+图标字体由独立的 `icons` web 包提供（当前 `0.1.2`，156 个图标）。本仓库与文档站
+默认走本地模式：`dytes.json` 声明 `dependencies-web.icons` 后执行
+`dytes install web icons`，产物落在 `web/icons/`，页面引用 `/web/icons/ic.css`。
+CDN 模式仍可用，但 `0.1.1` 起的产物 Content-Type 异常（dytes#42），只能用 `0.1.0`。
+详见 [`docs/guide/usage.md`](./docs/guide/usage.md)。
 
 * 最新版本号以仓库根目录 [`dytes.json`](./dytes.json) 的 `version` 为准（GitHub 实时）；
   CDN 索引 `https://packages.funxdata.com/webs/packages.json` 有缓存，可能滞后。
@@ -77,8 +79,8 @@ deno install --minimum-dependency-age 0
 发布由 tag 触发，GitHub Actions 会同步到 CDN、修正 `Content-Type` 并校验产物可访问：
 
 ```
-git tag v1.0.8
-git push origin v1.0.8
+git tag v1.2.8
+git push origin v1.2.8
 ```
 
 发布前需要把 `dytes.json` 的 `version` 与 tag 保持一致。详见

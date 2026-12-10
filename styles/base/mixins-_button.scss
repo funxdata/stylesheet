@@ -19,19 +19,23 @@
 @mixin btn-color($color, $important: false){
     $imp: null;
     @if $important { $imp: !important; }
+    // 彩色底按钮统一使用高对比文字，避免跟随 --color-white 在暗色模式下反转
+    $text: $white;
+    @if $color == $warn or $color == $info { $text: $gray-900; }
     background-color: $color $imp;
-    color: var(--color-white) $imp;
+    color: $text $imp;
     border-color: $color $imp;
-    &:not(.border){box-shadow: 0 0.125rem 0 rgba(lighten(adjust-hue($color,-3),4%), .1) $imp;}
+    &:not(.border){box-shadow: 0 0.125rem 0 rgba($color, .12) $imp;}
+    // hover 只做轻微加深，避免按钮在浅色/暗色主题下失去对比
     &:not(.btn-text,.btn-link):hover{
-        background-color: lighten(adjust-hue($color,-3),4%) $imp;
-        color: var(--color-white) $imp;
-        border-color: lighten(adjust-hue($color,-3),4%) $imp;
+        background-color: darken($color, 3%) $imp;
+        color: $text $imp;
+        border-color: darken($color, 3%) $imp;
     }
     &:not(.btn-text,.btn-link):active{
-        background-color: darken($color, 5%) $imp;
-        color: var(--color-white) $imp;
-        border-color: darken($color, 5%) $imp;
+        background-color: darken($color, 7%) $imp;
+        color: $text $imp;
+        border-color: darken($color, 7%) $imp;
     }
 
     &:not(.btn-text,.btn-link).border{
@@ -39,11 +43,11 @@
         color: $color $imp;
         &:hover{
             background-color: transparent $imp;
-            color: lighten(adjust-hue($color,-3),4%) $imp;
+            color: darken($color, 4%) $imp;
         }
         &:active{
             background-color: transparent $imp;
-            color: darken($color, 5%) $imp;
+            color: darken($color, 8%) $imp;
         }
     }
 }
