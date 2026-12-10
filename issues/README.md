@@ -39,11 +39,20 @@
 
 | 编号 | 事项 | 状态 | 远端 |
 | --- | --- | --- | --- |
-| 014 | [整页模板 `tpl-*` 语义类缺失（78 个）](./014-tpl-语义类缺失.md) | 已完成 | [#30](https://github.com/funxdata/stylesheet/issues/30) |
-| 015 | [整页模板工具类缺失（flex / 间距 / 字号 / 文字色 / 宽高百分比）](./015-模板工具类缺失.md) | 已完成 | [#31](https://github.com/funxdata/stylesheet/issues/31) |
-| 016 | [组件模板使用的 `vg-*` 类缺失（rate / statistic / input-group 等）](./016-vg-组件类缺失.md) | 已完成 | [#32](https://github.com/funxdata/stylesheet/issues/32) |
+| 017 | [Windows 清单 checksums 停留在 1.0.8 旧值，Windows 端更新失败](./017-windows-checksums-陈旧.md) | 待办 | [#33](https://github.com/funxdata/stylesheet/issues/33) |
 
-2026-12-09 同步远端 open issue；结论：
+## 同步记录
+
+2026-12-10 同步远端 issue：
+
+- `#30`、`#31`、`#32` 已关闭（completed），对应 014 / 015 / 016 已完成并随关闭删除本地记录；
+  落点见 [`docs/dev/tpl-mapping.md`](../docs/dev/tpl-mapping.md)。
+- 新增 `#33`（Windows 清单 checksums 陈旧），已建本地记录 017。核对线上 CDN：
+  `webs/stylesheet/1.2.6/funxui.css` 实际 212878 字节 / `516f40ea…`，而清单
+  `windows/funxui.css` 与无前缀 `funxui.css` 仍是 250845 / `bdca59cc…`，与 issue 描述一致。
+- 当前远端无其它 open issue。
+
+2026-12-09 同步远端 issue：
 
 - `#30`、`#31` 的现象在 1.2.4 上仍成立，已建本地记录 014 / 015。
 - `#32` 部分完成：`vg-menus`、`vg-aside-chatgpt-header/-footer` 已在 `funxui.css` 实现，
