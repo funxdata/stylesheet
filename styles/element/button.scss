@@ -25,22 +25,22 @@
     -webkit-box-pack: center;
     position: relative;
     @include btn-size-md;
-    // background-color: $btn-default-bg;
+    background-color: var(--bg-white);
     font-weight: $font-weight-lg;
-    color: $btn-default-color;
+    color: var(--color-gray-800);
     line-height: 1;
     white-space: nowrap;
-    border: 1px solid $btn-default-border;
+    border: 1px solid var(--border-color-200);
     box-shadow: $btn-default-shadow;
     cursor: pointer;
     transition: $btn-transition;
     &:not(.btn-text,.btn-type-link):hover{
-        color: lighten(adjust-hue($brand,-3),4%);
-        border-color: lighten(adjust-hue($brand,-3),4%);
+        color: var(--color-gray-900);
+        border-color: var(--border-color-400);
     }
     &:not(.btn-text,.btn-type-link):active{
-        color: darken($brand, 5%);
-        border-color: darken($brand, 5%);
+        color: var(--color-gray-900);
+        border-color: var(--theme-brand);
     }
 
     // Border Button
@@ -52,12 +52,12 @@
 
     // 暂存style
     &.is-bg:not(.not-bg){
-        background-color: $btn-default-bg;
-        &:hover{background-color: $gray-200;}
+        background-color: var(--bg-white);
+        &:hover{background-color: var(--bg-gray-200);}
     }
     &.is-border:not(.not-border){
-        border: 1px solid $btn-default-border;
-        &:hover{border-color: $border-color-400;}
+        border: 1px solid var(--border-color-200);
+        &:hover{border-color: var(--border-color-400);}
     }
 
     /********** 选中效果 **********/
@@ -127,17 +127,18 @@
     }
 
     border-color: transparent;
+    background-color: transparent;
     box-shadow: initial;
     &:not(.border,.btn-type-brand,.btn-type-error,.btn-type-warn,.btn-type-info){
         &:hover{
-            background-color: $gray-200;
-            color: $btn-default-color;
-            border-color: $gray-200;
+            background-color: var(--bg-gray-200);
+            color: var(--color-gray-900);
+            border-color: var(--bg-gray-200);
         }
         &:active{
-            background-color: darken($gray-200, 5%);
-            color: $btn-default-color;
-            border-color: $gray-200;
+            background-color: var(--bg-gray-300);
+            color: var(--color-gray-900);
+            border-color: var(--bg-gray-300);
         }
     }
 
@@ -146,27 +147,28 @@
 
 /********** text类型 **********/
 .btn-text{
+    background-color: transparent;
     border-color: transparent;
     box-shadow: initial;
-    &:hover,&:active{color: $btn-default-color;}
-    &:hover{background-color: $gray-200;}
-    &:active{background-color: darken($gray-200, 5%);}
+    &:hover,&:active{color: var(--color-gray-900);}
+    &:hover{background-color: var(--bg-gray-100);}
+    &:active{background-color: var(--bg-gray-200);}
 
     &.btn-type-brand{
         color: $brand;
-        &:hover{background-color: $gray-200;}
+        &:hover{background-color: var(--bg-gray-100);}
     }
     &.btn-type-error{
         color: $error;
-        &:hover{background-color: $gray-200;}
+        &:hover{background-color: var(--bg-gray-100);}
     }
     &.btn-type-warn{
         color: $warn;
-        &:hover{background-color: $gray-200;}
+        &:hover{background-color: var(--bg-gray-100);}
     }
     &.btn-type-info{
         color: $info;
-        &:hover{background-color: $gray-200;}
+        &:hover{background-color: var(--bg-gray-100);}
     }
 }
 
@@ -174,12 +176,12 @@
 /********** link类型 **********/
 .btn-type-link{
     background-color: transparent ;
-    color: $brand;
+    color: var(--theme-brand);
     border-color: transparent ;
     text-decoration: underline;
     box-shadow: initial;
-    &:hover{color: lighten(adjust-hue($brand,-3),4%);}
-    &:active{color: darken($brand, 5%);}
+    &:hover{color: darken($brand, 4%);}
+    &:active{color: darken($brand, 8%);}
 }
 
 
@@ -187,14 +189,14 @@
 .btn-disabled,
 button[disabled]{
     background-color: transparent !important;
-    color: $gray-400 !important;
-    border-color: $border-color-200 !important;
+    color: var(--color-gray-400) !important;
+    border-color: var(--border-color-200) !important;
     box-shadow: initial !important;
     cursor: no-drop !important;
     &:hover{
         background-color: transparent !important;
-        color: $gray-400 !important;
-        border-color: $border-color-200 !important;
+        color: var(--color-gray-400) !important;
+        border-color: var(--border-color-200) !important;
     }
     // 包含text,link类时
     &:is(.btn-text,.btn-link,.btn-icons.border){

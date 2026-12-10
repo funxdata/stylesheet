@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="宣传册印刷设计稿">
+  <rect width="320" height="240" fill="#f1f3f5"/>
+  <rect x="36" y="28" width="120" height="184" rx="4" fill="#fff" stroke="#dee2e6"/>
+  <rect x="164" y="28" width="120" height="184" rx="4" fill="#fff" stroke="#dee2e6"/>
+  <rect x="36" y="28" width="120" height="74" fill="#343a40"/>
+  <rect x="48" y="46" width="60" height="10" rx="5" fill="#fff"/>
+  <rect x="48" y="64" width="42" height="6" rx="3" fill="#868e96"/>
+  <rect x="48" y="116" width="94" height="6" rx="3" fill="#dee2e6"/>
+  <rect x="48" y="130" width="80" height="6" rx="3" fill="#dee2e6"/>
+  <rect x="48" y="144" width="88" height="6" rx="3" fill="#dee2e6"/>
+  <rect x="48" y="170" width="36" height="24" rx="6" fill="#d0ebff"/>
+  <rect x="92" y="170" width="36" height="24" rx="6" fill="#ffec99"/>
+  <rect x="176" y="44" width="96" height="60" rx="4" fill="#e7f5ff"/>
+  <rect x="186" y="56" width="40" height="6" rx="3" fill="#1971c2"/>
+  <rect x="186" y="70" width="70" height="5" rx="2.5" fill="#a5d8ff"/>
+  <rect x="186" y="82" width="56" height="5" rx="2.5" fill="#a5d8ff"/>
+  <rect x="176" y="118" width="44" height="44" rx="4" fill="#f1f3f5"/>
+  <rect x="228" y="118" width="44" height="44" rx="4" fill="#f1f3f5"/>
+  <rect x="176" y="180" width="96" height="6" rx="3" fill="#ced4da"/>
+  <rect x="176" y="194" width="74" height="6" rx="3" fill="#dee2e6"/>
+</svg>

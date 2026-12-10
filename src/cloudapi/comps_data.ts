@@ -78,4 +78,20 @@ export const data_comps_json = [
       { name: "frame-manager", title: "FrameManager 管理框架", rout: "/comps/frame-manager", haschild: false },
     ],
   },
+  {
+    name: "Chat 对话",
+    haschild: true,
+    item: [
+      { name: "chat-page", title: "Chat 页面", rout: "/comps/chat-page", haschild: false },
+      { name: "chat-thread", title: "Chat 会话", rout: "/comps/chat-thread", haschild: false },
+      { name: "chat-message", title: "Chat 消息", rout: "/comps/chat-message", haschild: false },
+      {
+        name: "chat-message-extra",
+        title: "Chat 消息扩展",
+        rout: "/comps/chat-message-extra",
+        haschild: false,
+      },
+      { name: "chat-composer", title: "Chat 输入区", rout: "/comps/chat-composer", haschild: false },
+    ],
+  },
 ];

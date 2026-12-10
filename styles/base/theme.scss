@@ -139,15 +139,15 @@ html.dark{
     --color-gray-100:#{$gray-900};
     --color-gray-50:#{$gray-50};
     --color-white:#{$black};
-    --color-white-90:rgab($black, .9);
-    --color-white-80:rgab($black, .8);
-    --color-white-70:rgab($black, .7);
-    --color-white-60:rgab($black, .6);
-    --color-white-50:rgab($black, .5);
-    --color-white-40:rgab($black, .4);
-    --color-white-30:rgab($black, .3);
-    --color-white-20:rgab($black, .2);
-    --color-white-10:rgab($black, .1);
+    --color-white-90:#{$black-90};
+    --color-white-80:#{$black-80};
+    --color-white-70:#{$black-70};
+    --color-white-60:#{$black-60};
+    --color-white-50:#{$black-50};
+    --color-white-40:#{$black-40};
+    --color-white-30:#{$black-30};
+    --color-white-20:#{$black-20};
+    --color-white-10:#{$black-10};
     // background-color
     --bg-black: #{$white};
     --bg-gray-900: #{$gray-100};
@@ -159,21 +159,22 @@ html.dark{
     --bg-gray-300: #{$gray-700};
     --bg-gray-200: #{$gray-800};
     --bg-gray-100: #{$gray-900};
-    --bg-gray-50: #{$gray-50};
+    // 暗色下这一档必须一起反转，否则页面底色/卡片封面占位仍是浅灰（白底）
+    --bg-gray-50: #{darken($gray-900, 4%)};
     --bg-white: #{$black};
-    --bg-white-90:rgab($black, .9);
-    --bg-white-80:rgab($black, .8);
-    --bg-white-70:rgab($black, .7);
-    --bg-white-60:rgab($black, .6);
-    --bg-white-50:rgab($black, .5);
-    --bg-white-40:rgab($black, .4);
-    --bg-white-30:rgab($black, .3);
-    --bg-white-20:rgab($black, .2);
-    --bg-white-10:rgab($black, .1);
+    --bg-white-90:#{$black-90};
+    --bg-white-80:#{$black-80};
+    --bg-white-70:#{$black-70};
+    --bg-white-60:#{$black-60};
+    --bg-white-50:#{$black-50};
+    --bg-white-40:#{$black-40};
+    --bg-white-30:#{$black-30};
+    --bg-white-20:#{$black-20};
+    --bg-white-10:#{$black-10};
     // border-color
-    --border-color-400: lighten($gray-900,8%);
-    --border-color-300: lighten($gray-900,5%);
-    --border-color-200: lighten($gray-900,3%);
+    --border-color-400: #{lighten($gray-900, 8%)};
+    --border-color-300: #{lighten($gray-900, 5%)};
+    --border-color-200: #{lighten($gray-900, 3%)};
     --border-color-100: #{$gray-900};
     // line-gradient
     --icons-line-gradient:linear-gradient(123deg,hsl(342, 100%, 4%) 0%,hsl(200, 100%, 4%) 25%,hsl(262, 100%, 10%) 99%);

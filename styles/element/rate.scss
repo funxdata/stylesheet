@@ -1,0 +1,70 @@
+@use "../base/mixins" as *;
+/*
+ * Name:            rate
+ *
+ * Description:     评分组件（`vg-rate`），对应 @funxdata/template 的 tpl_rate
+ *
+ * Component:       `vg-rate`、`vg-rate-item`、`vg-rate-text`
+ *
+ * Satus:           星标选中态由 `.select` 控制，半星为 `.half`
+ */
+
+.vg-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  user-select: none;
+  outline: none;
+
+  &-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-gray-300);
+    font-size: 1.125rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.15s, transform 0.15s;
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+
+    &.select {
+      color: var(--theme-warn);
+    }
+
+    /* 半星：右半边淡化 */
+    &.half i {
+      background: linear-gradient(
+        90deg,
+        var(--theme-warn) 50%,
+        var(--color-gray-300) 50%
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+  }
+
+  &-text {
+    margin-left: 0.5rem;
+    color: var(--color-gray-500);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  &.disabled {
+    cursor: not-allowed;
+
+    .vg-rate-item {
+      cursor: not-allowed;
+      transform: none;
+    }
+  }
+
+  &:focus-visible &-item.select,
+  &:focus-visible {
+    outline: none;
+  }
+}

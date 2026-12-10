@@ -6,14 +6,14 @@
 
 ```html
 <!-- 基础 UI 组件（button、input 等） -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.8/funxui.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.8/funxui.css">
 ```
 
 文档网站还需要额外引入文档专用样式：
 
 ```html
 <!-- 文档网站专用：布局 + markdown 排版 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.8/funxdocs.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.8/funxdocs.css">
 ```
 
 业务项目只需要 `funxui.css`，不要引入 `funxdocs.css`。
@@ -22,7 +22,7 @@
 
 ```html
 <!-- chat 模板专用 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.0.8/funxchat.css">
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.8/funxchat.css">
 ```
 
 普通页面不要引入 `funxchat.css`。
@@ -43,30 +43,33 @@
 
 ### 2.1 CDN 模式
 
-直接在页面中引入：
+> ⚠️ `icons@0.1.1` / `0.1.2` 的 CDN 产物 Content-Type 是 `application/octet-stream`
+> （[dytes#42](https://github.com/dytescn/dytes/issues/42)），引入后图标全部空白。
+> 修复前 CDN 只能用 `0.1.0`（150 个图标）；需要 `0.1.2` 的新图标请用 2.2 的本地模式。
 
 ```html
+<!-- 修复前唯一可用的 CDN 版本 -->
 <link rel="stylesheet" href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css">
 ```
 
-- 适合文档站、临时页面和不使用 dytes 的项目。
+- 适合临时页面和不使用 dytes 的项目。
 - 升级时修改 URL 中的版本号。
 - `ic.css` 与 `ic.woff2` 等字体文件在同一版本目录，浏览器会自动加载。
 
-### 2.2 本地模式（dytes 安装）
+### 2.2 本地模式（dytes 安装，本仓库默认）
 
 在 `dytes.json` 中声明依赖（本仓库已配置）：
 
 ```json
 "dependencies-web": {
-  "icons": "0.1.0"
+  "icons": "0.1.2"
 }
 ```
 
 或直接安装：
 
 ```bash
-dytes install web icons@0.1.0
+dytes install web icons@0.1.2
 ```
 
 安装后产物位于应用根目录的 `web/icons/`，页面引用本地文件：

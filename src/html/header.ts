@@ -7,12 +7,12 @@ export const header = `
           <span class="doc-brand-badge">GUI</span>
         </a>
         <div class="doc-header-right">
-          <nav class="doc-nav">
-            <a href="/guide" data-nav="guide">guide</a>
-            <a href="/ele" data-nav="ele">ele</a>
-            <a href="/comps" data-nav="comps">comps</a>
-            <a href="/themes" data-nav="themes">themes</a>
-            <a href="/icons" data-nav="icons">icons</a>
+          <nav class="nav doc-nav">
+            <a class="nav-li" href="/guide" data-nav="guide">guide</a>
+            <a class="nav-li" href="/ele" data-nav="ele">ele</a>
+            <a class="nav-li" href="/comps" data-nav="comps">comps</a>
+            <a class="nav-li" href="/themes" data-nav="themes">themes</a>
+            <a class="nav-li" href="/icons" data-nav="icons">icons</a>
           </nav>
           <div class="doc-actions">
             <a href="https://github.com/funxdata/stylesheet" target="_blank" class="doc-icon-link" aria-label="GitHub">
