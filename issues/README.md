@@ -39,7 +39,7 @@
 
 | 编号 | 事项 | 状态 | 远端 |
 | --- | --- | --- | --- |
-| 017 | [Windows 清单 checksums 停留在 1.0.8 旧值，Windows 端更新失败](./017-windows-checksums-陈旧.md) | 待办 | [#33](https://github.com/funxdata/stylesheet/issues/33) |
+| 017 | [Windows 清单 checksums 停留在 1.0.8 旧值，Windows 端更新失败](./017-windows-checksums-陈旧.md) | 进行中 | [#33](https://github.com/funxdata/stylesheet/issues/33) |
 
 ## 同步记录
 
@@ -54,6 +54,9 @@
 - 2026-12-10 发布 1.2.7（`5703399`）后复核：CDN 产物大小正确，但
   `webs/stylesheet/1.2.7/dytes.json` 的 `windows/funxui.css` / 无前缀 `funxui.css`
   仍为 250845 / `bdca59cc…`，017 未解决，普通发版不能刷新旧 key。
+- 2026-12-10 发布 1.2.8（`2662e5e`，main 合并后打包）：版本化清单的
+  `windows/funxui.css` / 无前缀 `funxui.css` 已正确（212878 / `516f40ea…`），
+  但未版本化 `webs/stylesheet/dytes.json` 仍停在 1.2.7 且保留旧值，017 继续跟踪。
 
 2026-12-09 同步远端 issue：
 

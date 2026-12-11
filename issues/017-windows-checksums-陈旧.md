@@ -1,6 +1,6 @@
 # 017 Windows 清单 checksums 停留在 1.0.8 旧值，Windows 端更新失败
 
-- 状态：待办
+- 状态：进行中
 - 涉及：`dytes.json`（发布清单）、`.github/workflows/release.yml`、CDN 上 `webs/stylesheet/*/dytes.json`
 - 远端：<https://github.com/funxdata/stylesheet/issues/33>（open）
 
@@ -34,6 +34,19 @@
 `windows/funxui.css`、无前缀 `funxui.css` 仍是 250845 / `bdca59cc…`。说明新版本清单继续
 继承旧值，单纯重新发版不能止血。
 
+2026-12-10 发布 1.2.8（`2662e5e`，tag `v1.2.8`，由 main 合并后打包）后部分好转：
+
+- 版本化清单 `webs/stylesheet/1.2.8/dytes.json` 的 `windows/funxui.css` 与无前缀
+  `funxui.css` 已刷新为 212878 / `516f40ea…`，与对象一致；
+- 未版本化 `webs/stylesheet/dytes.json` **没有随 1.2.8 更新**：`version` 仍是 `1.2.7`，
+  `windows/funxui.css` 与无前缀 `funxui.css` 仍为 250845 / `bdca59cc…`
+  （`Last-Modified` 停在 1.2.7 发布时间）；
+- 1.2.8 清单里另有历史遗留键 `windows/funxicon.css`（7487）与无前缀
+  `funxicon.css`（7564）不一致，`funxicon.css` 不在 `exports` 中。
+
+因此根因（`dytes publish` 的清单合并 / 未版本化清单更新）仍未解决，仍可能复发；
+`release.yml` 的自检也还需覆盖清单 checksums。
+
 ## 目标
 
 Windows 上 `dytes update` 能正常通过校验；清单中每个 checksums key 的 `size` / `sha256`
@@ -41,9 +54,9 @@ Windows 上 `dytes update` 能正常通过校验；清单中每个 checksums key
 
 ## 建议方案
 
-1. **止血**：重新发布 1.2.6（或新补丁版），同时修正 CDN 上
-   `webs/stylesheet/1.2.6/dytes.json` 与 `webs/stylesheet/dytes.json` 的
-   `windows/funxui.css`、无前缀 `funxui.css` 为 212878 / `516f40ea…`。
+1. **止血**：修正 CDN 上未版本化 `webs/stylesheet/dytes.json` 的 `version` 与
+   `windows/funxui.css`、无前缀 `funxui.css`（212878 / `516f40ea…`），并确认
+   `dytes publish` 会更新未版本化清单；版本化 1.2.8 清单已正确，可作为对照。
 2. **根治**：在 `dytes publish` 合并逻辑里，对象不区分平台时按文件统一刷新所有平台前缀
    的值，或在清单中显式标注平台无关（阻塞点在 `dytescn/dytes`，需先提 issue）。
 3. **自检**：在 `release.yml` 的校验步骤中读取本次发布的 `dytes.json`，逐条比对
