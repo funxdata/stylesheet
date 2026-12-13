@@ -36,7 +36,7 @@ jobs:
           echo "本次发布版本: ${version}"
 
       - name: Publish to S3
-        uses: dytescn/dytes@v0.2.33
+        uses: dytescn/dytes@v0.3.1
         with:
           command: publish
           args: --force
