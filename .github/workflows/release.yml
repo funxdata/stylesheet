@@ -57,7 +57,9 @@ jobs:
 
           node -e '
             const manifest = require("./dytes.json");
-            for (const [local, remote] of Object.entries(manifest.exports)) {
+            for (const [local, entry] of Object.entries(manifest.exports)) {
+              const remote = typeof entry === "string" ? entry : entry.file;
+              if (!remote) continue;
               console.log(`${local}\t${remote}`);
             }
           ' > "${RUNNER_TEMP}/exports.tsv"
@@ -108,7 +110,9 @@ jobs:
 
           node -e '
             const manifest = require("./dytes.json");
-            for (const [local, remote] of Object.entries(manifest.exports)) {
+            for (const [local, entry] of Object.entries(manifest.exports)) {
+              const remote = typeof entry === "string" ? entry : entry.file;
+              if (!remote) continue;
               console.log(`${local}\t${remote}`);
             }
           ' > "${RUNNER_TEMP}/exports.tsv"
