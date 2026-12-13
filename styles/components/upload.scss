@@ -64,6 +64,19 @@
 
 
 
+/* 独立头像/封面容器，与 .vg-avatar 组合使用 */
+.set-avatar {
+    overflow: hidden;
+    position: relative;
+    width: 7.5rem;
+    height: 7.5rem;
+    border-radius: $border-radius-xl;
+    background-color: $gray-100;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
 // 此处代码只在订单-报价单中暂时使用，后期需要更改为upload组件
 .pages-quotation-upload.set-avatar {
     overflow: hidden;

@@ -94,6 +94,12 @@
   white-space: nowrap;
 }
 
+.tpl-aside-extra {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color-100);
+}
+
 .tpl-aside-footer {
   display: flex;
   align-items: center;
@@ -163,6 +169,55 @@
   padding: 0.75rem 1.25rem;
   background: var(--bg-white);
   border-bottom: 1px solid var(--border-color-100);
+}
+
+/* 单独使用 tpl_thread 时，发送按钮靠右 */
+.tpl-thread-composer-actions .is-end {
+  margin-left: auto;
+}
+
+/* init_ui 侧栏：宽度与折叠（由页面内联样式迁入） */
+#asides .aside-collapse-btn {
+  flex: 0 0 auto;
+}
+
+@media (min-width: 769px) {
+  #asides .tpl-app-aside {
+    flex-basis: 8.8rem;
+    width: 8.8rem;
+    transition: flex-basis 0.15s, width 0.15s;
+  }
+  #asides .tpl-app-aside.is-collapsed {
+    flex-basis: 3.5rem;
+    width: 3.5rem;
+    padding-inline: 0.5rem;
+  }
+}
+
+#asides .tpl-app-aside.is-collapsed .tpl-aside-logo {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+#asides .tpl-app-aside.is-collapsed .tpl-aside-item {
+  justify-content: center;
+  padding-inline: 0.5rem;
+}
+
+#asides .tpl-app-aside.is-collapsed .tpl-aside-item-title {
+  display: none;
+}
+
+#asides .tpl-app-aside.is-collapsed #all-setting-info {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  #asides .aside-collapse-btn {
+    display: none;
+  }
 }
 
 @media (max-width: 768px) {
