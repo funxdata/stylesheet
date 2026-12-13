@@ -143,4 +143,6 @@ publish*
 /icons/
 # dytes 安装的 web 包产物（含 icons 字体），由 dytes.json 声明、dytes install 生成
 /web/
+# issues 只保留在本地，用 `deno task issues:sync` 与远端同步，不提交
+/issues/
 
