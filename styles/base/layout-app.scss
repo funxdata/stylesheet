@@ -9,6 +9,32 @@
     position: relative;
     height: 100vh;
     height: -webkit-fill-available;
+    height: 100dvh;
+}
+
+/****************** 根布局：侧栏 + 内容区 ******************/
+// 应用首页的 DOM 为 body > #asides + #app，两者都是块级元素。
+// 若 body 不是 flex 容器会按文档流垂直堆叠：侧栏先占满一屏高度，
+// #app 从视口下方开始，再被 html/body 的 overflow:hidden 裁掉，
+// 表现就是「只看到侧边导航栏，内容区一片空白」。
+// 这里仅在 body 直子级存在 #asides 时启用横向 flex，
+// 单页（只有 #app）和文档站布局保持原样。需 Chromium 105+（WebView2 已满足）。
+body:has(> #asides){
+    display: flex;
+    flex-direction: row;
+
+    > #asides{
+        // 宽度由内容决定（旧 .vg-asides 固定宽度、新 tpl-aside 自适应），
+        // 不参与伸缩；高度由 flex 默认的 stretch 撑满
+        flex: 0 0 auto;
+        width: auto;
+    }
+
+    > #app{
+        // 吃掉侧栏之外的剩余宽度；min-width:0 让内容在窄屏下可收缩而不撑破布局
+        flex: 1;
+        min-width: 0;
+    }
 }
 
 /****************** popout弹出层 ******************/ 
