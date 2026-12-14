@@ -23,8 +23,10 @@ import {
   tpl_chat_welcome,
 } from "@funxdata/template/uicomps";
 import {
+  bindScenarioSelect,
   bindStaticLinks,
   bindThemeSwitch,
+  scenarioSelect,
   themeModeButtons,
 } from "./theme_preview.ts";
 
@@ -317,15 +319,7 @@ const shell = (scenario: ChatScenario): string => `
     <a class="theme-preview-back" href="/themes/home">← 主题文档</a>
     <strong class="theme-preview-title">Chat 页面预览</strong>
     <span class="theme-preview-desc">${scenario.description}</span>
-    <select class="theme-chat-select" data-chat-scenario aria-label="切换聊天页面">
-      ${
-  scenarios.map((item) =>
-    `<option value="${item.key}"${
-      item.key === scenario.key ? " selected" : ""
-    }>${item.title}</option>`
-  ).join("")
-}
-    </select>
+    ${scenarioSelect(scenarios, scenario.key)}
     ${themeModeButtons()}
   </div>
   <div class="theme-preview-stage">
@@ -335,15 +329,6 @@ const shell = (scenario: ChatScenario): string => `
   </div>
 </div>`;
 
-const bindScenarioSelect = (): void => {
-  const select = document.querySelector<HTMLSelectElement>(
-    "[data-chat-scenario]",
-  );
-  select?.addEventListener("change", () => {
-    if (select.value) location.href = `/themes/${select.value}`;
-  });
-};
-
 export const renderChatPreview = async (
   container: HTMLElement,
   scenarioKey: string,
@@ -352,7 +337,9 @@ export const renderChatPreview = async (
   document.title = `${scenario.title} · Chat 预览`;
   container.innerHTML = shell(scenario);
   bindThemeSwitch();
-  bindScenarioSelect();
+  bindScenarioSelect(container, (key) => {
+    location.href = `/themes/${key}`;
+  });
 
   const stage = document.getElementById("theme-chat-stage");
   if (!stage) return;

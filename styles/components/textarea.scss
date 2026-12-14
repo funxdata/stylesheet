@@ -10,16 +10,20 @@
     font-size: $font-size-13;
     font-weight: $font-weight-lg;
     line-height: $line-height-xl;
+    // 默认无可见边框，靠浅色填充区分；聚焦时才出现品牌色边线
     border: 1px solid transparent;
     border-radius: $border-radius-md;
-    transition: border-color .15s;
+    transition: border-color .15s ease, background-color .15s ease;
     &:not([class*="bg-"]){
         background-color: var(--bg-gray-100);
-        border-color: var(--border-color-200);
     }
-    &:hover,
+    &:hover{
+        border-color: transparent;
+        &:not([class*="bg-"]){ background-color: var(--bg-gray-200); }
+    }
     &:focus-within{
         border-color: var(--theme-brand);
+        &:not([class*="bg-"]){ background-color: var(--bg-gray-100); }
     }
     &.error-tip{
         border-color: var(--theme-error);

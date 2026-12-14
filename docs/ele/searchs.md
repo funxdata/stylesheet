@@ -35,8 +35,8 @@
 
 #### 状态
 
-- 默认边框为 `--border-color-200`
-- `:hover` 与 `:focus-within` 时边框变为品牌色
+- 默认浅色填充底、无可见边框
+- `:hover` 时底色加深，`:focus-within` 时显示品牌色边线
 - 图标颜色 `--color-gray-400`，占位文案同色
 
 #### 说明

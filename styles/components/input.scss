@@ -1,12 +1,35 @@
 @use "../base/mixins" as *;
-@mixin input-size-md {
-    input,.vg-input-value{
-        height: 2rem;
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
-        border-radius: $border-radius-md;
+
+// 表单控件尺寸：input / .vg-input-value / select 共用同一套阶梯。
+// 尺寸类既作用在后代控件上，也作用在自身带类的 input / select 上。
+@mixin input-size($height, $padding-x, $fontSize, $radius) {
+    input:not([type="range"], [type="checkbox"], [type="radio"], [type="file"]),
+    .vg-input-value,
+    select,
+    &:is(input, select) {
+        height: $height;
+        font-size: $fontSize;
+        border-radius: $radius;
+    }
+    input:not([type="range"], [type="checkbox"], [type="radio"], [type="file"]),
+    .vg-input-value,
+    &:is(input) {
+        padding-left: $padding-x;
+        padding-right: $padding-x;
+    }
+    select,
+    &:is(select) {
+        padding-left: $padding-x;
+        padding-right: 1.75rem;
     }
 }
+
+@mixin input-size-xs { @include input-size(1.5rem, 0.5rem, $font-size-12, $border-radius-sm); }
+@mixin input-size-sm { @include input-size(1.75rem, 0.625rem, $font-size-13, $border-radius-md); }
+@mixin input-size-md { @include input-size(2rem, 0.75rem, $font-size-14, $border-radius-md); }
+@mixin input-size-lg { @include input-size(2.25rem, 0.875rem, $font-size-14, $border-radius-lg); }
+@mixin input-size-xl { @include input-size(2.5rem, 1rem, $font-size-16, $border-radius-lg); }
+
 //普通输入框
 .vg-input{
     --input-select-border-color: #{$brand};
@@ -14,35 +37,30 @@
     align-items: center;
     flex-wrap: wrap;
     position: relative;
-    // height: 2.25rem;
     padding: initial;
     border: initial;
-    transition: border .15s;
-    // &:focus-within{
-    //     border-color: @brand;
-    // }
+    @include input-size-md;
+
     &.disabled >input,
     &.disabled >.vg-input-value{
         color: var(--color-gray-500) !important;
+        background-color: transparent;
         border-color: transparent;
+        cursor: not-allowed;
         &:hover{
+            background-color: transparent;
             border-color: transparent!important;
             color: var(--color-gray-500) !important;
         }
     }
-    @include input-size-md;
     // 控制错误提示
     &.errortype{
-        // margin-bottom: 1.5rem;
         >input{
             border-color: $error;
         }
-        // .error-tip{display: block;}
-        
     }
     .vg-input-value:not(input){
-        padding-left: 0.625rem;
-        padding-right: calc( 18px);
+        padding-right: 18px;
         display: flex;
         align-items: center;
        & ~ i{
@@ -54,19 +72,21 @@
         flex: 1;
         text-align: left;
         width: 100%;
-        // height: 2.25rem;
-        // padding-left: 0.5rem;
-        // padding-right: 0.5rem;
-        // padding-right: 2.25rem;
         background-color: var(--bg-gray-100);
         font-size: $font-size-14;
         line-height: $line-height-lg;
         color: var(--color-gray-900);
         font-weight: $font-weight-lg;
-        border: 1px solid var(--border-color-200);
+        // 默认不画可见边框，靠填充底色区分；透明边框只为聚焦/错误时无跳动切换
+        border: 1px solid transparent;
         box-sizing: border-box;
-        &:hover,
-        &:focus{
+        transition: border-color .15s ease, background-color .15s ease;
+        &:hover{
+            background-color: var(--bg-gray-200);
+        }
+        &:focus,
+        &:focus-visible{
+            background-color: var(--bg-gray-100);
             border-color: var(--theme-brand);
         }
         &::placeholder{
@@ -76,6 +96,27 @@
         // 控制清除按钮
         &:valid ~ i{
             @include vis-show;
+        }
+    }
+    // 原生 input 直接挂 vg-input 类时同样获得输入框外观；
+    // 不加 flex / width，避免在纵向 flex 容器里被 flex:1 拉高或撑满
+    &:is(input){
+        text-align: left;
+        background-color: var(--bg-gray-100);
+        color: var(--color-gray-900);
+        font-weight: $font-weight-lg;
+        border: 1px solid transparent;
+        box-sizing: border-box;
+        transition: border-color .15s ease, background-color .15s ease;
+        &:hover{ background-color: var(--bg-gray-200); }
+        &:focus,
+        &:focus-visible{
+            background-color: var(--bg-gray-100);
+            border-color: var(--theme-brand);
+        }
+        &::placeholder{
+            color: var(--color-gray-500);
+            font-weight: normal;
         }
     }
     >i{
@@ -106,9 +147,6 @@
     }
     .error-tip{
         display: none;
-        // position: absolute;
-        // top: 100%;
-        // left: 0;
         width: 100%;
         height: 1.5rem;
         font-size: $font-size-12;
@@ -124,39 +162,66 @@
 
 
 /********** Size大小 **********/
-.input-size-xs {
-    input,.vg-input-value{
-        height: 1.5rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
-        border-radius: $border-radius-sm;
+.input-size-xs { @include input-size-xs; }
+.input-size-sm { @include input-size-sm; }
+.input-size-md { @include input-size-md; }
+.input-size-lg { @include input-size-lg; }
+.input-size-xl { @include input-size-xl; }
+
+
+/* 原生 select：与输入框一致的无边框浅底外观，右侧自绘箭头 */
+.vg-select{
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    display: inline-block;
+    min-width: 6rem;
+    max-width: 100%;
+    height: 2rem;
+    padding: 0 1.75rem 0 0.75rem;
+    font-size: $font-size-14;
+    font-weight: $font-weight-lg;
+    line-height: 1.25;
+    color: var(--color-gray-900);
+    background-color: var(--bg-gray-100);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' stroke='%238A9090' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.625rem center;
+    background-size: 0.75rem;
+    border: 1px solid transparent;
+    border-radius: $border-radius-md;
+    box-sizing: border-box;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: border-color .15s ease, background-color .15s ease;
+    &:hover{
+        background-color: var(--bg-gray-200);
     }
-}
-.input-size-sm {
-    input,.vg-input-value{
-        height: 1.75rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
-        border-radius: $border-radius-sm;
+    &:focus,
+    &:focus-visible{
+        background-color: var(--bg-gray-100);
+        border-color: var(--theme-brand);
     }
-}
-.input-size-md {
-    @include input-size-md;
-}
-.input-size-lg{
-    input,.vg-input-value{
-        height: 2.25rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
-        border-radius: $border-radius-lg;
+    &:disabled{
+        color: var(--color-gray-400);
+        background-color: transparent;
+        cursor: not-allowed;
+        opacity: .7;
     }
-}
-.input-size-xl {
-    input,.vg-input-value{
-        height: 2.5rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
-        border-radius: $border-radius-lg;
+    option{
+        color: var(--color-gray-900);
+        background-color: var(--bg-white);
+    }
+    &[multiple]{
+        height: auto;
+        min-height: 2rem;
+        padding: 0.25rem 0.5rem;
+        background-image: none;
+        overflow-y: auto;
+        option{
+            padding: 0.25rem 0.375rem;
+            border-radius: $border-radius-sm;
+        }
     }
 }
 

@@ -77,6 +77,7 @@ localStorage.setItem("theme", isDark ? "dark" : "light");
 
 对应的说明页：
 
+- 模板结构总览：`/themes/structure`（当前 doc-* / tpl-app* 骨架与渲染链路）
 - `Doc 文档框架`：`/themes/doc`
 - `HeaderDoc 页头`：`/themes/headerDoc`
 - `AsideDoc 菜单`：`/themes/asideDoc`
@@ -119,8 +120,11 @@ localStorage.setItem("theme", isDark ? "dark" : "light");
 
 ## 8. 相关文档
 
-- 页面模板总览：`/themes/templates`
-- Markdown 渲染：`/themes/markdown`（标题、列表、表格、代码块与引用）
+- 模板结构总览：`/themes/structure`
+- 页面模板结构与预览：`/themes/templates`
+- Chat 页面结构：`/themes/chat`
+- Markdown 模块规范：`/themes/markdown-guide`
+- Markdown 渲染示例：`/themes/markdown`（总览；基础排版 / 列表与表格 / 代码与高亮 / 图片与媒体 / 提示块与折叠）
 - 颜色与色阶：`/ele/color`
 - 字号与排版：`/ele/typography`
 - 样式架构：`docs/dev/scss-architecture.md`

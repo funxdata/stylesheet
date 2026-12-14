@@ -7,13 +7,17 @@
     padding: 0 0.5rem;
     font-size: $font-size-14;
     color: var(--color-gray-800);
-    border: 1px solid var(--border-color-200);
+    // 默认不画边框，用浅色填充底区分；聚焦时再出现品牌色边线
+    background-color: var(--bg-gray-100);
+    border: 1px solid transparent;
     border-radius:$border-radius;
     vertical-align: middle;
-    // box-sizing: content-box;
-    transition:border-color .15s ;
-    &:hover,
+    transition: border-color .15s ease, background-color .15s ease;
+    &:hover{
+        background-color: var(--bg-gray-200);
+    }
     &:focus-within{
+        background-color: var(--bg-gray-100);
         border-color: $brand;
     }
     >input{

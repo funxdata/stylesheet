@@ -15,20 +15,21 @@
   color: var(--color-gray-900);
   background-color: var(--bg-white);
   border: 1px solid var(--border-color-100);
-  border-radius: 1rem;
+  border-radius: 0.75rem;
 }
 
 /* ---------- 会话列表 ---------- */
 
 .tpl-chat-thread-list {
   display: flex;
-  flex: 0 0 16rem;
+  flex: 0 0 15rem;
   flex-direction: column;
   gap: 0.75rem;
   min-width: 0;
   padding: 1rem 0.75rem;
   overflow-y: auto;
-  background-color: var(--bg-gray-100);
+  // 与页面模板侧栏（tpl-app-aside）一致：白底 + 右侧分隔线
+  background-color: var(--bg-white);
   border: 0;
   border-right: 1px solid var(--border-color-100);
   scrollbar-width: thin;
@@ -38,10 +39,8 @@
     color: var(--color-gray-500);
 
     .font-medium {
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
       font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
     }
   }
 
@@ -51,21 +50,32 @@
 
   input {
     width: 100%;
-    height: 2.25rem;
-    padding: 0 0.75rem;
-    font-size: 0.8125rem;
-    color: var(--color-gray-800);
-    background-color: var(--bg-white);
-    border: 1px solid var(--border-color-200);
-    border-radius: 0.5rem;
-    outline: none;
 
-    &::placeholder {
-      color: var(--color-gray-400);
-    }
+    // 外观由 .vg-input 体系提供（模板输出 vg-input input-size-sm）；
+    // 未挂 vg-input 的裸 input 走以下兜底
+    &:not(.vg-input) {
+      height: 1.75rem;
+      padding: 0 0.625rem;
+      font-size: 0.8125rem;
+      color: var(--color-gray-900);
+      background-color: var(--bg-gray-100);
+      border: 1px solid transparent;
+      border-radius: 0.375rem;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
 
-    &:focus {
-      border-color: var(--theme-brand);
+      &::placeholder {
+        color: var(--color-gray-500);
+      }
+
+      &:hover {
+        background-color: var(--bg-gray-200);
+      }
+
+      &:focus {
+        background-color: var(--bg-gray-100);
+        border-color: var(--theme-brand);
+      }
     }
   }
 
@@ -77,36 +87,43 @@
 }
 
 .tpl-chat-thread-item {
-  min-height: 2.5rem;
+  min-height: 2.25rem;
   padding: 0.5rem 0.625rem;
-  color: var(--color-gray-700);
+  color: var(--color-gray-600);
+  font-size: 0.875rem;
+  line-height: 1.4;
   cursor: pointer;
   border: 0;
   border-radius: 0.5rem;
-  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+  transition: background-color 0.15s, color 0.15s;
 
   .text-sm {
-    font-size: 0.8125rem;
-    font-weight: 500;
+    font-size: 0.875rem;
+    font-weight: 400;
   }
 
   .font-size-12 {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     color: var(--color-gray-400);
   }
 
   &:hover {
     color: var(--color-gray-900);
-    background-color: color-mix(in srgb, var(--bg-white) 65%, transparent);
+    background-color: var(--bg-gray-100);
   }
 
+  // 与页面模板侧栏选中态一致：品牌浅底 + 品牌色文字
   &.is-active {
-    color: var(--color-gray-900);
-    background-color: var(--bg-white);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    color: var(--theme-brand);
+    background-color: color-mix(in srgb, var(--theme-brand) 10%, transparent);
+
+    .text-sm {
+      font-weight: 500;
+    }
 
     .font-size-12 {
-      color: var(--color-gray-400);
+      color: inherit;
+      opacity: 0.7;
     }
   }
 }
@@ -129,23 +146,11 @@
 
   .font-size-12 {
     font-size: 0.75rem;
-    color: var(--color-gray-400);
+    color: var(--color-gray-500);
   }
 
-  .vg-dropdowns-title > .vg-btn {
-    height: 2rem;
-    padding: 0 0.75rem;
-    font-size: 0.8125rem;
-    color: var(--color-gray-600);
-    background-color: transparent;
-    border: 1px solid var(--border-color-200);
-    border-radius: 999px;
-
-    &:hover {
-      color: var(--color-gray-900);
-      background-color: var(--bg-gray-100);
-    }
-  }
+  // 模型下拉按钮沿用全局 .vg-dropdowns-title + .vg-btn.btn-size-sm 样式，
+  // 不再单独做成胶囊，保持与页面模板按钮一致
 }
 
 /* ---------- 消息区 ---------- */
@@ -170,7 +175,7 @@
     height: 2.5rem;
     color: var(--theme-brand);
     background-color: color-mix(in srgb, var(--theme-brand) 10%, transparent);
-    border-radius: 0.75rem;
+    border-radius: 0.625rem;
   }
 
   .font-medium {
@@ -226,7 +231,7 @@
       color: var(--color-gray-900);
       background-color: var(--bg-gray-100);
       border: 0;
-      border-radius: 1rem;
+      border-radius: 0.75rem;
     }
   }
 
@@ -250,7 +255,7 @@
 
 .tpl-chat-bubble {
   overflow-wrap: anywhere;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   line-height: 1.7;
 
   p + p {
@@ -269,14 +274,14 @@
     color: var(--color-gray-800);
     background-color: var(--bg-gray-100);
     border: 1px solid var(--border-color-100);
-    border-radius: 0.625rem;
+    border-radius: 0.5rem;
   }
 
   img {
     display: block;
     max-width: 100%;
     height: auto;
-    border-radius: 0.75rem;
+    border-radius: 0.625rem;
   }
 }
 
@@ -285,7 +290,7 @@
   height: auto;
 }
 
-/* 消息操作栏：低存在感，悬停才强调 */
+/* 消息操作栏：低存在感，悬停才强调；按钮沿用 vg-btn.btn-icons.btn-size-sm */
 .tpl-chat-action-bar {
   gap: 0.125rem;
   margin-top: 0.25rem;
@@ -293,22 +298,8 @@
   opacity: 0.8;
   transition: opacity 0.15s;
 
-  .vg-btn {
-    width: 1.75rem;
-    height: 1.75rem;
-    min-width: 1.75rem;
-    color: var(--color-gray-500);
-    background-color: transparent;
-    border: 0;
-    border-radius: 0.5rem;
-
-    &:hover {
-      color: var(--color-gray-800);
-      background-color: var(--bg-gray-100);
-    }
-  }
-
-  &:hover {
+  &:hover,
+  &:focus-within {
     opacity: 1;
   }
 }
@@ -317,20 +308,6 @@
   gap: 0.25rem;
   font-size: 0.6875rem;
   color: var(--color-gray-400);
-
-  .vg-btn {
-    width: 1.5rem;
-    height: 1.5rem;
-    min-width: 1.5rem;
-    color: var(--color-gray-400);
-    background-color: transparent;
-    border: 0;
-    border-radius: 0.375rem;
-
-    &:hover {
-      background-color: var(--bg-gray-100);
-    }
-  }
 }
 
 /* ---------- 附件与结构化内容 ---------- */
@@ -344,7 +321,7 @@
   color: var(--color-gray-800);
   background-color: var(--bg-white);
   border: 1px solid var(--border-color-100);
-  border-radius: 0.75rem;
+  border-radius: 0.625rem;
 }
 
 .tpl-chat-attachment {
@@ -496,12 +473,18 @@
     line-height: 1.6;
     color: var(--color-gray-900);
     resize: vertical;
-    background-color: var(--bg-white);
-    border: 1px solid var(--border-color-200);
-    border-radius: 0.5rem;
+    background-color: var(--bg-gray-100);
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
     outline: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+      background-color: var(--bg-gray-200);
+    }
 
     &:focus {
+      background-color: var(--bg-gray-100);
       border-color: var(--theme-brand);
     }
   }
@@ -511,22 +494,25 @@
 
 .tpl-chat-composer {
   flex: 0 0 auto;
-  padding: 0.75rem 1.25rem 1.25rem;
+  padding: 0.75rem 1.5rem 1.5rem;
   background-color: var(--bg-white);
   border: 0;
 
+  // 输入区容器与页面模板卡片（tpl-card）同规格：白底 + 1px 细边 + 0.625rem 圆角
   > div {
     gap: 0.5rem;
-    padding: 0.75rem 0.875rem 0.625rem;
+    padding: 0.75rem 0.875rem;
     background-color: var(--bg-white);
-    border: 1px solid var(--border-color-200);
-    border-radius: 1rem;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(0, 0, 0, 0.04);
-    transition: border-color 0.15s, box-shadow 0.15s;
+    border: 1px solid var(--border-color-100);
+    border-radius: 0.625rem;
+    transition: border-color 0.15s ease;
+
+    &:hover {
+      border-color: var(--border-color-200);
+    }
 
     &:focus-within {
       border-color: var(--theme-brand);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-brand) 12%, transparent);
     }
   }
 
@@ -535,7 +521,7 @@
     min-height: 3rem;
     max-height: 10rem;
     padding: 0 0.25rem;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     line-height: 1.6;
     color: var(--color-gray-900);
     resize: vertical;
@@ -548,50 +534,8 @@
     }
   }
 
-  .vg-dropdowns-title > .vg-btn {
-    height: 2rem;
-    padding: 0 0.5rem;
-    font-size: 0.75rem;
-    color: var(--color-gray-500);
-    background-color: transparent;
-    border: 0;
-    border-radius: 0.5rem;
-
-    &:hover {
-      color: var(--color-gray-800);
-      background-color: var(--bg-gray-100);
-    }
-  }
-
-  button[data-chat-action="attach"],
-  button[data-chat-action="voice"] {
-    width: 2rem;
-    height: 2rem;
-    min-width: 2rem;
-    color: var(--color-gray-500);
-    background-color: transparent;
-    border: 0;
-    border-radius: 50%;
-
-    &:hover {
-      color: var(--color-gray-900);
-      background-color: var(--bg-gray-100);
-    }
-  }
-
-  button[data-chat-action="send"],
-  button[data-chat-action="stop"] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: auto;
-    min-width: 3.5rem;
-    height: 2rem;
-    padding: 0 0.875rem;
-    font-size: 0.75rem;
-    border-radius: 0.5rem;
-  }
-
+  // 附件 / 模型 / 语音 / 发送按钮沿用 vg-btn 与 btn-size-sm 原生样式，
+  // 与页面模板按钮保持同一高度、圆角与配色
   .tpl-chat-attachment {
     padding: 0.375rem 0.5rem;
   }
@@ -606,22 +550,7 @@
   justify-content: center;
   margin-top: 0.75rem;
 
-  .vg-btn {
-    height: auto;
-    min-height: 2rem;
-    padding: 0.375rem 0.875rem;
-    font-size: 0.75rem;
-    color: var(--color-gray-600);
-    background-color: var(--bg-white);
-    border: 1px solid var(--border-color-200);
-    border-radius: 999px;
-
-    &:hover {
-      color: var(--theme-brand);
-      border-color: var(--theme-brand);
-      background-color: color-mix(in srgb, var(--theme-brand) 6%, transparent);
-    }
-  }
+  // 按钮使用模板自带的 vg-btn btn-size-sm 样式，不再单独做胶囊
 }
 
 /*
@@ -634,7 +563,7 @@
   flex-direction: column;
   height: 100%;
   min-height: 0;
-  background: var(--bg-gray-50);
+  background: var(--bg-white);
 }
 
 .tpl-thread-scroll {
@@ -672,16 +601,16 @@
 .tpl-thread-bubble {
   padding: 0.625rem 0.875rem;
   color: var(--color-gray-800);
-  background: var(--bg-white);
-  border: 1px solid var(--border-color-100);
-  border-radius: 0.75rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0.625rem;
   font-size: 0.875rem;
   line-height: 1.6;
 }
 
 .tpl-thread-message.is-user .tpl-thread-bubble {
-  color: var(--color-white);
-  background: var(--theme-brand);
+  color: var(--color-gray-900);
+  background: var(--bg-gray-100);
   border-color: transparent;
 }
 
@@ -705,8 +634,17 @@
   margin: 0 auto;
   padding: 0.625rem 0.75rem;
   background: var(--bg-white);
-  border: 1px solid var(--border-color-200);
-  border-radius: 0.75rem;
+  border: 1px solid var(--border-color-100);
+  border-radius: 0.625rem;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--border-color-200);
+  }
+
+  &:focus-within {
+    border-color: var(--theme-brand);
+  }
 }
 
 .tpl-thread-composer-input {
@@ -768,13 +706,31 @@
   min-width: 120px;
   padding: 0.25rem 0;
   background: var(--bg-white);
-  border: 1px solid var(--border-color-100);
-  border-radius: 0.375rem;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border: 0;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 1px var(--border-color-100), 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
 }
 
 .chat-thread-more {
   inset-inline-end: 0.25rem;
   top: 50%;
   transform: translateY(-50%);
+}
+
+@media (max-width: 768px) {
+  .tpl-chat-thread-list {
+    flex-basis: 12rem;
+  }
+
+  .tpl-chat-thread-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .tpl-chat-thread > section > div.flex.flex-col.flex-1 {
+    padding: 1rem 1rem 0.75rem;
+  }
+
+  .tpl-chat-composer {
+    padding: 0.75rem 1rem 1rem;
+  }
 }

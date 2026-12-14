@@ -98,12 +98,12 @@
                 }
                 .bars-content{
                     overflow: hidden;
-                    background: $white;
+                    background: var(--bg-white);
                     width: 3.3125rem;
                     word-break: break-all;
-                    // box-shadow: @box-shadow-xs;
                     border-radius: $border-radius-lg;
-                    border: 1px solid $border-color-100;
+                    border: 0;
+                    box-shadow: 0 0.25rem 0.75rem rgba($black, 8%);
                     &::after{
                         position: absolute;
 

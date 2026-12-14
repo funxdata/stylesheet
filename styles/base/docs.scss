@@ -365,21 +365,42 @@ body:has(.tpl-preview) .doc-shell {
   margin-bottom: 0.75rem;
 }
 
-/* Chat 页面预览：固定画布尺寸，内部由 tpl-chat-thread 撑满 */
+/* Chat 页面预览：与页面模板预览一致，画布铺满、直角细边 */
 .theme-chat-stage {
-  width: min(1100px, 100%);
+  width: 100%;
   height: 100%;
   min-height: 32rem;
-  margin: 0 auto;
+  margin: 0;
 }
-.theme-chat-select {
-  max-width: 14rem;
-  padding: 0.2rem 0.4rem;
-  font-size: 0.75rem;
-  color: var(--color-gray-800);
-  background: var(--bg-white);
-  border: 1px solid var(--border-color-200);
-  border-radius: 0.375rem;
+.theme-chat-stage > .tpl-chat-thread {
+  height: 100%;
+  border-radius: 0;
+}
+/* 预览页场景切换下拉：复用 vg-dropdowns 结构，收紧为工具栏尺寸 */
+.theme-preview-select {
+  .vg-dropdowns-title > .vg-btn {
+    gap: 0.25rem;
+
+    .vg-icon {
+      font-size: 0.875rem;
+      color: var(--color-gray-500);
+    }
+  }
+
+  .vg-dropdowns-content {
+    top: calc(100% + 0.375rem);
+    width: max-content;
+    min-width: 100%;
+    padding: 0.25rem;
+    border-radius: 0.5rem;
+  }
+
+  .vg-dropdowns-li {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.8125rem;
+    border-radius: 0.375rem;
+    white-space: nowrap;
+  }
 }
 
 /* 下拉菜单预览：给展开的菜单留出空间 */

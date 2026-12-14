@@ -18,47 +18,49 @@
     }
     &-pages{
         display: flex;
+        align-items: center;
+        gap: 0.25rem;
         user-select: none;
         .vg-paginations-btn{
             display: flex;
             align-items: center;
             justify-content: center;
             width: 1.75rem;
-            height: 1.75rem;    
+            height: 1.75rem;
             font-size: $font-size-16;
-            color: $gray-600;
-            border: 1px solid $border-color-200;
+            color: var(--color-gray-600);
+            background-color: transparent;
+            border: 0;
             border-radius: $border-radius-sm;
             cursor: pointer;
-            transition: color .15s,background-color .15s;
+            transition: color .15s ease, background-color .15s ease;
             &.disabled{
-                color: $gray-400;
+                color: var(--color-gray-400);
                 cursor: no-drop;
             }
             &:not(.disabled):hover{
-                background-color: $gray-100;
-                color: $gray-800;
+                background-color: var(--bg-gray-100);
+                color: var(--color-gray-900);
             }
-            &:first-of-type{
-                border-top-right-radius: 0;
-                border-bottom-right-radius: 0;
-            }
-            &:last-of-type{
-                border-top-left-radius: 0;
-                border-bottom-left-radius: 0;
-            }
-
         }
         input{
             min-width: 0;
             width: 3rem;
+            height: 1.75rem;
             padding: 0 0.25rem;
             text-align: center;
-            font-size: $font-size-14;
-            color: $gray-800;
-            border: 1px solid $border-color-200;
-            border-left:0;
-            border-right: 0;
+            font-size: $font-size-13;
+            color: var(--color-gray-900);
+            background-color: var(--bg-gray-100);
+            border: 0;
+            border-radius: $border-radius-sm;
+            outline: none;
+            transition: background-color .15s ease, box-shadow .15s ease;
+            &:hover{ background-color: var(--bg-gray-200); }
+            &:focus{
+                background-color: var(--bg-gray-100);
+                box-shadow: 0 0 0 1px var(--theme-brand);
+            }
             &::-webkit-inner-spin-button {
                 -webkit-appearance: none !important;
             }

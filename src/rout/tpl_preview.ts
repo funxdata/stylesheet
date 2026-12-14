@@ -33,8 +33,10 @@ import {
   tpl_tabs,
 } from "@funxdata/template/uicomps";
 import {
+  bindScenarioSelect,
   bindStaticLinks,
   bindThemeSwitch,
+  scenarioSelect,
   themeModeButtons,
 } from "./theme_preview.ts";
 
@@ -423,23 +425,12 @@ const shell = (scenario: Scenario): string => `
     <a class="theme-preview-back" href="/themes/templates">← 页面模板</a>
     <strong class="theme-preview-title">${scenario.title}</strong>
     <span class="theme-preview-desc">${scenario.desc}</span>
-    <select class="theme-chat-select" data-tpl-scenario>
-      ${SCENARIOS.map((item) =>
-        `<option value="${item.key}"${item.key === scenario.key ? " selected" : ""}>${item.title}</option>`
-      ).join("")}
-    </select>
+    ${scenarioSelect(SCENARIOS, scenario.key)}
     ${themeModeButtons()}
   </div>
   <div class="tpl-preview-stage" id="tpl-preview-stage"></div>
 </div>
 `;
-
-const bindScenarioSelect = (): void => {
-  const select = document.querySelector<HTMLSelectElement>("[data-tpl-scenario]");
-  select?.addEventListener("change", () => {
-    if (select.value) location.href = `/themes/tpl-${select.value}`;
-  });
-};
 
 export const renderTplPreview = async (
   container: HTMLElement,
@@ -449,7 +440,9 @@ export const renderTplPreview = async (
   document.title = `${scenario.title} · 页面模板预览`;
   container.innerHTML = shell(scenario);
   bindThemeSwitch();
-  bindScenarioSelect();
+  bindScenarioSelect(container, (key) => {
+    location.href = `/themes/tpl-${key}`;
+  });
 
   const stage = document.getElementById("tpl-preview-stage");
   if (!stage) return;

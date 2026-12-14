@@ -75,3 +75,107 @@ export const bindStaticLinks = (root: HTMLElement): void => {
     }, true);
   });
 };
+
+export interface ScenarioOption {
+  key: string;
+  title: string;
+}
+
+/** 场景切换下拉：用 `vg-dropdowns-modules` 替代原生 select，统一明暗主题外观。 */
+export const scenarioSelect = (
+  options: ScenarioOption[],
+  current: string,
+): string => {
+  const active = options.find((item) => item.key === current) ?? options[0];
+  return `
+    <div class="theme-preview-select vg-dropdowns-modules" data-scenario-select>
+      <div class="vg-dropdowns-title">
+        <button class="vg-btn btn-size-sm" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="names">${active.title}</span>
+          <i class="vg-icon icon-down" aria-hidden="true"></i>
+        </button>
+      </div>
+      <ul class="vg-dropdowns-content hide" role="listbox">
+        ${
+    options.map((item) =>
+      `<li class="vg-dropdowns-li${
+        item.key === active.key ? " select" : ""
+      }" role="option" data-scenario-value="${item.key}" aria-selected="${
+        item.key === active.key
+      }"><span>${item.title}</span></li>`
+    ).join("")
+  }
+      </ul>
+    </div>`;
+};
+
+let scenarioDismissBound = false;
+
+const closeScenarioSelects = (except?: HTMLElement): void => {
+  for (
+    const select of document.querySelectorAll<HTMLElement>(
+      "[data-scenario-select]",
+    )
+  ) {
+    if (except && select === except) continue;
+    select.querySelector(".vg-dropdowns-content")?.classList.add("hide");
+    select.querySelector(".vg-dropdowns-title > button")?.setAttribute(
+      "aria-expanded",
+      "false",
+    );
+  }
+};
+
+const bindScenarioDismiss = (): void => {
+  if (scenarioDismissBound) return;
+  scenarioDismissBound = true;
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as Node | null;
+    for (
+      const select of document.querySelectorAll<HTMLElement>(
+        "[data-scenario-select]",
+      )
+    ) {
+      if (target && select.contains(target)) continue;
+      closeScenarioSelects(select);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeScenarioSelects();
+  });
+};
+
+/** 绑定场景切换下拉：点击展开、点击选项跳转、点外部或按 Esc 收起。 */
+export const bindScenarioSelect = (
+  root: ParentNode,
+  navigate: (key: string) => void,
+): void => {
+  bindScenarioDismiss();
+  const select = root.querySelector<HTMLElement>("[data-scenario-select]");
+  if (!select) return;
+
+  const trigger = select.querySelector<HTMLButtonElement>(
+    ".vg-dropdowns-title > button",
+  );
+  const panel = select.querySelector<HTMLElement>(".vg-dropdowns-content");
+  if (!trigger || !panel) return;
+
+  trigger.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const hidden = panel.classList.toggle("hide");
+    trigger.setAttribute("aria-expanded", String(!hidden));
+  });
+
+  panel.addEventListener("click", (event) => {
+    const item = (event.target as HTMLElement).closest<HTMLElement>(
+      "[data-scenario-value]",
+    );
+    const value = item?.dataset.scenarioValue;
+    if (!value) return;
+    panel.classList.add("hide");
+    trigger.setAttribute("aria-expanded", "false");
+    navigate(value);
+  });
+};

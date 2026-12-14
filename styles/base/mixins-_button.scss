@@ -1,17 +1,21 @@
 @use "./mixins-__variable" as *;
+
 // Button size
-@mixin btn-size($height,$padding-x,$padding-y,$fontSize,$border-radius,$width:initial,$value:0.25rem,){
+// 固定高度 + 水平内边距，垂直方向交由 inline-flex 居中，避免不同字号下上下留白不匀；
+// 图标与文字间距统一由 gap 控制。
+@mixin btn-size($height,$padding-y,$padding-x,$fontSize,$border-radius,$width:initial,$gap:0.375rem,){
     width:$width;
     height: $height;
-    padding: $padding-x $padding-y;
+    padding: $padding-y $padding-x;
     font-size: $fontSize;
     border-radius: $border-radius;
+    gap: $gap;
 
     // 图标 + 文字
     &:not(.btn-icons) > [class~="vg-icon"]{
-        font-size: calc($fontSize + 0.25rem);
-        &.p-left{margin-inline-end: $value;}
-        &.p-right{margin-inline-start: $value;}
+        font-size: 1.15em;
+        // 兼容旧的 p-left / p-right 写法：不再叠加 margin，统一交给 gap
+        margin-inline: 0;
     }
 }
 
@@ -25,29 +29,35 @@
     background-color: $color $imp;
     color: $text $imp;
     border-color: $color $imp;
-    &:not(.border){box-shadow: 0 0.125rem 0 rgba($color, .12) $imp;}
+    &:not(.border){box-shadow: none $imp;}
     // hover 只做轻微加深，避免按钮在浅色/暗色主题下失去对比
-    &:not(.btn-text,.btn-link):hover{
-        background-color: darken($color, 3%) $imp;
-        color: $text $imp;
-        border-color: darken($color, 3%) $imp;
-    }
-    &:not(.btn-text,.btn-link):active{
-        background-color: darken($color, 7%) $imp;
-        color: $text $imp;
-        border-color: darken($color, 7%) $imp;
+    &:not(.btn-text,.btn-link):where(:not(:disabled,.btn-disabled,[aria-disabled="true"])){
+        &:hover{
+            background-color: darken($color, 5%) $imp;
+            color: $text $imp;
+            border-color: darken($color, 5%) $imp;
+        }
+        &:active{
+            background-color: darken($color, 9%) $imp;
+            color: $text $imp;
+            border-color: darken($color, 9%) $imp;
+        }
     }
 
     &:not(.btn-text,.btn-link).border{
         background-color: transparent $imp;
         color: $color $imp;
-        &:hover{
-            background-color: transparent $imp;
-            color: darken($color, 4%) $imp;
-        }
-        &:active{
-            background-color: transparent $imp;
-            color: darken($color, 8%) $imp;
+        &:where(:not(:disabled,.btn-disabled,[aria-disabled="true"])){
+            &:hover{
+                background-color: rgba($color, .08) $imp;
+                color: darken($color, 4%) $imp;
+                border-color: darken($color, 4%) $imp;
+            }
+            &:active{
+                background-color: rgba($color, .14) $imp;
+                color: darken($color, 8%) $imp;
+                border-color: darken($color, 8%) $imp;
+            }
         }
     }
 }
