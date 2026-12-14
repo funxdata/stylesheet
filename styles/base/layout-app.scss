@@ -22,18 +22,40 @@
 body:has(> #asides){
     display: flex;
     flex-direction: row;
+    background-color: var(--bg-white);
 
     > #asides{
         // 宽度由内容决定（旧 .vg-asides 固定宽度、新 tpl-aside 自适应），
         // 不参与伸缩；高度由 flex 默认的 stretch 撑满
         flex: 0 0 auto;
         width: auto;
+        min-width: 0;
+    }
+
+    // 桌面壳内置首页给 #asides 带了旧 .vg-asides 类：
+    // 它自带一条 border-right 和固定宽度，会和内部 .tpl-app-aside 的右边框叠成 2px 粗线。
+    // 由 .tpl-app-aside 提供唯一一条右侧分隔线。
+    > #asides.vg-asides:has(> .tpl-app-aside){
+        width: auto;
+        min-width: 0;
+        height: auto;
+        background: transparent;
+        border-right: 0;
     }
 
     > #app{
         // 吃掉侧栏之外的剩余宽度；min-width:0 让内容在窄屏下可收缩而不撑破布局
         flex: 1;
         min-width: 0;
+        padding: 1.5rem;
+        overflow-y: auto;
+        background-color: var(--bg-white);
+    }
+}
+
+@media (max-width: 768px){
+    body:has(> #asides) > #app{
+        padding: 1rem;
     }
 }
 

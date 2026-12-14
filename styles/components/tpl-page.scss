@@ -60,10 +60,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 0.75rem;
-  background: var(--bg-white);
-  border: 1px solid var(--border-color-100);
-  border-radius: 0.625rem;
+  /* 页面模块不再各自套边框，避免整页都是线、与侧栏/卡片边框叠加 */
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 
 .tpl-toolbar-right {
@@ -155,10 +156,10 @@
   flex-direction: column;
   gap: 0.625rem;
   min-width: 0;
-  padding: 0.875rem;
-  background: var(--bg-white);
-  border: 1px solid var(--border-color-100);
-  border-radius: 0.625rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 
 .tpl-page-section-header {

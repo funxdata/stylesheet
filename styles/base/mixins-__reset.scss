@@ -23,6 +23,9 @@ body {
   overflow   : hidden;
   height: -webkit-fill-available; //iphone Safari 状态栏遮挡问题
   font-family: $font-family;
+  // 页面画布跟随主题：避免透明画布在 WebView/桌面壳里透出灰色，
+  // 导致圆角容器（如 chat 主区域、卡片）四角露出灰底。
+  background-color: var(--bg-white);
 }
 
 ul,

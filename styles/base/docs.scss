@@ -253,9 +253,9 @@ body:has(.tpl-preview) .doc-shell {
   > .tpl-app {
     min-height: calc(100vh - 2rem);
     overflow: hidden;
+    background: var(--bg-white);
     border: 1px solid var(--border-color-100);
-    border-radius: 0.75rem;
-    background: var(--bg-gray-50);
+    border-radius: 0;
   }
 
   /* 预览内不用 sticky 侧栏，避免与滚动容器叠加 */
