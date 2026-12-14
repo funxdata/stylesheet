@@ -72,6 +72,25 @@
     }
 }
 
+/* 无 href 的 tab 项：按钮复用链接的文字样式 */
+.vg-tabs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &:disabled {
+        color: var(--color-gray-400);
+        cursor: not-allowed;
+    }
+}
+
 .vg-tabs-design{
     &-item{
         position: relative;

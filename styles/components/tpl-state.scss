@@ -1,0 +1,144 @@
+/**
+ * Name: tpl-state
+ * Type: 通用状态与行内提示
+ *
+ * 对应 `@funxdata/template` 的 `comps/feedback/state/tpl.ts`：
+ * - `tpl_page_loading` → `.tpl-state.tpl-state-loading`
+ * - `tpl_page_error` → `.tpl-state.tpl-state-error`
+ * - `tpl_alert` → `.tpl-alert.tpl-alert-{error,warn,info,success}`
+ */
+
+/* 页面级状态：与 `.tpl-empty` 共用尺寸与间距 */
+.tpl-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.tpl-state-loading {
+  color: var(--color-gray-500);
+}
+
+.tpl-state-error {
+  color: var(--color-gray-700);
+}
+
+.tpl-state-spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid color-mix(in srgb, var(--theme-brand) 20%, transparent);
+  border-top-color: var(--theme-brand);
+  border-radius: 50%;
+  animation: tpl-state-spin 0.8s linear infinite;
+}
+
+.tpl-state-icon {
+  color: var(--color-gray-400);
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.tpl-state-title {
+  margin: 0;
+  color: var(--color-gray-700);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.tpl-state-desc {
+  margin: 0;
+  color: var(--color-gray-500);
+  font-size: 0.75rem;
+}
+
+.tpl-state-error .tpl-state-icon {
+  color: var(--theme-error);
+}
+
+@keyframes tpl-state-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 行内提示 */
+.tpl-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  color: var(--color-gray-700);
+  background: var(--bg-gray-50);
+  border: 1px solid var(--border-color-100);
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.tpl-alert-icon {
+  flex: 0 0 auto;
+  margin-top: 0.125rem;
+  color: var(--color-gray-500);
+}
+
+.tpl-alert-body {
+  min-width: 0;
+}
+
+.tpl-alert-title {
+  margin: 0 0 0.125rem;
+  font-weight: 500;
+}
+
+.tpl-alert-desc {
+  margin: 0;
+  color: var(--color-gray-500);
+}
+
+.tpl-alert-error {
+  color: var(--theme-error);
+  background: color-mix(in srgb, var(--theme-error) 8%, var(--bg-white));
+  border-color: color-mix(in srgb, var(--theme-error) 30%, var(--border-color-100));
+
+  .tpl-alert-icon,
+  .tpl-alert-desc {
+    color: var(--theme-error);
+  }
+}
+
+.tpl-alert-warn {
+  color: var(--theme-warn);
+  background: color-mix(in srgb, var(--theme-warn) 10%, var(--bg-white));
+  border-color: color-mix(in srgb, var(--theme-warn) 30%, var(--border-color-100));
+
+  .tpl-alert-icon,
+  .tpl-alert-desc {
+    color: var(--theme-warn);
+  }
+}
+
+.tpl-alert-info {
+  color: var(--theme-info);
+  background: color-mix(in srgb, var(--theme-info) 8%, var(--bg-white));
+  border-color: color-mix(in srgb, var(--theme-info) 30%, var(--border-color-100));
+
+  .tpl-alert-icon,
+  .tpl-alert-desc {
+    color: var(--theme-info);
+  }
+}
+
+.tpl-alert-success {
+  color: var(--theme-brand);
+  background: color-mix(in srgb, var(--theme-brand) 8%, var(--bg-white));
+  border-color: color-mix(in srgb, var(--theme-brand) 30%, var(--border-color-100));
+
+  .tpl-alert-icon,
+  .tpl-alert-desc {
+    color: var(--theme-brand);
+  }
+}
