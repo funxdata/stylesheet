@@ -1,29 +1,49 @@
 @use "../base/mixins" as *;
 /*
- * Name:            drawer抽屉
+ * Name:            drawer 抽屉
  *
- * Description:     drawer抽屉区内容
+ * Description:     基于原生 dialog 的侧边 / 顶部 / 底部浮层，兼容旧 vg-drawers-container 结构。
  *
- * Component:   `vg-drawers`、`vg-drawers-container`、`vg-drawers-header`、
- *              `vg-drawers-body`、`vg-drawers-footer`、`vg-drawers-module-footer`
+ * Component:       `vg-drawers`、`vg-drawers-container`、`vg-drawers-header`、
+ *                  `vg-drawers-title`、`vg-drawers-body`、`vg-drawers-footer`、
+ *                  `vg-drawers-module-footer`、`vg-drawers--start` / `--end` / `--top` /
+ *                  `--bottom` / `--fullscreen`、`vg-drawers--sm` / `--md` / `--lg`、
+ *                  `vg-drawers--sheet` / `--translucent` / `--instant` / `--dark`
  *
- * Satus:
+ * Satus: 打开 / 关闭动画（--instant 可关闭）
 */
 
 .vg-drawers {
+  --vg-drawer-width: 55%;
+  --vg-drawer-height: 30vh;
+  --vg-drawer-max-width: 960px;
+  --vg-drawer-min-width: 900px;
+  --vg-drawer-bg: var(--bg-gray-100, #{$gray-100});
+  --vg-drawer-color: var(--color-gray-900, #{$gray-900});
+  --vg-drawer-body-color: var(--color-gray-800, #{$gray-800});
+  --vg-drawer-border-color: var(--border-color-100, #{$border-color-100});
+  --vg-drawer-shadow: #{$box-shadow};
+  --vg-drawer-radius: 0px;
+  --vg-drawer-backdrop-bg: #{$black-40};
+  --vg-drawer-backdrop-blur: 0px;
+  --vg-drawer-transition-duration: 0.3s;
+  --vg-drawer-transition-timing: cubic-bezier(0.4, 0, 0.2, 1);
+
   position: relative;
   display: flex;
   flex-direction: column;
-  width: 55%;
+  width: var(--vg-drawer-width);
   height: 100%;
-  max-width: 960px;
-  min-width: 900px;
+  max-width: var(--vg-drawer-max-width);
+  min-width: var(--vg-drawer-min-width);
   margin-left: auto;
-  background: $gray-100;
-  box-shadow: $box-shadow;
+  color: var(--vg-drawer-color);
+  background: var(--vg-drawer-bg);
+  border-radius: var(--vg-drawer-radius);
+  box-shadow: var(--vg-drawer-shadow);
   z-index: 6;
 
-  // 遮罩
+  // 旧结构：遮罩 + 抽屉面板（workspace / plugins 等业务抽屉继续使用）
   &-container {
     display: flex;
     position: fixed;
@@ -31,7 +51,7 @@
     top: 0;
     width: 100vw;
     height: 100vh;
-    background: $black-40;
+    background: var(--vg-drawer-backdrop-bg);
     box-shadow: $box-shadow-lg;
     z-index: 9;
   }
@@ -43,10 +63,21 @@
     flex: 0 0 auto;
     gap: 0.5rem;
     padding: 1rem 1.25rem;
-    border-bottom: 1px solid $border-color-100;
+    border-bottom: 1px solid var(--vg-drawer-border-color);
     font-size: $font-size-16;
     font-weight: $font-weight-lg;
-    color: $gray-900;
+    color: var(--vg-drawer-color);
+  }
+
+  &-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
   }
 
   &-body {
@@ -54,6 +85,7 @@
     min-height: 0;
     overflow-y: auto;
     padding: 1.25rem;
+    color: var(--vg-drawer-body-color);
     @include scrollbar;
   }
 
@@ -65,7 +97,7 @@
     flex: 0 0 auto;
     gap: 0.5rem;
     padding: 1rem 1.25rem;
-    border-top: 1px solid $border-color-100;
+    border-top: 1px solid var(--vg-drawer-border-color);
   }
 
   &-module-footer {
@@ -79,7 +111,7 @@
     gap: 0.75rem;
     padding: 0.875rem 1rem;
     background: var(--bg-white);
-    border: 1px solid $border-color-100;
+    border: 1px solid var(--vg-drawer-border-color);
     border-radius: 0.5rem;
 
     & + & {
@@ -89,32 +121,329 @@
 
   &-module-title {
     margin: 0;
-    color: $gray-900;
+    color: var(--vg-drawer-color);
     font-size: 0.875rem;
     font-weight: 600;
     line-height: 1.4;
   }
 
-  // 位置：默认右侧，--left 改为左侧
-  &--left {
+  // 位置：默认右侧，--left / --start 改为左侧
+  &--left,
+  &--start {
     margin-left: 0;
     margin-right: auto;
   }
 
-  // 尺寸
-  &--sm {
+  // 旧结构下的位置 / 尺寸修饰
+  &-container > &--left,
+  &-container > &--start {
+    order: -1;
+    margin-right: auto;
+  }
+
+  &-container > &--end {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  &-container > &--top {
+    align-self: flex-start;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    height: var(--vg-drawer-height);
+    margin: 0;
+  }
+
+  &-container > &--bottom {
+    align-self: flex-end;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    height: var(--vg-drawer-height);
+    margin: 0;
+  }
+
+  &-container > &--fullscreen {
+    width: 100vw;
+    max-width: none;
+    min-width: 0;
+    height: 100vh;
+    margin: 0;
+  }
+
+  // 尺寸（旧结构）
+  &-container > &--sm {
     width: 32%;
     max-width: 480px;
     min-width: 360px;
   }
 
-  &--lg {
+  &-container > &--lg {
     width: 72%;
     max-width: 1200px;
     min-width: 720px;
   }
 
-  @include media-pad {
+  @include media-max-pad {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+}
+
+/* 原生 dialog 抽屉：模态 / 非模态共用，::backdrop 提供遮罩与模糊 */
+dialog.vg-drawers {
+  --vg-drawer-width: 60vw;
+  --vg-drawer-height: 30vh;
+  --vg-drawer-max-width: 60vw;
+  --vg-drawer-min-width: 0;
+  --vg-drawer-shadow: #{$box-shadow-lg};
+
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: var(--vg-drawer-width);
+  height: 100dvh;
+  max-width: var(--vg-drawer-max-width);
+  max-height: 100dvh;
+  min-width: var(--vg-drawer-min-width);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--vg-drawer-radius);
+  color: var(--vg-drawer-color);
+  background: var(--vg-drawer-bg);
+  box-shadow: var(--vg-drawer-shadow);
+  overflow: hidden;
+  z-index: 1000;
+
+  &:not([open]) {
+    display: none;
+  }
+
+  &[open] {
+    display: flex;
+  }
+
+  &::backdrop {
+    background: var(--vg-drawer-backdrop-bg);
+    backdrop-filter: blur(var(--vg-drawer-backdrop-blur));
+    -webkit-backdrop-filter: blur(var(--vg-drawer-backdrop-blur));
+    animation: vg-drawer-backdrop-in var(--vg-drawer-transition-duration)
+      var(--vg-drawer-transition-timing) both;
+  }
+
+  &[data-drawer-backdrop="false"]::backdrop {
+    display: none;
+  }
+}
+
+/* 位置 */
+dialog.vg-drawers--start {
+  inset: 0 auto 0 0;
+  height: 100dvh;
+}
+
+dialog.vg-drawers--end {
+  inset: 0 0 0 auto;
+  height: 100dvh;
+}
+
+dialog.vg-drawers--top {
+  inset: 0 0 auto 0;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  height: var(--vg-drawer-height);
+  max-height: 100dvh;
+}
+
+dialog.vg-drawers--bottom {
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  height: var(--vg-drawer-height);
+  max-height: 100dvh;
+}
+
+dialog.vg-drawers--fullscreen {
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+}
+
+/* 尺寸：左右抽屉控制宽度，顶 / 底抽屉控制高度 */
+dialog.vg-drawers.vg-drawers--sm {
+  --vg-drawer-width: 20rem;
+  --vg-drawer-height: 20vh;
+  --vg-drawer-max-width: 100vw;
+}
+
+dialog.vg-drawers.vg-drawers--md {
+  --vg-drawer-width: 25rem;
+  --vg-drawer-height: 30vh;
+  --vg-drawer-max-width: 100vw;
+}
+
+dialog.vg-drawers.vg-drawers--lg {
+  --vg-drawer-width: 45rem;
+  --vg-drawer-height: 45vh;
+  --vg-drawer-max-width: 100vw;
+}
+
+/* 底部 sheet：移动端贴底全宽，桌面端居中限宽 */
+dialog.vg-drawers--bottom.vg-drawers--sheet {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  border-radius: 1rem 1rem 0 0;
+
+  @include media-max-pad {
+    max-width: none;
+  }
+}
+
+/* 半透明毛玻璃面板 */
+.vg-drawers--translucent {
+  background: color-mix(in srgb, var(--vg-drawer-bg) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+
+/* 深色面板 */
+.vg-drawers--dark {
+  --vg-drawer-bg: #{$gray-900};
+  --vg-drawer-color: #{$white};
+  --vg-drawer-body-color: #{$gray-300};
+  --vg-drawer-border-color: rgba(255, 255, 255, 0.12);
+  --vg-drawer-shadow: 0 0 2rem rgba(0, 0, 0, 0.45);
+
+  .vg-drawers-module {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--vg-drawer-border-color);
+  }
+
+  .vg-drawers-module-title {
+    color: var(--vg-drawer-color);
+  }
+}
+
+/* 打开 / 关闭动画 */
+@keyframes vg-drawer-slide-in-end {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes vg-drawer-slide-in-start {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes vg-drawer-slide-in-top {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes vg-drawer-slide-in-bottom {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes vg-drawer-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vg-drawer-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+dialog.vg-drawers[open]:not(.vg-drawers--instant) {
+  animation-duration: var(--vg-drawer-transition-duration);
+  animation-timing-function: var(--vg-drawer-transition-timing);
+  animation-fill-mode: both;
+  animation-name: vg-drawer-slide-in-end;
+}
+
+dialog.vg-drawers--start[open]:not(.vg-drawers--instant) {
+  animation-name: vg-drawer-slide-in-start;
+}
+
+dialog.vg-drawers--top[open]:not(.vg-drawers--instant) {
+  animation-name: vg-drawer-slide-in-top;
+}
+
+dialog.vg-drawers--bottom[open]:not(.vg-drawers--instant) {
+  animation-name: vg-drawer-slide-in-bottom;
+}
+
+dialog.vg-drawers--fullscreen[open]:not(.vg-drawers--instant) {
+  animation-name: vg-drawer-fade-in;
+}
+
+/* 跳过动画 */
+.vg-drawers--instant {
+  --vg-drawer-transition-duration: 0s;
+  animation: none !important;
+  transition: none !important;
+}
+
+dialog.vg-drawers--instant::backdrop {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.vg-drawers,
+  dialog.vg-drawers[open],
+  dialog.vg-drawers::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 窄屏：左右抽屉自动全屏，避免右侧面板过窄 */
+@include media-max-pad {
+  .vg-drawers {
+    --vg-drawer-width: 100%;
+    --vg-drawer-max-width: 100%;
+    --vg-drawer-min-width: 0;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  dialog.vg-drawers {
+    --vg-drawer-width: 100%;
+    --vg-drawer-max-width: 100vw;
+    --vg-drawer-min-width: 0;
     width: 100%;
     max-width: none;
     min-width: 0;
