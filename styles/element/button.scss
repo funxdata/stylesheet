@@ -37,10 +37,11 @@
     cursor: pointer;
     transition: color .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
 
-    // 键盘焦点：贴合底色的间隔 + 品牌色描边，不改变布局
+    // 键盘焦点：品牌色轮廓 + 间隔；用 outline 而非 box-shadow，
+    // 避免暗色主题下 --bg-white 为黑色时焦点间隔变成黑边框
     &:focus-visible{
-        outline: none;
-        box-shadow: 0 0 0 2px var(--bg-white), 0 0 0 4px var(--theme-brand);
+        outline: 2px solid var(--theme-brand);
+        outline-offset: 2px;
     }
 
     &:not(.btn-text,.btn-type-link):where(:not(:disabled,.btn-disabled,[aria-disabled="true"])){
